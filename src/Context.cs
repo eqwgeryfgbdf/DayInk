@@ -111,6 +111,7 @@ class Settings
         Economy=rate==8;
         if(!Economy)Fps=rate;
     }
+    public bool Watercolor{get;set;}=true;
     public bool Caption{get;set;}=true;
     public HashSet<string> Scheduled{get;set;}=new();
     public int FixedVariant{get;set;}
@@ -169,7 +170,7 @@ class Library
                 if(!daily)return item with{Variant=s.Fixed==item.Id?s.FixedVariant:0};
                 // Keep the actual event in the calendar while using the scene title on the desktop.
                 var current=day.Events.FirstOrDefault();
-                string title=current?.Id is "national" or "peace" or "un1214"?item.Name:current?.Name??Daily.Title(day.Date);
+                string title=current?.Id is "national" or "peace"?item.Name:current?.Name??Daily.Title(day.Date);
                 string detail=Verses.Line(current,day.Date)
                     .Replace("台灣原生動物","本地原生動物").Replace("台灣海岸線","海岸線").Replace("台灣手語","手語");
                 return item with{Variant=Daily.Key(day.Date),Caption=s.Caption?$"{day.Date:MM · dd}\n{title}\n{detail}":""};

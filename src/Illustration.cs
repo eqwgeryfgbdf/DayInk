@@ -97,8 +97,9 @@ sealed partial class Illustration(string key,int level)
         }
     }
     Rect text;
-    public void Draw(DrawingContext context,double seconds,Rect caption){
+    public void Draw(DrawingContext context,double seconds,Rect caption,bool painted){
         dc=context;text=caption;phase=level==0?0:seconds%Period/Period;
+        if(painted){Watercolor();dc=null!;return;}
         Objects();
         switch(key){
             case "term04":

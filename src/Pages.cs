@@ -3,6 +3,11 @@ using System.Windows.Controls.Primitives;
 namespace ChronoWall;
 sealed partial class Shell
 {
+    ComboBox StyleChoice(Action? reselect=null)=>Combo(["水彩插畫","幾何插畫"],S.Watercolor?"水彩插畫":"幾何插畫",choice=>{
+        S.Watercolor=choice=="水彩插畫";
+        app.Refresh();
+        reselect?.Invoke();
+    });
     void Gallery(){
         Heading("桌布庫","選擇作品先預覽，再決定是否套用到桌面。",Btn("＋  匯入素材",Import,true));
         var grid=new UniformGrid{Columns=3};
@@ -35,6 +40,7 @@ sealed partial class Shell
     void Detail(Scene item){
         Release();body.Children.Clear();
         Heading(item.Name,item.Kind+"    ·    "+item.Author+"    ·    "+item.License,Btn("返回桌布庫",()=>Go(1)));
+        if(Design.Find(item.Id)!=null)Add(Pair(Txt("內建桌布畫風 · 選擇後同步套用至所有內建插畫",13,"Dim"),StyleChoice(()=>Detail(item))),Gap(10));
         Add(Art(item,Math.Clamp(Height*.53,245,475)),Gap(18));
         var buttons=Row(Btn("套用並固定",()=>{app.Apply(item.Id);Go(0);},true),
             Btn("僅套用到今天",()=>{app.Apply(item.Id,true);Go(0);}),
@@ -117,6 +123,8 @@ sealed partial class Shell
             Gap(6),Txt("繁體中文   ·   台灣   ·   本機時區",14,"Dim"),Gap(8),
             Check("登入 Windows 時在系統匣啟動",S.Startup,app.Startup),
             Txt("關閉視窗後可從系統匣開啟、暫停或結束時景。",13,"Dim"))),
+        Card(Stack(Pair(Txt("內建桌布畫風",16,"Ink",true),StyleChoice()),Gap(6),
+            Txt("水彩插畫搭配分層動效，題字依主題選用文楷、宋體或黑體。兩種畫風都能切換靜止模式。",13,"Dim"))),
         Card(Stack(Txt("文化與日期",16,"Ink",true),Gap(7),
             Row(Check("台灣節慶",S.Taiwan,v=>{S.Taiwan=v;app.Update();}),Check("國際日",S.International,v=>{S.International=v;app.Update();}),Check("二十四節氣",S.Terms,v=>{S.Terms=v;app.Update();})),
             Check("顯示內建桌布題字，智慧模式加上日期與短句",S.Caption,v=>{S.Caption=v;app.Refresh();}),

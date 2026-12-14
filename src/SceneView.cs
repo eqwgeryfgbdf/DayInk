@@ -16,6 +16,32 @@ sealed class SceneView:FrameworkElement,IDisposable
     int minute=-1;
     DrawingGroup? lettering;
     BitmapSource? background;
+    int lastDecodeWidth;
+    internal bool Painted{get;private set;}
+    internal static string PaintingPath(string id)=>Path.Combine(AppContext.BaseDirectory,"paintings",id+".png");
+    void ReadLandscape(int pixels){
+        if(background!=null&&Math.Abs(lastDecodeWidth-pixels)<=96)return;
+        BitmapSource Load(Stream input){
+            var image=new BitmapImage();
+            image.BeginInit();image.CacheOption=BitmapCacheOption.OnLoad;
+            if(pixels<(Painted?1600:2400))image.DecodePixelWidth=pixels;
+            image.StreamSource=input;image.EndInit();image.Freeze();
+            return image;
+        }
+        lastDecodeWidth=pixels;
+        if(Painted){
+            try{
+                using var source=File.OpenRead(PaintingPath(scene.Id));
+                background=Load(source);
+                return;
+            }catch(Exception e) when(e is IOException or NotSupportedException or FileFormatException or UnauthorizedAccessException or ArgumentException){
+                Painted=false;
+                lettering=null;veilDrawing=null;words=Rect.Empty;
+            }
+        }
+        using var plate=typeof(Design).Assembly.GetManifestResourceStream($"plates.{scene.Id}.jpg")!;
+        background=Load(plate);
+    }
     readonly DrawingVisual motion=new();
     readonly DrawingVisual titles=new();
     protected override int VisualChildrenCount=>2;
@@ -39,7 +65,7 @@ sealed class SceneView:FrameworkElement,IDisposable
         if(design?.Reverse==true)dc.PushTransform(Flip);
         if(illustration!=null){
             dc.PushTransform(plateTransform!);
-            illustration.Draw(dc,t,captionArea);
+            illustration.Draw(dc,t,captionArea,Painted);
             dc.Pop();
         }else Effects(dc,t);
         if(design?.Reverse==true)dc.Pop();
@@ -72,9 +98,9 @@ sealed class SceneView:FrameworkElement,IDisposable
                 dc.DrawText(text,new(x,y));
             }
             var foreground=Hex(art.Ink);
-            var baseTone=foreground.R+foreground.G+foreground.B>540?Hex("09192c"):Hex(art.Paper);
-            if(!stackedCaption && art.Motif is ("ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun" or "city")){
-                var veil=new LinearGradientBrush(Color.FromArgb(108,baseTone.R,baseTone.G,baseTone.B),Color.FromArgb(0,baseTone.R,baseTone.G,baseTone.B),
+            var baseTone=foreground.R+foreground.G+foreground.B>510?Hex("09192c"):Hex(art.Paper);
+            if(!stackedCaption && (Painted||art.Motif is ("ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun" or "city"))){
+                var veil=new LinearGradientBrush(Color.FromArgb((byte)(Painted?182:108),baseTone.R,baseTone.G,baseTone.B),Color.FromArgb(0,baseTone.R,baseTone.G,baseTone.B),
                     new Point(art.Reverse?1:0,.5),new Point(art.Reverse?0:1,.5));
                 var layer=new DrawingGroup();
                 using(var shade=layer.Open())shade.DrawRectangle(veil,null,art.Reverse?new Rect(-320,0,1350,900):new Rect(-580,0,1400,900));
@@ -132,8 +158,10 @@ sealed class SceneView:FrameworkElement,IDisposable
         }
         else if(item.File!="")photo=MediaFiles.Load(item.File,thumb?640:4096);
         else if(item.Layers!=null)layers=item.Layers.Select(l=>MediaFiles.Load(l.File)).ToArray();
-        if(design!=null)
+        if(design!=null){
+            Painted=settings.Watercolor;
             illustration=new Illustration(item.Id,still?0:settings.Rate);
+        }
         double step=1000.0/(settings.Economy?8:preview?Math.Min(15,settings.Fps):settings.Fps);
         tick.Interval=TimeSpan.FromMilliseconds(step);
         tick.Tick+=(_,_)=>{
@@ -157,6 +185,10 @@ sealed class SceneView:FrameworkElement,IDisposable
         }
     }
     public void Dispose(){disposed=true;tick.Stop();player?.Close();clock.Stop();}
+    static string Sky(Design design){
+        var ink=Hex(design.Ink);
+        return ink.R+ink.G+ink.B>510?"14233c":design.Paper;
+    }
     static Color Hex(string hex)=>(Color)ColorConverter.ConvertFromString("#"+hex)!;
     static SolidColorBrush Paint(Color c){var b=new SolidColorBrush(c);b.Freeze();return b;}
     static Brush BrushOf(string c)=>Paint(Hex(c));
@@ -207,7 +239,7 @@ sealed class SceneView:FrameworkElement,IDisposable
             double center=design!.Reverse?451:1149;
             double origin=Math.Clamp(w*.5-center*size,w-1600*size,0);
             r=new(origin,h-900*size,1600*size,900*size);
-            dc.DrawRectangle(BrushOf(design.Sky),null,new Rect(0,0,w,h));
+            dc.DrawRectangle(BrushOf(Sky(design)),null,new Rect(0,0,w,h));
         }
         layout=new MatrixTransform(r.Width/1600,0,0,r.Height/900,r.X,r.Y);layout.Freeze();
         dc.PushTransform(layout);
@@ -229,18 +261,13 @@ sealed class SceneView:FrameworkElement,IDisposable
             int pixels=Math.Clamp((int)Math.Ceiling(r.Width*dpi/16)*16,320,thumbnail?480:2560);
             if(design!=null){
                 minute=(int)now.TotalMinutes;
-                if(background==null||Math.Abs(background.PixelWidth-Math.Min(2400,pixels))>96){
-                    using var input=typeof(Design).Assembly.GetManifestResourceStream($"plates.{scene.Id}.jpg")!;
-                    var image=new BitmapImage();
-                    image.BeginInit();image.CacheOption=BitmapCacheOption.OnLoad;image.DecodePixelWidth=Math.Min(2400,pixels);
-                    image.StreamSource=input;image.EndInit();image.Freeze();background=image;
-                }
+                ReadLandscape(pixels);
                 double pan=(scene.Variant*37%31);
                 if(design.Reverse)dc.PushTransform(Flip);
                 var plate=scene.Variant==0?Full:new Rect(-pan,-pan*.55,1632,918);
                 plateTransform=new MatrixTransform(plate.Width/1600,0,0,plate.Height/900,plate.X,plate.Y);
                 plateTransform.Freeze();
-                dc.DrawImage(background,plate);
+                dc.DrawImage(background!,plate);
                 if(design.Reverse)dc.Pop();
                 double shade=Night(now.TotalHours)*.21;
                 if(shade>0)dc.DrawRectangle(Paint(Color.FromArgb((byte)(shade*255),8,21,48)),null,Full);
@@ -259,9 +286,9 @@ sealed class SceneView:FrameworkElement,IDisposable
         using(var overlay=titles.RenderOpen()){
             captionArea=VisibleWords=Rect.Empty;
             if(design!=null&&stacked){
-                var sky=Hex(design.Sky);
+                var sky=Hex(Sky(design));
                 var fade=new LinearGradientBrush(sky,Color.FromArgb(0,sky.R,sky.G,sky.B),90);
-                overlay.DrawRectangle(fade,null,new Rect(0,r.Top-1,w,1+r.Height*.175));
+                overlay.DrawRectangle(fade,null,new Rect(0,r.Top-1,w,1+r.Height*.24));
             }
             if(design!=null&&prefs.Caption){
                 if(stackedCaption!=stacked){stackedCaption=stacked;lettering=null;veilDrawing=null;words=Rect.Empty;}

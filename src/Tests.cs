@@ -45,7 +45,8 @@ static partial class Tests
                         day=Almanac.Get(date,new Settings{Taiwan=false,International=false});
                     }
                     if(item.Id=="festival")day=Almanac.Get(new(2026,2,17),settings);
-                    if(item.Id=="roots")day=Almanac.Get(new(2026,12,14),settings);
+                    if(item.Id=="roots")day=Almanac.Get(new(2026,9,27),settings);
+                    if(item.Id=="peace")day=Almanac.Get(new(2026,9,21),settings);
                     if(day!=null)item=lib.Pick(day,settings);
                     else item=item with{Caption="時 景\n"+design.Label+"\n四季風物"};
                     using var view=new SceneView(item,settings);
@@ -100,7 +101,10 @@ static partial class Tests
                 using var engine=new Engine(store,()=>clock);
                 var s=store.S;var lib=store.Lib;
                 if(args[0]=="--sweep")return Sweep(root,lib);
-                if(args[0]=="--matrix")return MatrixTest(lib,root);
+                if(args[0]=="--matrix"){
+                    var classic=Directory.CreateDirectory(To("classic")).FullName;
+                    return MatrixTest(lib,root,true)+MatrixTest(lib,classic,false);
+                }
                 if(args[0]=="--proof"){s.Still=true;Proofs(lib,s,root);return 0;}
                 Day Day(int m,int d,int year=2026)=>Almanac.Get(new(year,m,d),s);
                 Check(Day(2,17).Events.First().Id=="springfest"&&Day(6,19).Events.First().Id=="dragon"&&Day(9,25).Events.First().Id=="moon","lunar festivals");
@@ -112,8 +116,15 @@ static partial class Tests
                 Check(days.Last().Date==new DateTime(2035,12,31)&&days.SelectMany(x=>x.Events).Count(x=>x.Category=="節氣")==240,"3652 dates & 240 terms");
                 Check(dates.Select(Daily.Title).Distinct().Count()==366&&dates.All(x=>Daily.Text(x).Length>3)&&days.All(x=>lib.Pick(x,s).Variant==Daily.Key(x.Date)),"366 unique daily stories, deterministic variants, "+Daily.World.Count+" UN observances");
                 Check(Day(10,10).Events[0].Id=="national"&&lib.Pick(Day(10,10),s).Caption.Contains("煙花映城")
-                    &&lib.Pick(Day(2,28),s).Caption.Contains("白鴿與橄欖枝")&&lib.Pick(Day(12,14),s).Caption.Contains("林間微光")
+                    &&lib.Pick(Day(2,28),s).Caption.Contains("白鴿與橄欖枝")&&lib.Pick(Day(12,14),s).Caption.Contains(Daily.World[1214])
                     &&days.All(day=>!new[]{"台灣","臺灣","二二八","國慶日"}.Any(lib.Pick(day,s).Caption.Contains)),"neutral art captions preserve calendar events");
+                var onlyWorld=new Settings{Taiwan=false,Terms=false,International=true};
+                var shared=days.Select(d=>Almanac.Get(d.Date,onlyWorld)).Where(d=>d.Events.FirstOrDefault()?.Id.StartsWith("un")==true).ToArray();
+                Check(shared.Length>0&&shared.All(day=>{
+                    var picked=lib.Pick(day,onlyWorld);
+                    return picked.Id==Design.World(day.Date.Month*100+day.Date.Day)&&picked.Caption.Split('\n')[1]==day.Events[0].Name;
+                }),"international days reuse artwork with event names");
+                Check(s.Watercolor&&Design.Map.Keys.All(id=>File.Exists(SceneView.PaintingPath(id))),"49 paintings available by default");
                 var termScenes=days.SelectMany(day=>day.Events.Where(e=>e.Category=="節氣")).Select(e=>e.Theme).Distinct().ToArray();
                 Check(termScenes.Length==24&&termScenes.All(id=>Design.Map.ContainsKey(id)),"all terms resolve to illustrated plates");
                 Check(lib.Pick(Day(12,21,2028),s).Id=="term24"||lib.Pick(Day(12,22,2028),s).Id=="term24","solstice illustration beats general observance");
@@ -160,6 +171,10 @@ static partial class Tests
                 Check(s.Still&&engine.Active=="moon","fixed still survives midnight");
                 using(var persisted=new Store(storeDir))
                     Check(persisted.S.Rate==0&&persisted.S.Economy,"restart with still and saved tier");
+                s.Watercolor=false;engine.Refresh();
+                using(var savedStyle=new Store(storeDir))Check(!savedStyle.S.Watercolor&&savedStyle.S.Still,"geometric style survives restart");
+                s.Watercolor=true;engine.Refresh();
+                using(var savedStyle=new Store(storeDir))Check(savedStyle.S.Watercolor&&savedStyle.S.Still,"watercolor style survives restart");
                 engine.Toggle();engine.Stop();
                 foreach(var name in new[]{"Tide.jpg","Tide.mp4","in.webp","in.png"}){
                     try{

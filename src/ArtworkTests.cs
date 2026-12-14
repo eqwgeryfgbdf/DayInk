@@ -18,7 +18,7 @@ static partial class Tests
         var enc=new JpegBitmapEncoder{QualityLevel=93};enc.Frames.Add(BitmapFrame.Create(bmp));
         using var stream=File.Create(file);enc.Save(stream);
     }
-    static int MatrixTest(Library lib,string root){
+    static int MatrixTest(Library lib,string root,bool watercolor){
         int failures=0;
         using var csv=new StreamWriter(Path.Combine(root,"matrix.csv"));
         csv.WriteLine("Id,Title,Fps,Steps,UniqueSamples,LoopClosed,TitleInBounds,TierDistinct,Result");
@@ -32,7 +32,7 @@ static partial class Tests
                 var fingerprints=new HashSet<string>();
                 bool show=d.Key is "term04" or "term13" or "lantern" or "term23" or "winter" or "dragon" or "play" or "space";
                 foreach(int rate in new[]{0,8,15,30}){
-                    var prefs=new Settings();prefs.ChooseRate(rate);
+                    var prefs=new Settings{Watercolor=watercolor};prefs.ChooseRate(rate);
                     using var v=new SceneView(scene,prefs);
                     const int w=384,h=216;
                     SizeView(v,w,h);
@@ -52,13 +52,13 @@ static partial class Tests
                     }
                     bool contained=new Rect(0,0,w,h).Contains(v.VisibleWords)&&!v.VisibleWords.IsEmpty;
                     bool distinct=fingerprints.Add(string.Join("-",alignedSamples));
-                    bool ok=contained&&distinct&&first==last&&(rate==0?unique.Count==1:unique.Count>1);
+                    bool ok=v.Painted==watercolor&&contained&&distinct&&first==last&&(rate==0?unique.Count==1:unique.Count>1);
                     csv.WriteLine($"{d.Key},{d.Label},{rate},{steps},{unique.Count},{first==last},{contained},{distinct},{(ok?"PASS":"FAIL")}");
                     if(!ok)failures++;
                 }
                 if(show)row++;
                 foreach(string fit in new[]{"填滿","符合","延展"}){
-                    using var view=new SceneView(scene,new Settings{Still=true,Fit=fit});
+                    using var view=new SceneView(scene,new Settings{Still=true,Fit=fit,Watercolor=watercolor});
                     foreach(var (w,h) in new[]{(360,640),(840,360),(480,270)}){
                         SizeView(view,w,h);
                         bool inside=new Rect(0,0,w,h).Contains(view.VisibleWords)&&!view.VisibleWords.IsEmpty;
