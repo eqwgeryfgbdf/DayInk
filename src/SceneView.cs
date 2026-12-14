@@ -50,6 +50,7 @@ sealed class SceneView:FrameworkElement,IDisposable
     static MatrixTransform CreateFlip(){var t=new MatrixTransform(-1,0,0,1,1600,0);t.Freeze();return t;}
     static readonly RectangleGeometry ClipArea=CreateClip();
     static RectangleGeometry CreateClip(){var clip=new RectangleGeometry(new Rect(0,0,1600,900));clip.Freeze();return clip;}
+    Drawing? veilDrawing;
     bool stackedCaption;
     Rect words=Rect.Empty;
     internal Rect VisibleWords{get;private set;}=Rect.Empty;
@@ -75,7 +76,9 @@ sealed class SceneView:FrameworkElement,IDisposable
             if(!stackedCaption && art.Motif is ("ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun" or "city")){
                 var veil=new LinearGradientBrush(Color.FromArgb(108,baseTone.R,baseTone.G,baseTone.B),Color.FromArgb(0,baseTone.R,baseTone.G,baseTone.B),
                     new Point(art.Reverse?1:0,.5),new Point(art.Reverse?0:1,.5));
-                dc.DrawRectangle(veil,null,art.Reverse?new Rect(-320,0,1350,900):new Rect(-580,0,1400,900));
+                var layer=new DrawingGroup();
+                using(var shade=layer.Open())shade.DrawRectangle(veil,null,art.Reverse?new Rect(-320,0,1350,900):new Rect(-580,0,1400,900));
+                layer.Freeze();veilDrawing=layer;
             }
             string date=parts[0];
             string serif="Georgia, Noto Serif TC, PMingLiU";
@@ -262,7 +265,7 @@ sealed class SceneView:FrameworkElement,IDisposable
                 overlay.DrawRectangle(fade,null,new Rect(0,r.Top-1,w,1+r.Height*.175));
             }
             if(design!=null&&prefs.Caption){
-                if(stackedCaption!=stacked){stackedCaption=stacked;lettering=null;words=Rect.Empty;}
+                if(stackedCaption!=stacked){stackedCaption=stacked;lettering=null;veilDrawing=null;words=Rect.Empty;}
                 lettering??=Caption();
                 var title=Matrix.Identity;
                 if(stacked){
@@ -287,6 +290,10 @@ sealed class SceneView:FrameworkElement,IDisposable
                 if(design.Reverse)captionArea=Flip.TransformBounds(captionArea);
                 captionArea=plateTransform!.Inverse!.TransformBounds(captionArea);
                 captionArea.Inflate(24,28);
+                if(veilDrawing!=null){
+                    dc.PushClip(new RectangleGeometry(r));dc.PushTransform(transform);
+                    dc.DrawDrawing(veilDrawing);dc.Pop();dc.Pop();
+                }
                 overlay.PushClip(new RectangleGeometry(stacked?new Rect(0,0,w,h):r));
                 overlay.PushTransform(transform);
                 overlay.DrawDrawing(lettering);

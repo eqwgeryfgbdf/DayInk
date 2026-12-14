@@ -63,6 +63,17 @@ sealed partial class Illustration(string key,int level)
         Path(tint,"M-310 10 Q-166 -4 -128 -11 Q-67 -37 0 -9 Q57 -19 131 -4 L314 9 Q127 17 -310 10");
         dc.Pop();
     }
+    readonly Dictionary<(string,int),SolidColorBrush> flakes=new();
+    readonly Dictionary<(string,int),Pen> rainPens=new();
+    SolidColorBrush Particle(string color,int alpha){
+        var bucket=(color,alpha);
+        if(!flakes.TryGetValue(bucket,out var brush)){
+            var c=((SolidColorBrush)Paint(color)).Color;
+            c.A=(byte)(c.A*alpha/24);
+            brush=new SolidColorBrush(c);brush.Freeze();flakes[bucket]=brush;
+        }
+        return brush;
+    }
     void Flurry(int count,string color,bool rain=false,double scale=1){
         for(int i=0;i<count;i++){
             double k=(i*31%29)/29d;
@@ -71,10 +82,18 @@ sealed partial class Illustration(string key,int level)
             if(rain)x-=f*172;
             double dist=Max(Max(text.Left-x,x-text.Right),Max(text.Top-y,y-text.Bottom));
             if(dist<0)continue;
-            if(dist<45)Fade(dist/45);
-            if(rain)Line(color,1.5,x,y,x-6,y+28);
-            else Oval(color,x,y,(2+k*3)*scale,(2+k*3)*scale);
-            if(dist<45)dc.Pop();
+            // Bake edge opacity into frozen paint. A per-particle opacity group
+            // can force the compositor to allocate an intermediate surface.
+            int alpha=dist>=45?24:(int)(dist*24/45);
+            if(alpha==0)continue;
+            var bucket=(color,alpha);
+            var brush=Particle(color,alpha);
+            if(rain){
+                if(!rainPens.TryGetValue(bucket,out var pen)){
+                    pen=new Pen(brush,1.5);pen.Freeze();rainPens[bucket]=pen;
+                }
+                dc.DrawLine(pen,new(x,y),new(x-6,y+28));
+            }else dc.DrawEllipse(brush,null,new(x,y),(2+k*3)*scale,(2+k*3)*scale);
         }
     }
     Rect text;
@@ -128,15 +147,18 @@ sealed partial class Illustration(string key,int level)
             case "term23":
                 if(level!=0)Flurry(Medium?62:25,"adfffdee");
                 if(Medium)Flurry(23,"ceffffff",false,1.8);
-                if(High)for(int i=0;i<17;i++){
-                    double u=Cycle(3);Fade(Sin(u*PI));Oval("b3fffdfa",1296+i*3+u*i*5,638+u*u*171+i,2+u*3,3);dc.Pop();
+                if(High){
+                    double u=Cycle(3);
+                    var snow=Particle("b3fffdfa",(int)(24*Sin(u*PI)));
+                    for(int i=0;i<17;i++)dc.DrawEllipse(snow,null,new(1296+i*3+u*i*5,638+u*u*171+i),2+u*3,3);
                 }
                 break;
             case "winter":
                 Haze(1145,393,333,"3346638b");
                 if(Medium){Haze(1291,570,460);Haze(846,646,219,"27456281");}
                 if(High)for(int i=0;i<32;i++){
-                    double u=Cycle(2,i*.073);Fade(Sin(u*PI));Oval("beffffff",859+u*601,421+Cos(u*Tau)*31+i*3,6,2);dc.Pop();
+                    double u=Cycle(2,i*.073);
+                    dc.DrawEllipse(Particle("beffffff",(int)(24*Sin(u*PI))),null,new(859+u*601,421+Cos(u*Tau)*31+i*3),6,2);
                 }
                 break;
             default:Season();break;
