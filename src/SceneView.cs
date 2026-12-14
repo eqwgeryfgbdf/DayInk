@@ -9,7 +9,8 @@ sealed class SceneView:FrameworkElement,IDisposable
     readonly BitmapSource[] layers=[];
     readonly BitmapSource? photo;
     readonly MediaPlayer? player;
-    readonly bool thumbnail;
+    readonly bool thumbnail,previewOnly;
+    readonly Design? design;
     readonly Action? failed;
     bool paused=true,disposed,ready;
     int minute=-1;
@@ -21,16 +22,6 @@ sealed class SceneView:FrameworkElement,IDisposable
     MatrixTransform? layout;
     // Retain the expensive landscape on its own surface. The animated child
     // can be redrawn without rebuilding geometry or submitting thousands of paths.
-    BitmapSource Bake(double hour,int width){
-        var visual=new DrawingVisual();
-        using(var dc=visual.RenderOpen()){
-            dc.PushTransform(new ScaleTransform(width/1600d,width/1600d));
-            dc.DrawDrawing(Landscape(hour));
-            dc.Pop();
-        }
-        var surface=new RenderTargetBitmap(width,width*9/16,96,96,PixelFormats.Pbgra32);
-        surface.Render(visual);surface.Freeze();return surface;
-    }
     void Advance(){
         if(disposed||paused)return;
         if(layers.Length>0||minute!=(int)DateTime.Now.TimeOfDay.TotalMinutes){InvalidateVisual();return;}
@@ -40,24 +31,63 @@ sealed class SceneView:FrameworkElement,IDisposable
         using var dc=motion.RenderOpen();
         dc.PushTransform(layout!);
         dc.PushClip(ClipArea);
+        if(design?.Reverse==true)dc.PushTransform(Flip);
         Effects(dc,t);
+        if(design?.Reverse==true)dc.Pop();
         dc.Pop();dc.Pop();
         Frames++;
     }
+    static readonly MatrixTransform Flip=CreateFlip();
+    static MatrixTransform CreateFlip(){var t=new MatrixTransform(-1,0,0,1,1600,0);t.Freeze();return t;}
     static readonly RectangleGeometry ClipArea=CreateClip();
     static RectangleGeometry CreateClip(){var clip=new RectangleGeometry(new Rect(0,0,1600,900));clip.Freeze();return clip;}
     DrawingGroup Caption(){
         var content=new DrawingGroup();
-        var lines=scene.Caption.Split('\n');
-        using(var pen=content.Open()){
-            var gradient=new LinearGradientBrush(Color.FromArgb(0,6,25,41),Color.FromArgb(209,6,25,41),90);
-            pen.DrawRectangle(gradient,null,new Rect(0,570,1600,330));
-            for(int i=0;i<lines.Length;i++){
-                var text=new FormattedText(lines[i],CultureInfo.GetCultureInfo("zh-TW"),FlowDirection.LeftToRight,
-                    new Typeface(new FontFamily("Microsoft JhengHei UI"),FontStyles.Normal,i==0?FontWeights.SemiBold:FontWeights.Normal,FontStretches.Normal),
-                    i==0?33:20,Brushes.White,1.0);
-                pen.DrawText(text,new Point(1500-text.Width,i==0?736:788));
+        var art=design!;
+        string[] parts=scene.Caption.Length>0?scene.Caption.Split('\n'):["",art.Label,""];
+        var ink=BrushOf(art.Ink);
+        var culture=CultureInfo.GetCultureInfo("zh-TW");
+        string title=parts[1];
+        bool traditional=(art.Style is "brush" or "seal" or "fine")&&title.Length<=3;
+        using(var dc=content.Open()){
+            void Text(string value,string face,double size,double x,double y,double limit,Brush color,FontWeight weight=default){
+                var type=new Typeface(new FontFamily(face),FontStyles.Normal,weight==default?FontWeights.Normal:weight,FontStretches.Normal);
+                FormattedText Format(double em)=>new(value,culture,FlowDirection.LeftToRight,type,em,color,1);
+                var text=Format(size);
+                if(text.Width>limit)text=Format(size*limit/text.Width);
+                dc.DrawText(text,new(x,y));
             }
+            var foreground=Hex(art.Ink);
+            var baseTone=foreground.R+foreground.G+foreground.B>540?Hex("09192c"):Hex(art.Paper);
+            if(art.Motif is "ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun"){
+                var veil=new LinearGradientBrush(Color.FromArgb(108,baseTone.R,baseTone.G,baseTone.B),Color.FromArgb(0,baseTone.R,baseTone.G,baseTone.B),
+                    new Point(art.Reverse?1:0,.5),new Point(art.Reverse?0:1,.5));
+                dc.DrawRectangle(veil,null,art.Reverse?new Rect(-320,0,1350,900):new Rect(-580,0,1400,900));
+            }
+            string date=parts[0];
+            string serif="Georgia, Noto Serif TC, PMingLiU";
+            string sans="Segoe UI, Microsoft JhengHei UI";
+            if(traditional){
+                double em=title.Length==3?102:136;
+                double top=title.Length==3?255:271;
+                for(int i=0;i<title.Length;i++)Text(title[i].ToString(),art.Face,em,302,top+i*em,em*1.08,ink,art.Weight);
+                if(date.Length>0)Text(date,"Georgia",28,186,top+22,111,ink);
+                var seal=BrushOf(art.Sky is "86132a" or "78333a" or "2e2146" or "084956"?"ffdd95":"ae392f");
+                dc.DrawRoundedRectangle(seal,null,new Rect(449,top+em*title.Length-64,41,68),5,5);
+                Text("時\n景","DFKai-SB, PMingLiU",25,457,top+em*title.Length-58,34,((SolidColorBrush)seal).Color.R>220?BrushOf("822331"):Brushes.White);
+            }else{
+                double left=230;
+                bool script=art.Key=="christmas";
+                string kicker=art.Kicker!=""?art.Kicker:scene.Id.StartsWith("term")?"節 氣   /   "+scene.Id[4..]:"";
+                if(date.Length>0)Text(date,art.Style=="bold"?"Bahnschrift":serif,34,left,284,180,ink);
+                if(kicker!="")Text(kicker,script?"Gabriola, Georgia":art.Key=="violet"?"Impact":serif,script?62:29,date.Length==0?left:430,script?247:286,324,ink);
+                var label=title.Length<=4?string.Join(art.Style=="bold"?"":" ",title.ToCharArray()):title;
+                double em=title.Length<=4?111:title.Length<=7?74:59;
+                Text(label,art.Face,em,left-6,429-em*.58,554,ink,art.Weight);
+                dc.DrawRectangle(ink,null,new Rect(left,550,art.Style=="bold"?184:85,art.Style=="bold"?8:2));
+            }
+            if(parts[2].Length>0&&(!previewOnly||ActualWidth>480))
+                Text(parts[2],art.Style is "book" or "fine" or "brush" or "seal" or "moon"?serif:sans,27,232,588,535,ink);
         }
         content.Freeze();return content;
     }
@@ -66,7 +96,8 @@ sealed class SceneView:FrameworkElement,IDisposable
     static readonly Rect Full=new(0,0,1600,900);
     public bool VideoReady=>ready;
     public int Frames{get;private set;}
-    public SceneView(Scene item,Settings settings,bool thumb=false,Action? error=null){
+    public SceneView(Scene item,Settings settings,bool thumb=false,Action? error=null,bool preview=false){
+        design=Design.Find(item.Id);previewOnly=preview;
         scene=item;prefs=settings;thumbnail=thumb;failed=error;
         AddVisualChild(motion);
         ClipToBounds=true;IsHitTestVisible=false;
@@ -86,7 +117,7 @@ sealed class SceneView:FrameworkElement,IDisposable
         }
         else if(item.File!="")photo=MediaFiles.Load(item.File,thumb?640:4096);
         else if(item.Layers!=null)layers=item.Layers.Select(l=>MediaFiles.Load(l.File)).ToArray();
-        double step=1000.0/(settings.Economy?8:settings.Fps);
+        double step=1000.0/(settings.Economy?8:preview?Math.Min(15,settings.Fps):settings.Fps);
         tick.Interval=TimeSpan.FromMilliseconds(step);
         tick.Tick+=(_,_)=>{
             double ms=clock.Elapsed.TotalMilliseconds;
@@ -109,154 +140,19 @@ sealed class SceneView:FrameworkElement,IDisposable
     }
     public void Dispose(){disposed=true;tick.Stop();player?.Close();clock.Stop();}
     static Color Hex(string hex)=>(Color)ColorConverter.ConvertFromString("#"+hex)!;
-    static Color Mix(Color a,Color b,double f){
-        f=Math.Clamp(f,0,1);
-        return Color.FromRgb((byte)(a.R+(b.R-a.R)*f),(byte)(a.G+(b.G-a.G)*f),(byte)(a.B+(b.B-a.B)*f));
-    }
     static SolidColorBrush Paint(Color c){var b=new SolidColorBrush(c);b.Freeze();return b;}
     static Brush BrushOf(string c)=>Paint(Hex(c));
-    static LinearGradientBrush Fade(Color a,Color b)=>new(a,b,new Point(0,0),new Point(0,1));
     static double Night(double hour)=>Math.Clamp(Math.Max((hour-16.5)/3.5,(8-hour)/3),0,1);
-    static void Shape(DrawingContext dc,Brush brush,params Point[] points){
-        var shape=new StreamGeometry();
-        using(var g=shape.Open()){g.BeginFigure(points[0],true,true);for(int i=1;i<points.Length;i++)g.LineTo(points[i],true,false);}
-        shape.Freeze();dc.DrawGeometry(brush,null,shape);
-    }
-    static void Glow(DrawingContext dc,Point p,double r,Color hue,byte power){
-        var brush=new RadialGradientBrush(Color.FromArgb(power,hue.R,hue.G,hue.B),Color.FromArgb(0,hue.R,hue.G,hue.B));
-        dc.DrawEllipse(brush,null,p,r,r);
-    }
-    DrawingGroup Landscape(double hour){
-        var group=new DrawingGroup();
-        using(var dc=group.Open()){
-            var (high,low,ridge,pine,orb)=scene.Id switch{
-                "spring"=>("87badb","ffe1d8","ab7a93","462f55","fffbea"),
-                "summer"=>("369ac9","fff4cf","248e94","083957","fff7cf"),
-                "autumn"=>("d88679","ffe799","ae5541","502035","fff5b3"),
-                "festival"=>("b84551","ffd19c","993347","48162e","ffe6a0"),
-                "moon"=>("36569f","ffbd96","414585","121947","fff2be"),
-                "mist"=>("a6b6bd","e7e9db","7b9296","233c48","f7f4dd"),
-                "river"=>("77bfb9","d0f5d4","3b8e87","143b4c","eaffdb"),
-                "dawn"=>("829dc7","ffd18a","846081","2b234f","fff2c3"),
-                "blossom"=>("bb96cb","ffd7cf","a85693","53284e","fff1ea"),
-                "violet"=>("6d4695","ff9d58","693879","24143b","ffba57"),
-                "christmas"=>("4c99ae","ffd6b2","2d6873","073541","ffe4a9"),
-                "safe"=>("217f9f","ffd19a","286387","112c4c","fff1bb"),
-                _=>("639bc8","ffe1ca","527ba6","122748","fff9dd")
-            };
-            double night=scene.Id=="safe"?.25:Night(hour);
-            if(scene.Id is "moon" or "violet" or "christmas")night=.52+.48*night;
-            double dusk=Math.Max(0,1-Math.Abs(hour-17.8)/2.3);
-            var top=Mix(Hex(high),Hex("081333"),night);
-            var horizon=Mix(Mix(Hex(low),Hex("ffa474"),dusk),Mix(Hex(high),Hex("334571"),.48),night);
-            var distant=Mix(Hex(ridge),Hex("23305b"),night*.69);
-            var dark=Mix(Hex(pine),Hex("040e29"),night*.5);
-            var sun=Hex(orb);
-            var rand=new Random(scene.Id.Sum(c=>(int)c)+scene.Variant*997);
-            double cx=scene.Id is "moon" or "festival"?975:1100;
-            if(scene.Variant!=0)cx+=rand.Next(-215,108);
-            double cy=278+Math.Sin(hour/24*Math.PI*2)*44;
-            dc.DrawRectangle(Fade(top,horizon),null,new Rect(0,0,1600,590));
-            dc.PushOpacity(night);
-            foreach(var p in Dust)if(p.y<450)dc.DrawEllipse(Brushes.White,null,new(p.x,p.y),p.speed,p.speed);
-            dc.Pop();
-            Glow(dc,new(cx,cy),330,sun,95);
-            double radius=scene.Id=="moon"?129:77;
-            dc.DrawEllipse(Paint(sun),null,new(cx,cy),radius,radius);
-            bool snow=scene.Id is "winter" or "christmas";
-            for(int i=0;i<4;i++){
-                var color=Mix(Mix(horizon,distant,.32+i*.18),dark,i*.15);
-                List<Point> line=new();
-                double phase=rand.NextDouble()*6,bump=0;
-                for(int x=-8;x<=1610;x+=5){
-                    bump=bump*.92+rand.NextDouble()*7-3.5;
-                    double y=390+55*i+Math.Sin(x/148.0+phase)*50+Math.Cos(x/44.0+phase)*15
-                        -Math.Pow(Math.Abs(x-954)/950.0,1.8)*(145+i*17)+bump;
-                    y=Math.Min(y,558+i*6);
-                    line.Add(new(x,y));
-                }
-                var fill=Fade(color,Mix(color,horizon,.32));
-                Shape(dc,fill,[..line,new(1610,590),new(-8,590)]);
-                if(snow&&i<2){
-                    var cap=line.AsEnumerable().Reverse().Select(p=>new Point(p.X,p.Y+Math.Max(0,371+50*i-p.Y)*rand.NextDouble()*.62));
-                    Shape(dc,Paint(Mix(horizon,Colors.White,.4)),[..line,..cap]);
-                }
-                if(i==3)foreach(var p in line.Where(p=>p.X<680||p.X>1280)){
-                    double h=rand.Next(6,40);
-                    Shape(dc,Paint(color),new(p.X-6,p.Y+4),new(p.X,p.Y-h),new(p.X+6,p.Y+4));
-                }
-            }
-            dc.DrawRectangle(Fade(Mix(distant,horizon,.77),Mix(distant,dark,.6)),null,new Rect(0,590,1600,312));
-            for(int i=0;i<460;i++){
-                double y=592+rand.NextDouble()*304;
-                bool light=i<175;
-                double x=light?cx+(rand.NextDouble()-.5)*(70+(y-590)*.88):rand.NextDouble()*1600;
-                dc.PushOpacity(rand.NextDouble()*(light?.65:.24));
-                dc.DrawEllipse(Paint(light?sun:dark),null,new Point(x,y),rand.Next(3,57),rand.NextDouble()*2+.6);
-                dc.Pop();
-            }
-            var land=Paint(Mix(distant,dark,.7));
-            Shape(dc,land,new(0,480),new(230,512),new(537,605),new(765,636),new(0,639));
-            Shape(dc,land,new(1600,487),new(1440,561),new(1260,598),new(1168,610),new(1600,614));
-            var ink=Paint(dark);
-            void Tree(double x,double y,double h){
-                dc.DrawRectangle(ink,null,new(x-h*.018,y-h,h*.036,h));
-                for(int k=0;k<7;k++){
-                    double w=h*(.056+.021*k),a=y-h+k*h*.105;
-                    Shape(dc,ink,new(x,a-h*.05),new(x-w,a+.23*h),new(x-w*.4,a+.208*h),new(x,a+.233*h),new(x+w,a+.23*h));
-                    if(snow)Shape(dc,Paint(Mix(dark,horizon,.61)),new(x,a-h*.05),new(x-w,a+.23*h),new(x-w*.36,a+.147*h));
-                }
-            }
-            for(int i=0;i<125;i++){
-                double x=rand.NextDouble()*570;
-                Tree(x,622-112*(1-x/570),rand.Next(22,119)*(1.5-x/550));
-            }
-            if(scene.Id!="mist"){
-                // A small occupied cabin across the water.
-                dc.DrawRectangle(ink,null,new(470,551,104,66));
-                Shape(dc,ink,new(450,558),new(493,507),new(547,507),new(594,558));
-                if(snow)Shape(dc,Paint(horizon),new(450,558),new(493,507),new(547,507),new(594,558),new(572,547),new(494,516));
-                for(int x=481;x<570;x+=26){
-                    dc.DrawRectangle(BrushOf("ffd38b"),null,new(x,570,11,17));
-                    Glow(dc,new(x+5,578),39,Hex("ffbd4d"),125);
-                }
-            }
-            Shape(dc,ink,new(0,684),new(180,748),new(392,811),new(680,900),new(0,900));
-            Shape(dc,ink,new(1600,661),new(1380,757),new(1280,839),new(1050,900),new(1600,900));
-            for(int i=0;i<65;i++){
-                double x=rand.NextDouble()*480;
-                Tree(x,745+x*.34,(490-x)*(.18+rand.NextDouble()*.62));
-                Tree(1600-x*.8,726+x*.46,(490-x)*(.2+rand.NextDouble()*.7));
-            }
-            Tree(1480,810,531);Tree(116,800,410);
-        }
-        group.Freeze();return group;
-    }
     Brush[]? inks;
     Pen? stroke;
     void Effects(DrawingContext dc,double t){
-        string fx=scene.Local?scene.Particles:scene.Id switch{
-            "winter" or "christmas"=>"snow","spring" or "blossom"=>"pink","autumn"=>"leaves","river"=>"rain",
-            "festival" or "moon"=>"lantern","mist"=>"fog","safe"=>"none",_=>"firefly"};
+        string fx=scene.Local?scene.Particles:design?.Effect??"none";
         if(fx=="none")return;
-        if(!scene.Local){
-            var cloud=fx=="fog"?Mist:Cloud;
-            for(int i=0;i<(prefs.Economy?3:7);i++)dc.DrawEllipse(cloud,null,new(140+i*251+Math.Sin(t*.07+i)*110,403+Math.Sin(i)*68),260,5+i*1.6);
+        if(fx=="fog"){
+            for(int i=0;i<3;i++)dc.DrawEllipse(Mist,null,new(920+i*245+Math.Sin(t*.14+i)*110,400+Math.Sin(i)*68),202,6+i*2);
+            return;
         }
-        if(fx=="fog")return;
-        if(fx=="lantern"){
-            for(int i=0;i<6;i++){
-                double x=100+258*i+Math.Sin(t*.8+i)*7,y=68+Math.Sin(i*15)*41+26;
-                dc.PushTransform(new RotateTransform(Math.Sin(t+i)*4,x,0));
-                dc.DrawLine(new Pen(BrushOf("562233"),3),new(x,0),new(x,y+74));
-                Glow(dc,new(x,y),107,Hex("ff8a39"),166);
-                dc.DrawEllipse(BrushOf("eb5531"),null,new(x,y),28,39);
-                dc.DrawEllipse(BrushOf("ffae54"),null,new(x,y),16,38);
-                dc.Pop();
-            }
-            fx="firefly";
-        }
-        var tint=fx switch{"rain"=>"c0edff","leaves"=>"ff9a48","pink"=>"ffc4cf","snow"=>"ffffff",_=>"ffe79a"};
+        var tint=fx switch{"stars"=>"fff1c6","embers"=>"ffbe64","shimmer"=>"fcfff7","steam"=>"ffecdd","rain"=>"c0edff","leaves"=>"ff9a48","pink"=>"ffc4cf","snow"=>"ffffff",_=>"ffe79a"};
         inks??=Enumerable.Range(0,9).Select(i=>{var c=Hex(tint);c.A=(byte)(40+i*22);return (Brush)Paint(c);}).ToArray();
         if(stroke==null){stroke=new Pen(inks[5],1.5);stroke.Freeze();}
         int count=fx is "rain" or "snow"?115:48;
@@ -264,8 +160,17 @@ sealed class SceneView:FrameworkElement,IDisposable
         for(int i=0;i<count;i++){
             var (x,y,v)=Dust[i];
             double a=t*v+i;
+            if(design!=null&&fx is ("firefly" or "shimmer" or "steam" or "stars" or "embers")){
+                x=780+x*.46;
+                y=fx switch{
+                    "steam"=>435-((y+t*v*26)%205),
+                    "embers"=>830-(y+t*v*25)%815,
+                    "shimmer"=>420+y*.45,
+                    _=>y};
+            }
             x+=Math.Sin(a*.56)*36;
-            y=fx=="firefly"?y+Math.Sin(a)*16:(y+v*t*(fx=="rain"?365:26))%966-32;
+            if(fx is "firefly" or "shimmer" or "stars")y+=Math.Sin(a)*16;
+            else if(fx is not ("steam" or "embers"))y=(y+v*t*(fx=="rain"?365:26))%966-32;
             var brush=inks[(int)Math.Round(4+4*Math.Sin(a))];
             if(fx=="rain")dc.DrawLine(stroke,new(x,y),new(x-7,y+24));
             else if(fx is "leaves" or "pink"){
@@ -274,7 +179,7 @@ sealed class SceneView:FrameworkElement,IDisposable
             }else dc.DrawEllipse(brush,null,new(x,y),2.7*v,2.7*v);
         }
     }
-    static readonly Brush Mist=BrushOf("3dffffff"),Cloud=BrushOf("19ffffff");
+    static readonly Brush Mist=BrushOf("2affffff");
     protected override void OnRender(DrawingContext dc){
         double w=ActualWidth,h=ActualHeight;
         if(w<=0||h<=0)return;
@@ -308,12 +213,38 @@ sealed class SceneView:FrameworkElement,IDisposable
         }else{
             double dpi=VisualTreeHelper.GetDpi(this).DpiScaleX;
             int pixels=Math.Clamp((int)Math.Ceiling(r.Width*dpi/16)*16,320,thumbnail?480:2560);
-            if(background==null||minute!=(int)now.TotalMinutes||background.PixelWidth!=pixels){
-                minute=(int)now.TotalMinutes;background=Bake(now.TotalHours,pixels);
+            if(design!=null){
+                minute=(int)now.TotalMinutes;
+                if(background==null||Math.Abs(background.PixelWidth-Math.Min(2400,pixels))>96){
+                    using var input=typeof(Design).Assembly.GetManifestResourceStream($"plates.{scene.Id}.jpg")!;
+                    var image=new BitmapImage();
+                    image.BeginInit();image.CacheOption=BitmapCacheOption.OnLoad;image.DecodePixelWidth=Math.Min(2400,pixels);
+                    image.StreamSource=input;image.EndInit();image.Freeze();background=image;
+                }
+                double pan=(scene.Variant*37%31);
+                if(design.Reverse)dc.PushTransform(Flip);
+                dc.DrawImage(background,scene.Variant==0?Full:new Rect(-pan,-pan*.55,1632,918));
+                if(design.Reverse)dc.Pop();
+                double shade=Night(now.TotalHours)*.21;
+                if(shade>0)dc.DrawRectangle(Paint(Color.FromArgb((byte)(shade*255),8,21,48)),null,Full);
+                var warm=Math.Max(0,1-Math.Abs(now.TotalHours-17.5)/1.6);
+                if(warm>0)dc.DrawRectangle(Paint(Color.FromArgb((byte)(warm*25),255,116,42)),null,Full);
+            }else{
+                // Asset-independent static fallback, even if a media decoder is unavailable.
+                dc.DrawRectangle(new LinearGradientBrush(Hex("4d93bb"),Hex("ffe3a5"),90),null,Full);
+                dc.DrawEllipse(BrushOf("fff2ce"),null,new(1100,365),92,92);
+                dc.DrawGeometry(BrushOf("345579"),null,Geometry.Parse("M0 643 L427 333 873 659 1261 416 1600 630 1600 900 0 900Z"));
+                dc.DrawRectangle(new LinearGradientBrush(Hex("a2ced2"),Hex("124069"),90),null,new(0,664,1600,236));
+                dc.DrawGeometry(BrushOf("0c3148"),null,Geometry.Parse("M0 532 L555 715 0 804Z M1600 585 L1212 731 1600 758Z"));
             }
-            dc.DrawImage(background,Full);
         }
-        if(scene.Caption.Length>0&&w>=600&&h>=w*.50)dc.DrawDrawing(lettering??=Caption());
+        if(design!=null&&prefs.Caption){
+            double left=Math.Max(0,-r.X*1600/r.Width);
+            double shift=design.Reverse?(design.Motif is "ice" or "snow" or "lotus" or "bamboo" or "fan"?790:660)-Math.Max(0,left-40):Math.Max(0,left-150);
+            dc.PushTransform(new TranslateTransform(shift,0));
+            dc.DrawDrawing(lettering??=Caption());
+            dc.Pop();
+        }
         dc.Pop();dc.Pop();
         DrawMotion(t);
     }

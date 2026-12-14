@@ -27,6 +27,42 @@ static class Tests
         File.WriteAllText(Path.Combine(args[1],"frames.txt"),$"{view.ActualWidth}x{view.ActualHeight} {(view.Frames-start)/sw.Elapsed.TotalSeconds:F2} updates/sec");
         return 0;
     }
+    static void Proofs(Library lib,Settings settings,string root){
+        var plates=Design.Map.Values.ToList();
+        var days=Enumerable.Range(0,365).Select(i=>Almanac.Get(new DateTime(2026,1,1).AddDays(i),settings)).ToList();
+        var sample=new[]{"festival","dragon","moon","christmas","term04","term11","term24","roots"};
+        void Sheet(List<Design> batch,string name,int columns,int width){
+            int height=width*9/16;
+            var canvas=new DrawingVisual();
+            using(var dc=canvas.RenderOpen()){
+                for(int i=0;i<batch.Count;i++){
+                    var design=batch[i];
+                    var item=lib.All.First(x=>x.Id==design.Key);
+                    var day=days.FirstOrDefault(x=>x.Events.FirstOrDefault()?.Theme==item.Id);
+                    if(design.Key.StartsWith("term")){
+                        var date=days.First(x=>x.Events.Any(e=>e.Id==item.Id)).Date;
+                        day=Almanac.Get(date,new Settings{Taiwan=false,International=false});
+                    }
+                    if(item.Id=="festival")day=Almanac.Get(new(2026,2,17),settings);
+                    if(item.Id=="roots")day=Almanac.Get(new(2026,12,14),settings);
+                    if(day!=null)item=lib.Pick(day,settings);
+                    else item=item with{Caption="時 景\n"+design.Label+"\n四季風物"};
+                    using var view=new SceneView(item,settings);
+                    view.Measure(new Size(1600,900));view.Arrange(new Rect(0,0,1600,900));view.UpdateLayout();
+                    var bitmap=new RenderTargetBitmap(width,height,96*width/1600d,96*width/1600d,PixelFormats.Pbgra32);
+                    bitmap.Render(view);
+                    dc.DrawImage(bitmap,new Rect(i%columns*width,i/columns*height,width,height));
+                }
+            }
+            var result=new RenderTargetBitmap(columns*width,(batch.Count+columns-1)/columns*height,96,96,PixelFormats.Pbgra32);
+            result.Render(canvas);
+            var jpg=new JpegBitmapEncoder{QualityLevel=94};jpg.Frames.Add(BitmapFrame.Create(result));
+            using var stream=File.Create(Path.Combine(root,name+".jpg"));jpg.Save(stream);
+        }
+        Sheet(plates.Take(24).ToList(),"terms",4,400);
+        Sheet(plates.Skip(24).ToList(),"occasions",5,320);
+        Sheet(sample.Select(x=>Design.Map[x]).ToList(),"showcase",2,800);
+    }
     public static int Run(string[] args){
         if(args.Length==4&&args[0]=="--render-test")return RenderTest(args);
         if(args.Length!=2||!Directory.Exists(args[1]))return 2;
@@ -62,6 +98,7 @@ static class Tests
                 DateTime clock=new(2026,12,14);
                 using var engine=new Engine(store,()=>clock);
                 var s=store.S;var lib=store.Lib;
+                if(args[0]=="--proof"){Proofs(lib,s,root);return 0;}
                 Day Day(int m,int d,int year=2026)=>Almanac.Get(new(year,m,d),s);
                 Check(Day(2,17).Events.First().Id=="springfest"&&Day(6,19).Events.First().Id=="dragon"&&Day(9,25).Events.First().Id=="moon","lunar festivals");
                 Check(Day(6,27,2028).Lunar=="農曆閏五月初五"&&!Day(6,27,2028).Events.Any(x=>x.Id=="dragon")&&Day(12,22,2033).Lunar=="農曆閏十一月初一","leap months");
@@ -71,6 +108,12 @@ static class Tests
                 var days=dates.Select(d=>Almanac.Get(d,s)).ToList();
                 Check(days.Last().Date==new DateTime(2035,12,31)&&days.SelectMany(x=>x.Events).Count(x=>x.Category=="節氣")==240,"3652 dates & 240 terms");
                 Check(dates.Select(Daily.Title).Distinct().Count()==366&&dates.All(x=>Daily.Text(x).Length>3)&&days.All(x=>lib.Pick(x,s).Variant==Daily.Key(x.Date)),"366 unique daily stories, deterministic variants, "+Daily.World.Count+" UN observances");
+                var termScenes=days.SelectMany(day=>day.Events.Where(e=>e.Category=="節氣")).Select(e=>e.Theme).Distinct().ToArray();
+                Check(termScenes.Length==24&&termScenes.All(id=>Design.Map.ContainsKey(id)),"all terms resolve to illustrated plates");
+                Check(lib.Pick(Day(12,21,2028),s).Id=="term24"||lib.Pick(Day(12,22,2028),s).Id=="term24","solstice illustration beats general observance");
+                Check(lib.Pick(Day(6,19),s).Id=="dragon"&&lib.Pick(Day(3,3),s).Id=="lantern"&&lib.Pick(Day(12,25),s).Id=="christmas","holiday identities");
+                Check(s.Economy&&Design.Map.Count==49&&termScenes.Select(id=>Design.Map[id].Motif).Distinct().Count()==24,"economy default and 24 distinct solar motifs");
+                Check(Design.Map.Values.Select(x=>x.Face).Distinct().Count()>=5&&Design.Map.Values.All(x=>typeof(Tests).Assembly.GetManifestResourceInfo($"plates.{x.Key}.jpg")!=null),"font families and packaged plates");
                 var window=new Shell(engine){ShowActivated=false,ShowInTaskbar=false,WindowStartupLocation=WindowStartupLocation.Manual,Left=-15000,Top=-15000};
                 window.Show();
                 for(int i=0;i<5;i++){

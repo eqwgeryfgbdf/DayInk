@@ -111,7 +111,7 @@ sealed partial class Shell:Window
             DockPanel.SetDock(b,Dock.Top);side.Children.Add(b);
         }
         status.Text="●   "+app.Status;status.Foreground=B("Accent");status.TextWrapping=TextWrapping.Wrap;
-        var foot=Stack(status,Gap(8),Txt("主螢幕   ·   v0.3.0",12,"Dim"));
+        var foot=Stack(status,Gap(8),Txt("主螢幕   ·   v0.3.1",12,"Dim"));
         foot.Margin=new(24,0,16,26);DockPanel.SetDock(foot,Dock.Bottom);side.Children.Add(foot);
         root.Children.Add(side);
         var scroll=new ScrollViewer{Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Padding=new(30,23,30,18)};
@@ -122,12 +122,19 @@ sealed partial class Shell:Window
     void Heading(string title,string description,UIElement? tail=null){
         Add(Pair(Stack(Txt(title,27,"Ink",true),Gap(6),Txt(description,14,"Dim")),tail??Gap()),Gap(18));
     }
+    TextBlock Themed(string label,double size,Scene item,string color="Ink"){
+        var block=Txt(label,size,color,true);
+        if(Design.Find(item.Id) is Design art){
+            block.FontFamily=new FontFamily(art.Face);block.FontWeight=art.Weight;
+        }
+        return block;
+    }
     FrameworkElement Art(Scene scene,double height,bool thumb=false){
         var box=new Border{Height=height,CornerRadius=new(14),Background=B("Soft")};
         box.SizeChanged+=(_,_)=>box.Clip=new RectangleGeometry(new Rect(0,0,box.ActualWidth,box.ActualHeight),14,14);
         void Error(){box.Child=Txt("無法預覽這項素材，請檢查檔案或媒體解碼器。",14,"Dim");}
         try{
-            var v=new SceneView(scene,S,thumb,Error);views.Add(v);box.Child=v;
+            var v=new SceneView(scene,S,thumb,Error,true);views.Add(v);box.Child=v;
             if(!thumb){preview=v;v.Pause(S.Still||app.Manual||app.Eco);}
         }catch{Error();}
         return box;
@@ -158,7 +165,7 @@ sealed partial class Shell:Window
         }
         buttons.Children.Add(Btn("選擇桌布",()=>Go(1)));
         if(S.Fixed!=""||S.Temporary!="")buttons.Children.Add(Btn("套用智慧模式",()=>{app.Apply("");Go(0);}));
-        Add(Pair(Stack(Txt(current.Name,22,"Ink",true),Gap(3),Txt($"{mode}    ·    {current.Kind}    ·    {current.Author}",13,"Dim")),buttons),Gap(15));
+        Add(Pair(Stack(Themed(current.Name,25,current),Gap(3),Txt($"{mode}    ·    {current.Kind}    ·    {current.Author}",13,"Dim")),buttons),Gap(15));
         if(S.First){
             Add(Card(Stack(Pair(Txt("初次設定   ·   繁體中文 / 台灣",15,"Ink",true),Btn("文化偏好",()=>Go(4))),
                 Row(Check("台灣節慶",S.Taiwan,v=>{S.Taiwan=v;Go(0);}),Check("國際日",S.International,v=>{S.International=v;Go(0);}),

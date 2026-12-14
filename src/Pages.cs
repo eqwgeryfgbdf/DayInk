@@ -10,7 +10,7 @@ sealed partial class Shell
         System.Windows.Automation.AutomationProperties.SetName(input,"搜尋桌布");
         void Populate(){
             Release();grid.Children.Clear();
-            var matches=Lib.All.Where(x=>filter switch{"收藏"=>Lib.Favorites.Contains(x.Id),"已匯入"=>x.Local,"全部"=>true,_=>x.Kind==filter})
+            var matches=Lib.All.Where(x=>filter switch{"收藏"=>Lib.Favorites.Contains(x.Id),"已匯入"=>x.Local,"節日" or "節氣"=>!x.Local&&x.Tags?.Contains(filter)==true,"全部"=>true,_=>x.Kind==filter})
                 .Where(x=>(x.Name+x.Author+string.Join(' ',x.Tags??[])).Contains(search,StringComparison.OrdinalIgnoreCase)).ToList();
             if(matches.Count==0){grid.Children.Add(Txt("找不到符合條件的桌布。",14,"Dim"));return;}
             foreach(var item in matches){
@@ -21,14 +21,14 @@ sealed partial class Shell
                 art.Content=Art(item,132,true);art.Padding=new(0);art.HorizontalContentAlignment=HorizontalAlignment.Stretch;
                 art.Margin=new(0);art.ToolTip=item.Name+" · 預覽";
                 var info=Btn(item.Name,()=>Detail(item));info.Margin=new(0);info.Padding=new(1,2,1,2);info.Background=Brushes.Transparent;
-                info.Content=Stack(Txt(item.Name,15,"Ink",true),Gap(3),Txt(item.Kind+"  ·  "+(item.Local?"已匯入":"內建"),12,"Dim"));
+                info.Content=Stack(Themed(item.Name,16,item),Gap(3),Txt(item.Kind+"  ·  "+(item.Local?"已匯入":"內建"),12,"Dim"));
                 info.HorizontalContentAlignment=HorizontalAlignment.Left;
                 var card=Card(Stack(art,Gap(8),Pair(info,star)),10);card.Margin=new(0,0,12,13);
                 grid.Children.Add(card);
             }
         }
         input.TextChanged+=(_,_)=>{search=input.Text.Trim();Populate();};
-        var combo=Combo(["全部","動畫","影片","靜態","收藏","已匯入"],filter,s=>{filter=s;Populate();});
+        var combo=Combo(["全部","節日","節氣","動畫","影片","靜態","收藏","已匯入"],filter,s=>{filter=s;Populate();});
         Add(Txt("搜尋名稱、作者或標籤",13,"Dim"),Gap(5),Pair(input,combo),Gap(17),grid);
         Populate();
     }
@@ -39,7 +39,7 @@ sealed partial class Shell
         var buttons=Row(Btn("套用並固定",()=>{app.Apply(item.Id);Go(0);},true),
             Btn("僅套用到今天",()=>{app.Apply(item.Id,true);Go(0);}),
             Btn(Lib.Favorites.Contains(item.Id)?"★  已收藏":"☆  收藏",()=>{app.Data.Star(item);Detail(item);}));
-        if(item.Tags is {Length:>0})buttons.Children.Add(Btn(S.Scheduled.Contains(item.Id)?"取消節日排程":"套用至對應節日",()=>{
+        if(item.Local&&item.Tags is {Length:>0})buttons.Children.Add(Btn(S.Scheduled.Contains(item.Id)?"取消節日排程":"套用至對應節日",()=>{
             if(!S.Scheduled.Add(item.Id))S.Scheduled.Remove(item.Id);
             app.Data.Save();app.Update();Detail(item);
         }));
@@ -92,7 +92,7 @@ sealed partial class Shell
         var panel=Card(Stack(Pair(Txt(selected.ToString("yyyy 年 M 月"),20,"Ink",true),Row(back,forward)),Gap(),month),14);
         var infoStack=Stack(Art(item,165),Gap(14),Txt($"{selected:M/d}    {d.Lunar}",15,"Ink",true),Gap(6));
         if(d.Events.Count==0)infoStack.Children.Add(Txt(d.Summary,13,"Dim"));
-        foreach(var ev in d.Events)infoStack.Children.Add(Txt(ev.Name+"  ·  "+ev.Category,14,"Accent"));
+        foreach(var ev in d.Events)infoStack.Children.Add(Themed(ev.Name+"  ·  "+ev.Category,16,item,"Accent"));
         infoStack.Children.Add(Gap(10));infoStack.Children.Add(Txt("智慧主題   "+item.Name,14,"Ink",true));infoStack.Children.Add(Gap());
         infoStack.Children.Add(Btn("套用並固定此場景",()=>{app.Apply(item.Id,false,item.Variant);Go(0);}));
         var details=Card(infoStack,14);details.Width=252;details.Margin=new(14,0,0,14);
@@ -118,7 +118,7 @@ sealed partial class Shell
             Txt("關閉視窗後可從系統匣開啟、暫停或結束時景。",13,"Dim"))),
         Card(Stack(Txt("文化與日期",16,"Ink",true),Gap(7),
             Row(Check("台灣節慶",S.Taiwan,v=>{S.Taiwan=v;app.Update();}),Check("國際日",S.International,v=>{S.International=v;app.Update();}),Check("二十四節氣",S.Terms,v=>{S.Terms=v;app.Update();})),
-            Check("智慧桌布上顯示日期、節日與時景日題",S.Caption,v=>{S.Caption=v;app.Refresh();}),
+            Check("顯示內建桌布題字，智慧模式加上日期與短句",S.Caption,v=>{S.Caption=v;app.Refresh();}),
             Txt($"2026–2035 年曆表取自香港天文台。另收錄 {Daily.World.Count} 個聯合國國際日及 366 則原創時景日題。",13,"Dim"))),
         Card(Stack(Pair(Txt("桌布縮放",16,"Ink",true),Combo(["填滿","符合","延展"],S.Fit,v=>{S.Fit=v;app.Refresh();})),Gap(),
             Txt("素材無法讀取時會改用季節或靜態場景。桌面掛載失敗時保留 Windows 原桌布。",13,"Dim"))),
@@ -130,7 +130,7 @@ sealed partial class Shell
     void Export(){
         var save=new SaveFileDialog{Filter="文字紀錄|*.txt",FileName="ChronoWall-log.txt"};
         if(save.ShowDialog(this)==true){
-            app.Data.Log($"report.OS={Environment.OSVersion.Version}.tier={RenderCapability.Tier>>16}.fps={S.Fps}");
+            app.Data.Log($"report.OS={Environment.OSVersion.Version}.tier={RenderCapability.Tier>>16}.fps={(S.Economy?8:S.Fps)}");
             File.Copy(app.Data.LogPath,save.FileName,true);
         }
     }

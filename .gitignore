@@ -1,5 +1,7 @@
 .build/
 src/bin/
 src/obj/
+tools/bin/
+tools/obj/
 dist/
 *.user

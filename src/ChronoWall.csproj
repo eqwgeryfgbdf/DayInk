@@ -5,7 +5,7 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>ChronoWall</AssemblyName>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <Company>EMO Lab</Company>
     <ApplicationIcon>../assets/app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -19,6 +19,7 @@
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../assets/plates/*.jpg" LogicalName="plates.%(Filename).jpg"/>
     <EmbeddedResource Include="../assets/topics.txt" LogicalName="topics.txt" /><EmbeddedResource Include="../assets/dates.csv" LogicalName="dates.csv" />
     <Content Include="../assets/Tide.mp4;../assets/Tide.jpg;../assets/NOTICE.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   </ItemGroup>

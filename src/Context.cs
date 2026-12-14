@@ -50,37 +50,37 @@ static class Almanac
         if(s.Taiwan){
             switch(date.Month*100+date.Day){
                 case 101: Add("new","元旦","國定節日","dawn",85);break;
-                case 228: Add("peace","二二八和平紀念日","紀念日","mist",120);break;
-                case 404: Add("child","兒童節","國定節日","spring",60);break;
-                case 501: Add("labor","勞動節","國定節日","summer",65);break;
+                case 228: Add("peace","二二八和平紀念日","紀念日","peace",120);break;
+                case 404: Add("child","兒童節","國定節日","play",60);break;
+                case 501: Add("labor","勞動節","國定節日","city",65);break;
                 case 808: Add("father","父親節","文化紀念日","dawn",52);break;
-                case 1010: Add("national","國慶日","國定節日","dawn",89);break;
+                case 1010: Add("national","國慶日","國定節日","fireworks",89);break;
             }
             if(date.Month==5 && date.DayOfWeek==DayOfWeek.Sunday && date.Day is >=8 and <=14)
                 Add("mother","母親節","文化紀念日","blossom",55);
             if(!start.leap)switch(start.m*100+d){
                 case 101: Add("springfest","春節","傳統節日","festival",110);break;
-                case 115: Add("lantern","元宵節","傳統節日","festival",100);break;
-                case 505: Add("dragon","端午節","傳統節日","river",100);break;
-                case 707: Add("seven","七夕","傳統節日","blossom",80);break;
+                case 115: Add("lantern","元宵節","傳統節日","lantern",100);break;
+                case 505: Add("dragon","端午節","傳統節日","dragon",100);break;
+                case 707: Add("seven","七夕","傳統節日","seven",80);break;
                 case 815: Add("moon","中秋節","傳統節日","moon",105);break;
-                case 909: Add("double","重陽節","傳統節日","autumn",90);break;
+                case 909: Add("double","重陽節","傳統節日","double",90);break;
             }
             if(start.m==12 && Starts.Any(x=>x.date==date.AddDays(1)&&x.m==1))Add("eve","除夕","傳統節日","festival",108);
         }
         if(s.International)switch(date.Month*100+date.Day){
-            case 214: Add("valentine","情人節","國際主題日","blossom",50);break;
+            case 214: Add("valentine","情人節","國際主題日","heart",50);break;
             case 1031: Add("halloween","萬聖節","國際主題日","violet",50);break;
             case 1225: Add("christmas","聖誕節","國際主題日","christmas",54);break;
         }
         int md=date.Month*100+date.Day;
         if(s.International&&Daily.World.TryGetValue(md,out string? world)){
-            var topic=md switch{127 or 620 or 830 or 1210 or 1214=>"mist",720 or 630 or 412=>"moon",202 or 322 or 608 or 827=>"river",321 or 422 or 605=>"summer",1023 or 1211=>"winter",_=>season};
+            var topic=Design.World(md);
             Add("un"+md,world,"國際日",topic,30);
         }
         if(Solar.TryGetValue(date,out int n)){
             if(s.Taiwan&&n==7)Add("qingming","清明節","傳統節日","mist",118);
-            if(s.Terms)Add($"term{n:00}",Terms[n-1],"節氣",n switch{7=>"mist",24=>"winter",4 or 8=>"river",_=>season},20);
+            if(s.Terms)Add($"term{n:00}",Terms[n-1],"節氣",$"term{n:00}",42);
         }
         return new(date,lunar,events.OrderByDescending(x=>x.Priority).ThenBy(x=>x.Id,StringComparer.Ordinal).ToList(),season,true);
     }
@@ -128,6 +128,14 @@ class Library
         new("mist","靜謐遠山"),new("blossom","花間微光"),new("violet","紫夜迷霧"),new("christmas","雪夜星燈"),
         new("tide","極光之潮","影片",Path.Combine(AppContext.BaseDirectory,"Tide.mp4"),Path.Combine(AppContext.BaseDirectory,"Tide.jpg")),
         new("safe","湖山靜影","靜態")];
+    public Library(){
+        foreach(var look in Design.Map.Values){
+            var index=All.FindIndex(x=>x.Id==look.Key);
+            string category=look.Key.StartsWith("term")?"節氣":look.Key is "spring" or "summer" or "winter" or "autumn"?"四季":"節日";
+            var entry=new Scene(look.Key,look.Label,Tags:[category]);
+            if(index<0)All.Add(entry);else All[index]=entry;
+        }
+    }
     public HashSet<string> Favorites=new();
     public readonly HashSet<string> Failed=new();
     public Scene Safe=>All.First(x=>x.Id=="safe");
@@ -151,8 +159,8 @@ class Library
                 if(item.Local||item.Kind!="動畫")return item;
                 if(!daily)return item with{Variant=s.Fixed==item.Id?s.FixedVariant:0};
                 string title=day.Events.FirstOrDefault()?.Name??Daily.Title(day.Date);
-                string detail=day.Events.Count==0?Daily.Text(day.Date):Daily.Title(day.Date)+"  ·  "+Daily.Text(day.Date);
-                return item with{Variant=Daily.Key(day.Date),Caption=s.Caption?$"{day.Date:MM  /  dd}   {title}\n{detail}":""};
+                string detail=Verses.Line(day.Events.FirstOrDefault(),day.Date);
+                return item with{Variant=Daily.Key(day.Date),Caption=s.Caption?$"{day.Date:MM · dd}\n{title}\n{detail}":""};
             }
         }
         return Safe;
