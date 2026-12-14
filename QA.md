@@ -1,3 +1,13 @@
+# ChronoWall 0.7.0 驗證紀錄
+
+2026-12-14 以 Windows Installer 管理式解包，336 個檔案的 SHA-256 均與發布目錄相符。解包版的 [134 項檢查](qa/v0.7.0/interface-tests.txt)全部通過。
+
+- 依序切換[繁體中文](qa/v0.7.0/settings.png)、[English](qa/v0.7.0/en-settings.png)、[简体中文](qa/v0.7.0/zh-Hans-settings.png)，再切回繁體中文。測試重新讀取儲存的偏好，並檢查目前作品和題字立即更新。
+- 在 1200 與 880 像素視窗繪製五頁，檢查按鈕寬度、[英文月曆簡稱](qa/v0.7.0/en-calendar.png)和完整提示。以 Rain Water 和「惊蛰」搜尋節氣並開啟作品詳情。
+- 三語版均檢查 2026–2035 年共 3,652 天的曆表、題字及 366 個不同日題標題。未逐句人工校閱所有譯文。
+
+[安裝檔](dist/ChronoWall-0.7.0-win-x64.msi)未簽章，附 [SHA-256 校驗檔](dist/ChronoWall-0.7.0-win-x64.msi.sha256)。本次使用隔離資料及模擬日期，未執行本機安裝、升級、實機桌布掛載或系統匣操作測試。
+
 # ChronoWall 0.6.2 驗證紀錄
 
 2026-12-14 以 Windows Installer 管理式解包，336 個檔案的 SHA-256 均與發布目錄相符。解包版的 [91 項檢查](qa/v0.6.2/interface-tests.txt)全部通過。

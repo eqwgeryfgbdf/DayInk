@@ -1,25 +1,37 @@
-# 時景 ChronoWall 0.6.2
+# 時景 ChronoWall 0.7.0
 
-Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的預覽版，尚未簽章。隨附 .NET 11 Windows Desktop 執行環境，核心功能可離線使用。
+Windows 11 x64 主螢幕動態桌布，支援繁體中文、简体中文和 English。此為可安裝的預覽版，尚未簽章。隨附 .NET 11 Windows Desktop 執行環境，核心功能可離線使用。
 
 ## 安裝與使用
 
-1. 執行 [ChronoWall-0.6.2-win-x64.msi](dist/ChronoWall-0.6.2-win-x64.msi)，安裝至目前使用者的 `%LOCALAPPDATA%\Programs\ChronoWall`。
+1. 執行 [ChronoWall-0.7.0-win-x64.msi](dist/ChronoWall-0.7.0-win-x64.msi)，安裝至目前使用者的 `%LOCALAPPDATA%\Programs\ChronoWall`。
 2. 從開始功能表開啟 ChronoWall。在「今日」依喜好勾選「常見節慶」、「國際日」、「二十四節氣」及「登入時啟動」，按「套用桌布」啟用智慧模式。首次開啟只預覽。
 3. 在「桌布庫」點選作品，可套用並固定、僅套用到今天，或加入收藏。今天限定的桌布在本機日期變動後失效。桌布庫有 49 組情境插畫動畫、一段無聲循環極光影片及一張靜態備援。
 4. 「行事曆」可點選任一天預覽智慧主題。點「套用並固定此場景」會保留該場景構圖。若要重新每日輪替，在「今日」按「套用智慧模式」。
 5. 在「效能 → 播放模式」選擇靜止、節能 8 FPS（預設）、均衡 15 FPS 或細緻 30 FPS。可另外設定全螢幕和電池暫停。「設定」可調整顏色、縮放及智慧桌布上的文字。
 6. 關閉主視窗後常駐系統匣，雙擊圖示可喚回。暫停會保留畫面，停用會卸下桌布視窗，結束會關閉程式。需要移除時，在 Windows 設定的「已安裝的應用程式」找到 ChronoWall。
 
+## 切換語言
+
+按 `Ctrl+5` 開啟設定，在第一列選擇語言。切換後立即生效，重新開啟程式仍會保留選擇。首次使用或從沒有語言設定的版本升級時，預設為繁體中文。
+
+| 語言 | 設定位置 | 畫面範例 |
+| --- | --- | --- |
+| 繁體中文 | 設定 → 外觀與桌布 → 語言 | [設定](qa/v0.7.0/settings.png) |
+| 简体中文 | 设置 → 外观与壁纸 → 语言 | [设置](qa/v0.7.0/zh-Hans-settings.png) · [今天](qa/v0.7.0/zh-Hans-today.png) |
+| English | Settings → Appearance & wallpaper → Language | [Settings](qa/v0.7.0/en-settings.png) · [Today](qa/v0.7.0/en-today.png) · [Calendar](qa/v0.7.0/en-calendar.png) |
+
+介面、系統匣選單、日期格式、內建作品名稱、節日、日題與桌布題字會隨語言切換。可用目前語言搜尋作品，例如「驚蟄」、「惊蛰」或「Awakening of Insects」。英文月曆部分格子使用簡稱，滑鼠移到日期上或選取日期可查看完整名稱。使用者匯入的作品名稱、收藏、節日日期與排程不變。Windows 原生對話框的按鈕可能沿用系統語言。
+
 ## 瀏覽與預覽
 
-![淺色首頁與桌布預覽](qa/v0.6.2/today.png)
+![淺色首頁與桌布預覽](qa/v0.7.0/today.png)
 
 - 左側依序為「今日」、「桌布庫」、「行事曆」、「效能」和「設定」。按 `Ctrl+1` 到 `Ctrl+5` 可切換頁面。播放狀態可在「效能」查看。
-- 「今日」與[作品詳情](qa/v0.6.2/detail.png)的右上角可收藏或全螢幕預覽。按 `Esc` 離開預覽。單純預覽不會變更桌布。
+- 「今日」與[作品詳情](qa/v0.7.0/detail.png)的右上角可收藏或全螢幕預覽。按 `Esc` 離開預覽。單純預覽不會變更桌布。
 - 桌布庫能依名稱、作者或標籤搜尋，也能搭配分類與收藏篩選。搜尋框內按 `Esc` 清除文字。從詳情返回時，會保留搜尋、分類和捲動位置。
-- [行事曆](qa/v0.6.2/calendar.png)在[窄視窗](qa/v0.6.2/compact-calendar.png)以圓點提示節日與節氣。選取日期後，右側會列出當天的節日、節氣或插畫主題及對應桌布。
-- 「設定 → 介面外觀」可跟隨系統，或指定淺色與深色。可先查看[深色首頁](qa/v0.6.2/dark.png)與[深色桌布庫](qa/v0.6.2/dark-gallery.png)。
+- [行事曆](qa/v0.7.0/calendar.png)在[窄視窗](qa/v0.7.0/compact-calendar.png)以圓點提示節日與節氣。選取日期後，右側會列出當天的節日、節氣或插畫主題及對應桌布。
+- 「設定 → 介面外觀」可跟隨系統，或指定淺色與深色。可先查看[深色首頁](qa/v0.7.0/dark.png)與[深色桌布庫](qa/v0.7.0/dark-gallery.png)。
 
 ## 切換水彩與幾何插畫
 
@@ -28,7 +40,7 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 - 水彩版採用 49 張預先生成的原畫，光暈、薄霧、花瓣、雨雪、水面反光和煙火由程式依主題分層繪製。原畫中的山林、建築、船和人物保持原姿。播放及換日均在本機完成，不呼叫 AI 服務。讀不到水彩圖時回到同主題的幾何版。
 - 幾何版保留原有透明圖層與動畫。兩種畫風都使用「林間微光」、無特定地標的河畔與煙花場景。首頁、行事曆及桌布題字共用同一個主題名稱。例如 2 月 28 日顯示「白鴿與橄欖枝」，10 月 10 日顯示「煙花映城」，12 月 14 日顯示「林間微光」。
 - 智慧模式保留 104 個國際日的日期與插畫排程，其中 10 個日期以作品名稱顯示，行事曆將這些作品標為「插畫主題」。
-- [設定畫面](qa/v0.6.2/settings.png) · [桌布庫](qa/v0.6.2/gallery.png) · [水彩插畫生成提示](docs/WATERCOLOR-PROMPTS.md)
+- [設定畫面](qa/v0.7.0/settings.png) · [桌布庫](qa/v0.7.0/gallery.png) · [水彩插畫生成提示](docs/WATERCOLOR-PROMPTS.md)
 
 ### 題字選用
 
@@ -57,7 +69,7 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 
 桌布庫縮圖固定顯示靜態姿態，視窗預覽最高 15 FPS。影片在動態模式使用來源幀率，靜止時優先使用封面，沒有封面時停在開頭。匯入的分層套件沿用其原始動畫設定。
 
-[節氣圖錄](qa/v0.5.0/terms.jpg) · [其他 25 款](qa/v0.5.0/occasions.jpg) · [逐格對照](qa/v0.5.0/motion.jpg) · [直向範例](qa/v0.5.0/term04-360.png) · [效能設定](qa/v0.6.2/performance.png)
+[節氣圖錄](qa/v0.5.0/terms.jpg) · [其他 25 款](qa/v0.5.0/occasions.jpg) · [逐格對照](qa/v0.5.0/motion.jpg) · [直向範例](qa/v0.5.0/term04-360.png) · [效能設定](qa/v0.7.0/performance.png)
 
 ## 每日內容
 
@@ -87,6 +99,8 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 ## 建置與驗證
 
 使用 PowerShell 7、.NET SDK 11 及 WiX CLI 5.0.2。於專案根目錄執行 `./build.ps1`，可用 -Dotnet、-Wix、-Feed 指定 SDK 執行檔、WiX 執行檔及 NuGet 來源。MSI 與 SHA-256 在 dist。媒體、字型與曆表已隨原始碼附上。水彩原圖位於 assets/paintings，動效在 src/Watercolor.cs。幾何版繪圖程式位於 tools 的 Studio、Seasons、Details、Landscape 和 Parts。從專案根目錄執行 `dotnet run --project tools/Studio.csproj -c Release` 重建 assets/plates 與 assets/parts。末尾加上 `-- term04` 可只產生「雨水」。透明圖層檔名含作品編號、物件序號與座標。改動圖層邊界後請核對同一物件是否留下舊座標檔，建置時會檢查重複圖層。調整設計時同步檢查 src/Design.cs 及 src/Verses.cs。若需重建其他內容，tools/dates.py 使用香港天文台英文文字表，tools/art.py 使用 Pillow 及 imageio-ffmpeg。
+
+翻譯資源隨程式離線提供。`assets/strings.tsv` 前三欄依序為繁體中文原文、簡體中文及英文，選填的第四欄是英文月曆簡稱。`assets/topics.txt`、`assets/topics.zh-Hans.txt` 和 `assets/topics.en.txt` 依閏年日期排列，每份 366 行，每行以「／」分隔標題及短句。
 
 `ChronoWall.exe --ui <測試目錄>` 使用模擬日期與隔離資料，檢查曆表、日題、題字及舊版偏好，並在螢幕外繪製五頁、測試操作及輸出截圖與 test.txt。請指定已建立的空白目錄。
 
