@@ -14,7 +14,7 @@ sealed partial class Illustration
                 if(High)Glints(14,1122,816,409,46);break;
             case "dragon":
                 for(int i=0;i<6;i++){
-                    var hit=Cycle(6);
+                    var hit=Cycle(6,.5);
                     Wake(793+i*75,673,hit,56);
                     if(High&&hit<.47)for(int k=0;k<6;k++)
                         Oval("dbfffddd",793+i*75-hit*28*k,673-Sin(hit*PI/.47)*k*8,3,3);

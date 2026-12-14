@@ -99,6 +99,7 @@ static partial class Tests
                 DateTime clock=new(2026,12,14);
                 using var engine=new Engine(store,()=>clock);
                 var s=store.S;var lib=store.Lib;
+                if(args[0]=="--sweep")return Sweep(root,lib);
                 if(args[0]=="--matrix")return MatrixTest(lib,root);
                 if(args[0]=="--proof"){s.Still=true;Proofs(lib,s,root);return 0;}
                 Day Day(int m,int d,int year=2026)=>Almanac.Get(new(year,m,d),s);
@@ -130,13 +131,23 @@ static partial class Tests
                 Check(s.Still&&s.Rate==0&&s.Fps==15&&engine.Status=="靜止模式","still remembers previous tier");
                 clock=new(2026,12,15);engine.Apply("");
                 Check(engine.Current.Caption.Contains("語言旅程"),"winter first caption");
-                clock=clock.AddDays(1);engine.Update();
+                clock=clock.AddDays(1);engine.Update(true);
+                Check(engine.DisplayedDate==clock.AddDays(-1),"screen off defers display date");
+                engine.Update(false);
                 Check(engine.DisplayedDate==clock&&engine.Active=="winter"&&engine.Current.Caption.Contains("一年的聲音")&&s.Still,"still same plate, new day");
                 engine.Toggle();
                 Check(s.Rate==15&&!engine.Manual,"resume saved tier");
                 engine.SetRate(8);engine.SetRate(0);engine.Toggle();
                 Check(s.Rate==8,"resume economy");
-                engine.Stop();
+                engine.SetRate(0);
+                clock=new(2026,12,24);engine.Apply("term04",true);
+                clock=clock.AddDays(1);engine.Update();
+                Check(engine.Active=="christmas"&&s.Still&&s.Temporary=="","today-only expires while still");
+                engine.Apply("moon");clock=clock.AddDays(1);engine.Update();
+                Check(s.Still&&engine.Active=="moon","fixed still survives midnight");
+                using(var persisted=new Store(storeDir))
+                    Check(persisted.S.Rate==0&&persisted.S.Economy,"restart with still and saved tier");
+                engine.Toggle();engine.Stop();
                 foreach(var name in new[]{"Tide.jpg","Tide.mp4","in.webp","in.png"}){
                     try{
                         var x=MediaFiles.Import(store,name.StartsWith("in.")?To(name):Path.Combine(AppContext.BaseDirectory,name));
@@ -176,6 +187,17 @@ static partial class Tests
                 for(int i=0;i<60&&!error&&!video.VideoReady;i++)Wait(100);
                 Wait(500);Check(video.VideoReady&&!error,"MediaPlayer H.264 decoded");
                 video.Pause(true);Capture(video,To("video.png"));
+                using(var cover=new SceneView(lib.All.First(x=>x.Id=="tide"),new Settings{Still=true})){
+                    screen.Content=cover;cover.Pause(false);Wait(180);Capture(cover,To("cover.png"));
+                    Check(cover.Frames==0,"still video cover without animation timer");
+                }
+                var imported=lib.All.First(x=>x.Id=="tide") with{Id="local-probe",Preview=""};
+                using(var frozen=new SceneView(imported,new Settings{Still=true})){
+                    screen.Content=frozen;frozen.Pause(false);
+                    for(int j=0;j<60&&!frozen.VideoReady;j++)Wait(100);
+                    Wait(500);Capture(frozen,To("import-still.png"));
+                    Check(frozen.VideoReady&&frozen.Frames==0,"paused H.264 without poster");
+                }
                 using var live=new SceneView(lib.All[0],s);
                 screen.Content=live;live.Pause(false);Wait(1250);live.Pause(true);Wait(120);
                 int count=live.Frames;Wait(350);

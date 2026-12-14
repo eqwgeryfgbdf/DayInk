@@ -72,7 +72,7 @@ sealed class SceneView:FrameworkElement,IDisposable
             }
             var foreground=Hex(art.Ink);
             var baseTone=foreground.R+foreground.G+foreground.B>540?Hex("09192c"):Hex(art.Paper);
-            if(!stackedCaption && art.Motif is "ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun"){
+            if(!stackedCaption && art.Motif is ("ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun" or "city")){
                 var veil=new LinearGradientBrush(Color.FromArgb(108,baseTone.R,baseTone.G,baseTone.B),Color.FromArgb(0,baseTone.R,baseTone.G,baseTone.B),
                     new Point(art.Reverse?1:0,.5),new Point(art.Reverse?0:1,.5));
                 dc.DrawRectangle(veil,null,art.Reverse?new Rect(-320,0,1350,900):new Rect(-580,0,1400,900));
@@ -162,13 +162,9 @@ sealed class SceneView:FrameworkElement,IDisposable
     Brush[]? inks;
     Pen? stroke;
     void Effects(DrawingContext dc,double t){
-        string fx=scene.Local?scene.Particles:design?.Effect??"none";
+        string fx=scene.Local?scene.Particles:"none";
         if(fx=="none")return;
-        if(fx=="fog"){
-            for(int i=0;i<3;i++)dc.DrawEllipse(Mist,null,new(920+i*245+Math.Sin(t*.14+i)*110,400+Math.Sin(i)*68),202,6+i*2);
-            return;
-        }
-        var tint=fx switch{"stars"=>"fff1c6","embers"=>"ffbe64","shimmer"=>"fcfff7","steam"=>"ffecdd","rain"=>"c0edff","leaves"=>"ff9a48","pink"=>"ffc4cf","snow"=>"ffffff",_=>"ffe79a"};
+        var tint=fx switch{"rain"=>"c0edff","leaves"=>"ff9a48",_=>"ffffff"};
         inks??=Enumerable.Range(0,9).Select(i=>{var c=Hex(tint);c.A=(byte)(40+i*22);return (Brush)Paint(c);}).ToArray();
         if(stroke==null){stroke=new Pen(inks[5],1.5);stroke.Freeze();}
         int count=fx is "rain" or "snow"?115:48;
@@ -176,17 +172,8 @@ sealed class SceneView:FrameworkElement,IDisposable
         for(int i=0;i<count;i++){
             var (x,y,v)=Dust[i];
             double a=t*v+i;
-            if(design!=null&&fx is ("firefly" or "shimmer" or "steam" or "stars" or "embers")){
-                x=780+x*.46;
-                y=fx switch{
-                    "steam"=>435-((y+t*v*26)%205),
-                    "embers"=>830-(y+t*v*25)%815,
-                    "shimmer"=>420+y*.45,
-                    _=>y};
-            }
             x+=Math.Sin(a*.56)*36;
-            if(fx is "firefly" or "shimmer" or "stars")y+=Math.Sin(a)*16;
-            else if(fx is not ("steam" or "embers"))y=(y+v*t*(fx=="rain"?365:26))%966-32;
+            y=(y+v*t*(fx=="rain"?365:26))%966-32;
             var brush=inks[(int)Math.Round(4+4*Math.Sin(a))];
             if(fx=="rain")dc.DrawLine(stroke,new(x,y),new(x-7,y+24));
             else if(fx is "leaves" or "pink"){
@@ -195,7 +182,6 @@ sealed class SceneView:FrameworkElement,IDisposable
             }else dc.DrawEllipse(brush,null,new(x,y),2.7*v,2.7*v);
         }
     }
-    static readonly Brush Mist=BrushOf("2affffff");
     protected override void OnRender(DrawingContext dc){
         double w=ActualWidth,h=ActualHeight;
         if(w<=0||h<=0)return;
@@ -215,8 +201,8 @@ sealed class SceneView:FrameworkElement,IDisposable
         // the open sky. Mirrored plates have their focal point on the left.
         bool stacked=design!=null&&prefs.Fit=="填滿"&&w/h<1.16;
         if(stacked){
-            double size=Math.Min(w/827,h/(prefs.Caption?1330:900));
-            double center=design!.Reverse?470:1130;
+            double size=Math.Min(w/888,h/(prefs.Caption?1330:900));
+            double center=design!.Reverse?451:1149;
             double origin=Math.Clamp(w*.5-center*size,w-1600*size,0);
             r=new(origin,h-900*size,1600*size,900*size);
             dc.DrawRectangle(BrushOf(design.Sky),null,new Rect(0,0,w,h));
@@ -271,7 +257,8 @@ sealed class SceneView:FrameworkElement,IDisposable
         using(var overlay=titles.RenderOpen()){
             captionArea=VisibleWords=Rect.Empty;
             if(design!=null&&stacked){
-                var fade=new LinearGradientBrush(Hex(design.Sky),Color.FromArgb(0,Hex(design.Sky).R,Hex(design.Sky).G,Hex(design.Sky).B),90);
+                var sky=Hex(design.Sky);
+                var fade=new LinearGradientBrush(sky,Color.FromArgb(0,sky.R,sky.G,sky.B),90);
                 overlay.DrawRectangle(fade,null,new Rect(0,r.Top-1,w,1+r.Height*.175));
             }
             if(design!=null&&prefs.Caption){

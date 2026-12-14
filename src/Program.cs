@@ -18,7 +18,7 @@ static class Program
             }
             return 0;
         }
-        if(args.Contains("--matrix")||args.Contains("--test")||args.Contains("--bench")||args.Contains("--render-test")||args.Contains("--proof"))return Tests.Run(args);
+        if(args.Contains("--sweep")||args.Contains("--matrix")||args.Contains("--test")||args.Contains("--bench")||args.Contains("--render-test")||args.Contains("--proof"))return Tests.Run(args);
         using var single=new Mutex(true,Signal+"running",out bool first);
         if(!first){
             if(EventWaitHandle.TryOpenExisting(Signal+"show",out var ev)){ev.Set();ev.Dispose();}
@@ -152,7 +152,8 @@ sealed class Engine:IDisposable
         Lib.Failed.Add(scene.Id);Data.Log("media.failed."+scene.Kind);
         if(Active==scene.Id){Active=null;Update();}
     }
-    public void Update(){
+    public void Update()=>Update(power.Sleeping);
+    internal void Update(bool sleeping){
         var before=(Active,Status,last);
         last=Today;
         if(S.Temporary!=""&&S.Until!=last){S.Temporary="";Data.Save();}
@@ -160,7 +161,7 @@ sealed class Engine:IDisposable
         else{
             bool auto=Eco;
             if(host!=null&&!host.Valid){Data.Log("shell.lost");Detach();tries++;}
-            if(!Blocked&&!power.Sleeping&&DateTime.UtcNow>=retry){
+            if(!Blocked&&!sleeping&&DateTime.UtcNow>=retry){
                 try{
                     if(!simulate&&host==null){
                         host=new Desktop();stable=DateTime.UtcNow;Data.Log("shell."+host.Layout);

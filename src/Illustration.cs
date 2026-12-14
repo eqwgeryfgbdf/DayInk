@@ -39,7 +39,7 @@ sealed partial class Illustration(string key,int level)
     }
     void Fade(double a)=>dc.PushOpacity(Clamp(a,0,1));
     double Beat(int n=1,double offset=0)=>Sin(n*phase*Tau+offset);
-    double Cycle(int n=1,double offset=0)=>level==0?.38:(phase*n+offset)%1;
+    double Cycle(int n=1,double offset=0)=>level==0?(.38+offset)%1:(phase*n+offset)%1;
     void Shine(double x,double y,double size,double light,string color="fffad2"){
         Fade(light);Pin(x,y,0,size);
         Oval("36fff2ae",0,0,18,18);

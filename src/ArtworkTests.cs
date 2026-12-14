@@ -37,19 +37,21 @@ static partial class Tests
                     const int w=384,h=216;
                     SizeView(v,w,h);
                     var unique=new HashSet<string>();
+                    var alignedSamples=new List<string>();
                     string first="",last="";
                     int steps=(int)Illustration.Period*Math.Max(1,rate);
-                    for(int i=0;i<=steps;i++){
-                        v.Sample(i*Illustration.Period/steps);
-                        // Advance every nominal frame. Read back approximately twice a second.
-                        if(i!=steps&&i%Math.Max(1,rate/2)!=0)continue;
+                    for(int i=0;i<=steps;i++)v.Sample(i*Illustration.Period/steps);
+                    // Compare identical half-second poses, including the midpoint of each paddle stroke.
+                    for(int i=0;i<=24;i++){
+                        v.Sample(i*.5);
                         last=Fingerprint(v,w,h,out var shot);
                         if(i==0)first=last;
                         unique.Add(last);
-                        if(show&&rate==30&&i%45==0&&i<steps)frames.DrawImage(shot,new Rect(i/45*288,row*162,288,162));
+                        alignedSamples.Add(last);
+                        if(show&&rate==30&&i%3==0&&i<24)frames.DrawImage(shot,new Rect(i/3*288,row*162,288,162));
                     }
                     bool contained=new Rect(0,0,w,h).Contains(v.VisibleWords)&&!v.VisibleWords.IsEmpty;
-                    bool distinct=fingerprints.Add(string.Join("-",unique.Order()));
+                    bool distinct=fingerprints.Add(string.Join("-",alignedSamples));
                     bool ok=contained&&distinct&&first==last&&(rate==0?unique.Count==1:unique.Count>1);
                     csv.WriteLine($"{d.Key},{d.Label},{rate},{steps},{unique.Count},{first==last},{contained},{distinct},{(ok?"PASS":"FAIL")}");
                     if(!ok)failures++;
