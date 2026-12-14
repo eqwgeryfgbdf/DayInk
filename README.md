@@ -1,26 +1,45 @@
-# 時景 ChronoWall 0.4.0
+# 時景 ChronoWall 0.5.0
 
 Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的預覽版，尚未簽章。隨附 .NET 11 Windows Desktop 執行環境，核心功能可離線使用。
 
 ## 安裝與使用
 
-1. 執行 [ChronoWall-0.4.0-win-x64.msi](dist/ChronoWall-0.4.0-win-x64.msi)，安裝至目前使用者的 `%LOCALAPPDATA%\Programs\ChronoWall`。
+1. 執行 [ChronoWall-0.5.0-win-x64.msi](dist/ChronoWall-0.5.0-win-x64.msi)，安裝至目前使用者的 `%LOCALAPPDATA%\Programs\ChronoWall`。
 2. 從開始功能表開啟 ChronoWall。在「今日」選擇台灣節慶、國際日、節氣與登入啟動偏好，按「套用桌布」啟用智慧模式。首次開啟只預覽。
 3. 在「桌布庫」點選作品，可套用並固定、僅套用到今天，或加入收藏。今天限定的桌布在本機日期變動後失效。桌布庫有 49 組情境插畫動畫、一段無聲循環極光影片及一張靜態備援。
 4. 「行事曆」可點選任一天預覽智慧主題與時景日題。點「套用並固定此場景」會保留該場景構圖。若要重新每日輪替，在「今日」按「套用智慧模式」。
 5. 在「效能 → 播放模式」選擇靜止、節能 8 FPS（預設）、均衡 15 FPS 或細緻 30 FPS。可另外設定全螢幕和電池暫停。「設定」可調整顏色、縮放及智慧桌布上的文字。
 6. 關閉主視窗後常駐系統匣，雙擊圖示可喚回。暫停會保留畫面，停用會卸下桌布視窗，結束會關閉程式。需要移除時，在 Windows 設定的「已安裝的應用程式」找到 ChronoWall。
 
+## 切換水彩與幾何插畫
+
+在「設定 → 內建桌布畫風」選擇「水彩插畫」（預設）或「幾何插畫」。也可從桌布庫的單張作品詳情切換。選擇會立即套用到全部 49 款內建插畫並儲存。匯入素材、影片和靜態備援不受影響。
+
+- 水彩版採用 49 張預先生成的原畫，光暈、薄霧、花瓣、雨雪、水面反光和煙火由程式依主題分層繪製。原畫中的山林、建築、船和人物保持原姿。播放及換日均在本機完成，不呼叫 AI 服務。讀不到水彩圖時回到同主題的幾何版。
+- 幾何版保留原有透明圖層與動畫。兩種畫風都使用「林間微光」、無特定地標的河畔與煙花場景。10 月 10 日、2 月 28 日的桌布標題分別用「煙花映城」及「白鴿與橄欖枝」，行事曆仍顯示實際節日名稱。
+- 智慧模式的 104 個國際日依主題共用已有插畫。當國際日為當天優先事件且已開啟題字，畫面顯示該日名稱。重複使用同一張圖不增加產圖費用。
+- [設定畫面](qa/v0.5.0/settings.png) · [桌布庫](qa/v0.5.0/gallery.png) · [水彩插畫生成提示](docs/WATERCOLOR-PROMPTS.md)
+
+### 題字選用
+
+| 題材 | 標題字型與 Adobe Fonts 目錄 | 原始發行 |
+| --- | --- | --- |
+| 梅花、紙傘、元宵與櫻花 | [LXGW WenKai TC Regular](https://fonts.adobe.com/fonts/lxgw-wenkai-tc) | [霞鶩文楷 TC](https://github.com/lxgw/LxgwWenkaiTC/releases/tag/v1.530) |
+| 山景、月色與書頁 | [Source Han Serif TC Regular](https://fonts.adobe.com/fonts/source-han-serif-traditional-chinese) | [思源宋體](https://github.com/adobe-fonts/source-han-serif) |
+| 城市、煙花與星際 | [Source Han Sans TC Bold](https://fonts.adobe.com/fonts/source-han-sans-cjk-traditional-chinese) | [思源黑體](https://github.com/adobe-fonts/source-han-sans) |
+
+作品使用上游公開的三款原始字檔。各自的著作權及 [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/) 隨附於 [assets/fonts](assets/fonts)。不需要 Adobe 帳號或將字型裝入 Windows。若字型未能載入，中文改用微軟正黑體 UI。短句以思源宋體排版，印章用文楷。
+
 ## 選擇背景的動態程度
 
-49 款內建插畫都有自己的靜態構圖。四個級別保留相同的底圖材質和解析度，依播放模式調整動作。例如「雨水」的紙傘、遠簷與池面在四個級別都看得到。
+49 款內建插畫都有自己的靜態構圖。四個級別保留相同的底圖材質和解析度，依播放模式調整動作。例如「雨水」的紙傘、遠亭與湖面在四個級別都看得到。
 
 | 播放模式 | 畫面 |
 | --- | --- |
 | 靜止 | 水珠和水紋有固定位置，光影全天一致。智慧模式跨日會更新每日內容。 |
 | 節能 8 FPS | 疏雨和水紋持續變化。 |
-| 均衡 15 FPS | 水珠從傘緣滴下，落水後泛出漣漪。 |
-| 細緻 30 FPS | 雨絲更密，薄霧分層緩移。 |
+| 均衡 15 FPS | 增加水滴和漣漪，遠處的霧氣更有層次。 |
+| 細緻 30 FPS | 雨絲更密，水彩版另有飄落的花瓣。 |
 
 要長期靜止，可在「效能」直接選擇，也能從系統匣切換。舊版「低動態模式」會沿用為「靜止」。從「今日」、「效能」或系統匣按「恢復動態」，會回到上次使用的動態級別。全螢幕和電池暫停設定仍有效。
 
@@ -28,7 +47,7 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 
 桌布庫縮圖固定顯示靜態姿態，視窗預覽最高 15 FPS。影片在動態模式使用來源幀率，靜止時優先使用封面，沒有封面時停在開頭。匯入的分層套件沿用其原始動畫設定。
 
-[節氣圖錄](qa/v0.4.0/terms.jpg) · [其他 25 款](qa/v0.4.0/occasions.jpg) · [逐格對照](qa/v0.4.0/motion.jpg) · [直向範例](qa/v0.4.0/term04-360.png) · [效能設定](qa/v0.4.0/performance.png)
+[節氣圖錄](qa/v0.5.0/terms.jpg) · [其他 25 款](qa/v0.5.0/occasions.jpg) · [逐格對照](qa/v0.5.0/motion.jpg) · [直向範例](qa/v0.5.0/term04-360.png) · [效能設定](qa/v0.5.0/performance.png)
 
 ## 每日內容
 
@@ -36,8 +55,8 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 - 智慧桌布會依日期調整構圖。動態播放時還會依電腦時間疊加夕照和夜色。一般日使用季節基底與日題。台灣及傳統節日優先於節氣，節氣優先於一般國際日。同一題材的國際日會共用對應插畫。台灣節慶、農曆節日、規則型節日、國際日及節氣可以同日呈現，按內建權重及 ID 穩定選擇。
 - 2026–2035 的農曆及節氣資料由[香港天文台曆表](https://www.hko.gov.hk/tc/gts/time/conversion.htm)的 UTC+8 日期整理。事件依電腦本地民用日期比對。超出範圍，保留時景日題與季節主題，停止推算曆表事件。
 - 另選錄 104 個[聯合國國際日](https://www.un.org/zh/observances/list-days-weeks)的固定日期，中文名稱使用本地譯名或簡稱。原創日題與實際節日分開顯示。行事曆不提供官方放假、補班或補假資訊。
-- 內建插畫搭配楷體、明體、宋體及黑體等系統字型，視電腦已安裝的字型遞補。智慧模式呈現日期、題字和節令短句，固定模式顯示作品名稱。可從「設定」關閉題字。匯入素材與影片不另疊字。完整日題可在今日頁及月曆閱讀。
-- [查看節慶實例](qa/v0.4.0/showcase.jpg) · [二十四節氣圖錄](qa/v0.4.0/terms.jpg) · [效能比較](QA.md)
+- 智慧模式呈現日期、題字和節令短句，固定模式顯示作品名稱。可從「設定」關閉題字。匯入素材與影片不另疊字。完整日題可在今日頁及月曆閱讀。
+- [查看節慶實例](qa/v0.5.0/showcase.jpg) · [二十四節氣圖錄](qa/v0.5.0/terms.jpg) · [效能比較](QA.md)
 
 ## 匯入與資料保護
 
@@ -57,8 +76,8 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 
 ## 建置與驗證
 
-使用 PowerShell 7、.NET SDK 11 及 WiX CLI 5.0.2。於專案根目錄執行 `./build.ps1`，可用 -Dotnet、-Wix、-Feed 指定 SDK 執行檔、WiX 執行檔及 NuGet 來源。MSI 與 SHA-256 在 dist。原創媒體與曆表已隨原始碼附上，無須重新產生。繪圖程式位於 tools 的 Studio、Seasons、Details、Landscape 和 Parts。從專案根目錄執行 `dotnet run --project tools/Studio.csproj -c Release` 重建 assets/plates 與 assets/parts。末尾加上 `-- term04` 可只產生「雨水」。透明圖層檔名含作品編號、物件序號與座標。改動圖層邊界後請核對同一物件是否留下舊座標檔，建置時會檢查重複圖層。調整設計時同步檢查 src/Design.cs 及 src/Verses.cs。若需重建其他內容，tools/dates.py 使用香港天文台英文文字表，tools/art.py 使用 Pillow 及 imageio-ffmpeg。
+使用 PowerShell 7、.NET SDK 11 及 WiX CLI 5.0.2。於專案根目錄執行 `./build.ps1`，可用 -Dotnet、-Wix、-Feed 指定 SDK 執行檔、WiX 執行檔及 NuGet 來源。MSI 與 SHA-256 在 dist。媒體、字型與曆表已隨原始碼附上。水彩原圖位於 assets/paintings，動效在 src/Watercolor.cs。幾何版繪圖程式位於 tools 的 Studio、Seasons、Details、Landscape 和 Parts。從專案根目錄執行 `dotnet run --project tools/Studio.csproj -c Release` 重建 assets/plates 與 assets/parts。末尾加上 `-- term04` 可只產生「雨水」。透明圖層檔名含作品編號、物件序號與座標。改動圖層邊界後請核對同一物件是否留下舊座標檔，建置時會檢查重複圖層。調整設計時同步檢查 src/Design.cs 及 src/Verses.cs。若需重建其他內容，tools/dates.py 使用香港天文台英文文字表，tools/art.py 使用 Pillow 及 imageio-ffmpeg。
 
 `ChronoWall.exe --test <測試目錄>` 使用隔離資料並短暫掛載桌布，目錄須事先放入 in.png 和 in.webp。請使用空白測試資料夾，測試輸出會覆寫同名檔案。詳細結果見 [QA 紀錄](QA.md)。
 
-`--proof` 與 `--matrix` 接受已存在的輸出目錄。前者輸出靜態圖錄，後者在 WPF 離屏繪製四種模式，驗證動作、循環與排版。使用 `tools/sweep.ps1 -Exe <程式路徑> -OutDir <測試目錄>` 會將七款背景依序掛載在主螢幕，測試期間可看見桌布更換。這些測試使用獨立資料目錄。
+`--proof` 與 `--matrix` 接受已存在的輸出目錄。前者輸出靜態圖錄，後者在 WPF 離屏繪製兩種畫風的四種模式，驗證動作、循環與排版。使用 `tools/sweep.ps1 -Exe <程式路徑> -OutDir <測試目錄>` 會將七款背景依序掛載在主螢幕，測試期間可看見桌布更換。這些測試使用獨立資料目錄。

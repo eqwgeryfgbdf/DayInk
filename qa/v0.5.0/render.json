@@ -1,0 +1,42 @@
+[
+  {
+    "Label": "water050-term04-30",
+    "Scene": "term04",
+    "Mode": "30",
+    "Seconds": 6.061,
+    "WorkingSetMiB": 133.3,
+    "GPU3D_ms_per_s": 58.981,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 30.00 updates/sec mode=30"
+  },
+  {
+    "Label": "water050-term04-still",
+    "Scene": "term04",
+    "Mode": "still",
+    "Seconds": 6.077,
+    "WorkingSetMiB": 113.4,
+    "GPU3D_ms_per_s": 0.0,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 0.00 updates/sec mode=0"
+  },
+  {
+    "Label": "water050-winter-30",
+    "Scene": "winter",
+    "Mode": "30",
+    "Seconds": 6.072,
+    "WorkingSetMiB": 128.7,
+    "GPU3D_ms_per_s": 20.527,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 30.00 updates/sec mode=30"
+  },
+  {
+    "Label": "water050-winter-still",
+    "Scene": "winter",
+    "Mode": "still",
+    "Seconds": 6.057,
+    "WorkingSetMiB": 114.9,
+    "GPU3D_ms_per_s": 0.0,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 0.00 updates/sec mode=0"
+  }
+]
