@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ChronoWall</AssemblyName>
+    <Version>0.3.0</Version>
+    <Company>EMO Lab</Company>
+    <ApplicationIcon>../assets/app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SatelliteResourceLanguages>zh-Hant</SatelliteResourceLanguages>
+
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../assets/topics.txt" LogicalName="topics.txt" /><EmbeddedResource Include="../assets/dates.csv" LogicalName="dates.csv" />
+    <Content Include="../assets/Tide.mp4;../assets/Tide.jpg;../assets/NOTICE.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>

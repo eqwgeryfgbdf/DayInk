@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "aurora",
+  "name": "極光飄雪",
+  "version": "1.0",
+  "author": "EMO Lab",
+  "license": "隨附使用",
+  "theme_tags": [
+    "christmas",
+    "term24"
+  ],
+  "scene_type": "layered",
+  "preview": "preview.jpg",
+  "assets": [
+    "assets/aurora.jpg"
+  ],
+  "render": {
+    "particles": "snow",
+    "day_night": true
+  },
+  "layers": [
+    {
+      "file": "assets/aurora.jpg",
+      "motion": 0,
+      "rotation": 0,
+      "zoom": 0,
+      "opacity": 1,
+      "seconds": 30
+    }
+  ]
+}

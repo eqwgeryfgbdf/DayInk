@@ -1,0 +1,9 @@
+ChronoWall 時景 0.3.0 | EMO Lab
+內建圖形、極光影片與分層場景均為本專案程序生成，供本程式內使用。
+曆表以香港天文台 2026–2035 公曆與農曆日期對照表之日期事實整理，採 UTC+8。
+https://www.hko.gov.hk/tc/gts/time/conversion.htm
+節日僅供主題選擇，不代表放假、調班或補假。
+.NET Windows Desktop runtime © Microsoft and contributors, MIT
+https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+https://github.com/dotnet/wpf/blob/main/LICENSE.TXT
+固定國際日選錄及譯名參考聯合國列表 https://www.un.org/zh/observances/list-days-weeks 。每日「時景日題」為原創內容。
