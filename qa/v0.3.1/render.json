@@ -1,0 +1,56 @@
+[
+  {
+    "Label": "oldWinterRepeat",
+    "Scene": "winter",
+    "Mode": "30",
+    "Seconds": 6.103,
+    "GPU3D_ms_per_s": 899.087,
+    "CPU_ms_per_s": 1139.232,
+    "Measured": "1920x1080 30.04 updates/sec"
+  },
+  {
+    "Label": "releaseWinter",
+    "Scene": "winter",
+    "Mode": "30",
+    "Seconds": 6.103,
+    "GPU3D_ms_per_s": 12.717,
+    "CPU_ms_per_s": 15.362,
+    "Measured": "1920x1080 29.98 updates/sec"
+  },
+  {
+    "Label": "releaseWinterEco",
+    "Scene": "winter",
+    "Mode": "eco",
+    "Seconds": 6.069,
+    "GPU3D_ms_per_s": 3.085,
+    "CPU_ms_per_s": 28.318,
+    "Measured": "1920x1080 8.00 updates/sec"
+  },
+  {
+    "Label": "oldTodayRepeat",
+    "Scene": "today",
+    "Mode": "30",
+    "Seconds": 6.065,
+    "GPU3D_ms_per_s": 862.028,
+    "CPU_ms_per_s": 1089.777,
+    "Measured": "1920x1080 29.85 updates/sec"
+  },
+  {
+    "Label": "releaseToday",
+    "Scene": "today",
+    "Mode": "30",
+    "Seconds": 6.06,
+    "GPU3D_ms_per_s": 3.448,
+    "CPU_ms_per_s": 23.205,
+    "Measured": "1920x1080 29.73 updates/sec"
+  },
+  {
+    "Label": "releaseTodayEco",
+    "Scene": "today",
+    "Mode": "eco",
+    "Seconds": 6.054,
+    "GPU3D_ms_per_s": 0.997,
+    "CPU_ms_per_s": 23.227,
+    "Measured": "1920x1080 8.00 updates/sec"
+  }
+]
