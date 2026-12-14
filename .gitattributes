@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.chronowall binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.mp4 binary
