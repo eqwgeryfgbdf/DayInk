@@ -141,7 +141,7 @@ sealed partial class Shell
                 Background=festival?B(active?"White":"Accent"):Brushes.Transparent};
             labels.Add((note,marker));
             b.HorizontalContentAlignment=HorizontalAlignment.Stretch;
-            b.Content=Stack(num,Gap(4),note,marker);b.ToolTip=info.Summary+"\n"+Daily.Title(date);
+            b.Content=Stack(num,Gap(4),note,marker);b.ToolTip=festival?info.Summary:info.Summary+"\n"+Daily.Title(date);
             NameFor(b,$"{date:M 月 d 日} "+note.Text);month.Children.Add(b);
         }
         var back=Tool("上個月","\uE76B",()=>Pick(first.AddMonths(-1)));
@@ -162,7 +162,7 @@ sealed partial class Shell
         infoStack.Margin=new(17,16,17,18);
         var details=Card(Stack(picture,infoStack),0);
         var panels=Columns(panel,details,Star,new(274),16);
-        Add(panels,DailyCard(d));
+        Add(panels);
         adapt=()=>{
             double width=ActualWidth<1030?220:Math.Clamp(ActualWidth*.238,260,337);
             panels.ColumnDefinitions[2].Width=new(width);
@@ -245,8 +245,7 @@ sealed partial class Shell
                 Setting("桌布縮放",size),
                 Toggle("顯示桌布題字",S.Caption,v=>{S.Caption=v;app.Refresh();},"智慧模式會加上日期與短句。")),
             Group("文化與日期","\uE787",
-                Setting("智慧模式的內容",events),
-                Txt($"繁體中文   ·   本機時區   ·   2026–2035 年曆表、{Daily.World.Count} 個國際日與 366 則時景日題。",13,"Dim")),
+                Setting("智慧模式的內容",events)),
             Group("系統與診斷","\uE7F4",
                 Toggle("登入 Windows 時啟動",S.Startup,app.Startup,"關閉視窗後，時景會留在系統匣。"),
                 Pair(Line(Btn("匯出紀錄",Export,false,"\uE896"),Space(10),reset),Btn("結束時景",()=>Application.Current.Shutdown()))));

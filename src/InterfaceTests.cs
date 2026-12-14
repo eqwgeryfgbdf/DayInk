@@ -41,7 +41,16 @@ static partial class Tests
         try{
             foreach(var (name,theme,width,height) in new[]{("light","淺色",1200,850),("dark","深色",1200,850),("compact","淺色",880,660)}){
                 prefs.Theme=theme;window.Width=width;window.Height=height;
-                for(int page=0;page<5;page++){window.Go(page);Shot(name+page);}
+                for(int page=0;page<5;page++){
+                    window.Go(page);Shot(name+page);
+                    var labels=Elements<TextBlock>().Select(t=>t.Text).ToHashSet();
+                    Check(!labels.Contains("主螢幕")&&!labels.Contains(engine.Status),name+page+" no sidebar status");
+                    if(page is 0 or 2)
+                        Check(!labels.Contains("時景日題")&&!labels.Contains(Daily.Text(engine.Today)+"。"),name+page+" no daily card");
+                    if(page==4)
+                        Check(!labels.Any(x=>x.Contains("本機時區"))&&Elements<CheckBox>().Any(b=>AutomationProperties.GetName(b)=="國際日"),
+                            name+" settings retain switches without calendar statistics");
+                }
             }
             using(var full=new SceneView(engine.Current,prefs,preview:true)){
                 var dialog=window.PreviewWindow(engine.Current,full);
@@ -54,6 +63,9 @@ static partial class Tests
                 close.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Check(!dialog.IsVisible&&full.Painted,"paint and close preview");
             }
+            window.Go(0);Wait(120);Click("查看行事曆");
+            Check(Elements<DatePicker>().Single().SelectedDate==Almanac.Next(engine.Today,prefs)?.Date,"upcoming date link");
+            Click("今天");
             window.Width=1200;window.Height=850;window.Go(2);Wait(120);
             double DayY(string day)=>Elements<Button>().First(b=>AutomationProperties.GetName(b).StartsWith(day+" ")).TranslatePoint(new Point(),content).Y;
             Check(Math.Abs(DayY("12 月 1 日")-DayY("12 月 2 日"))<1,"calendar dates aligned across multi-line labels");

@@ -13,8 +13,6 @@ sealed partial class Shell:Window
     readonly List<SceneView> views=new();
     readonly DispatcherTimer poll=new(){Interval=TimeSpan.FromSeconds(1)};
     SceneView? preview;
-    TextBlock status=new();
-    Border indicator=new();
     ScrollViewer scroll=new();
     Action? adapt;
     double galleryOffset;
@@ -149,12 +147,7 @@ sealed partial class Shell:Window
         Select(current);return surface;
     }
     void Release(){foreach(var v in views)v.Dispose();views.Clear();preview=null;}
-    void ShowStatus(){
-        status.Text=app.Status;
-        indicator.Background=app.Blocked?ColorOf("FFAA88"):!S.Enabled?B("SideDim"):app.Manual?ColorOf("FFD199"):B("Jade");
-    }
     void UpdateStatus(){
-        ShowStatus();
         if(!IsLoaded||updating||!(page is 0 or 3||shownRate!=S.Rate))return;
         int target=page;updating=true;
         Dispatcher.BeginInvoke(()=>{updating=false;if(IsLoaded&&page==target)Go(page);});
@@ -202,9 +195,7 @@ sealed partial class Shell:Window
             b.Background=active?B("Selected"):Brushes.Transparent;b.ToolTip=TitleAt(i)+"   Ctrl+"+(i+1);
             DockPanel.SetDock(b,Dock.Top);side.Children.Add(b);
         }
-        status=Txt("",12,"SideText");indicator=new(){CornerRadius=new(4),Width=7,Height=7};ShowStatus();
-        var foot=Stack(Line(Glyph("\uE7F4",17,"SideText"),Space(9),Txt("主螢幕",14,"White",true)),
-            Gap(9),Line(indicator,Space(9),status),Gap(18),Txt("ChronoWall   "+AppVersion,11,"SideDim"));
+        var foot=Txt("ChronoWall   "+AppVersion,11,"SideDim");
         foot.Margin=new(26,0,12,22);DockPanel.SetDock(foot,Dock.Bottom);side.Children.Add(foot);
         return nav;
     }
@@ -281,17 +272,10 @@ sealed partial class Shell:Window
         hero.Children.Add(tools);
         return hero;
     }
-    Border DailyCard(Day d){
-        var title=Pair(Line(Glyph("\uE8A5",16,"Accent"),Space(8),Txt("時景日題",13,"Accent",true)),
-            Txt($"{Daily.Key(d.Date):000}  /  366",12,"Dim"));
-        var note=Stack(title,Gap(12),Txt(Daily.Title(d.Date),18,"Ink",true),Gap(5),Txt(Daily.Text(d.Date)+"。",13,"Dim"));
-        return Card(note,18);
-    }
     Border Upcoming(Day? next){
         var more=Tool("查看行事曆","\uE72A",()=>{selected=next?.Date??app.Today;Go(2);},"Accent");
-        more.MinHeight=0;more.Height=24;more.Width=30;more.Background=Brushes.Transparent;more.BorderBrush=Brushes.Transparent;
-        var title=Pair(Line(Glyph("\uE787",16,"Gold"),Space(8),Txt("接下來的日子",13,"Gold",true)),more);
-        var info=Stack(title,Gap(6));
+        more.Background=Brushes.Transparent;more.BorderBrush=Brushes.Transparent;
+        var title=Txt("接下來的日子",13,"Gold",true);
         if(next!=null){
             var date=Txt(next.Date.ToString("dd"),20,"Gold",true);
             date.FontFamily=new("Segoe UI");date.HorizontalAlignment=HorizontalAlignment.Center;
@@ -299,9 +283,12 @@ sealed partial class Shell:Window
             var tile=new Border{Background=B("Cream"),CornerRadius=new(10),Width=51,Padding=new(1,4,1,4),Child=Stack(label,date)};
             var until=(next.Date-app.Today).Days;
             string when=until==1?"明天":$"{until} 天後";
-            info.Children.Add(Lead(tile,Stack(Single(next.Summary,17,"Ink",true),Gap(6),Txt(next.Date.ToString("dddd",Tw)+"   ·   "+when,13,"Dim"))));
-        }else info.Children.Add(Txt("瀏覽行事曆，探索其他日期的桌布。",14,"Dim"));
-        return Card(info,18);
+            var eventName=Stack(title,Gap(5),Single(next.Summary,17,"Ink",true));
+            eventName.VerticalAlignment=VerticalAlignment.Center;
+            var timing=Txt(next.Date.ToString("dddd",Tw)+"   ·   "+when,13,"Dim");
+            return Card(Pair(Lead(tile,eventName,15),Line(timing,Space(12),more)),16);
+        }
+        return Card(Pair(Stack(title,Gap(5),Txt("瀏覽行事曆，探索其他日期的桌布。",14,"Dim")),more),16);
     }
     void Today(){
         selected=app.Today;
@@ -331,7 +318,7 @@ sealed partial class Shell:Window
         summary.HorizontalAlignment=HorizontalAlignment.Left;
         var actions=Pair(summary,buttons);actions.Margin=new(19,15,19,16);
         var card=Card(Stack(hero,actions),0);
-        Add(card,Columns(DailyCard(d),Upcoming(next),Star,Star,16));
+        Add(card,Upcoming(next));
         var prefs=Btn("智慧偏好",()=>Go(4),false,"\uE713");prefs.Padding=new(12,8,12,8);
         if(S.First){
             var choices=Row();
