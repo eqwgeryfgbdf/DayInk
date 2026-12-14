@@ -1,4 +1,4 @@
-namespace ChronoWall;
+namespace SeasonWisp;
 static class Daily
 {
     static readonly string[][][] Entries=Locale.Codes.Select(code=>{

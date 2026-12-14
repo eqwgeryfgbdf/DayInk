@@ -1,5 +1,5 @@
 using System.IO.Compression;
-namespace ChronoWall;
+namespace SeasonWisp;
 static partial class Tests
 {
     static void Wait(int ms){
@@ -155,6 +155,44 @@ static partial class Tests
                     var missing=local?new string(han.Where(c=>!font!.CharacterToGlyphMap.ContainsKey(c)).ToArray()):"file unavailable";
                     Check(local&&missing.Length==0,$"bundled {name} ({han.Length} Han glyphs) missing=[{missing}]");
                 }
+                var pack=To("test.seasonwisp");
+                void Package(string entry,int schema=1){
+                    using var output=File.Create(pack);
+                    using var zip=new ZipArchive(output,ZipArchiveMode.Create);
+                    using(var file=new StreamWriter(zip.CreateEntry("manifest.json").Open()))
+                        file.Write(JsonSerializer.Serialize(new{schema_version=schema,id="demo",name="試映",version="1.0",author="studio",license="demo",theme_tags=new[]{"moon"},scene_type="layered",preview="cover.jpg",assets=new[]{"assets/body.jpg"},render=new{particles="snow",day_night=true},layers=new[]{new{file="assets/body.jpg",motion=7}}}));
+                    foreach(var name in new[]{"cover.jpg",entry})zip.CreateEntryFromFile(Path.Combine(AppContext.BaseDirectory,"Tide.jpg"),name);
+                }
+                Package("assets/body.jpg");
+                string sandbox=To("upgrade-"+Guid.NewGuid().ToString("N"));
+                string old=Path.Combine(sandbox,"ChronoWall");
+                string oldPack=Path.ChangeExtension(pack,".chronowall");
+                File.Copy(pack,oldPack,true);
+                string scheduled;
+                using(var original=new Store(old)){
+                    var layered=MediaFiles.Import(original,oldPack);
+                    var image=MediaFiles.Import(original,Path.Combine(AppContext.BaseDirectory,"Tide.jpg"));
+                    scheduled=layered.Id;
+                    original.Star(layered);original.Star(image);
+                    original.S.Scheduled.Add(scheduled);
+                    original.S.Language="en";original.S.Festivals=false;original.Save();
+                }
+                string previousDb=Path.Combine(old,"data","chronowall.db");
+                File.Move(Path.Combine(old,"data","seasonwisp.db"),previousDb);
+                using(var migrated=Store.OpenProfile(sandbox)){
+                    Check(migrated.Migrated&&migrated.S.Language=="en"&&!migrated.S.Festivals&&migrated.S.Scheduled.Contains(scheduled)
+                        &&migrated.Lib.Favorites.Count==2&&migrated.Lib.Favorites.Contains(scheduled),"upgrade preferences, schedule and favorites");
+                    var imports=migrated.Lib.All.Where(x=>x.Local).ToList();
+                    Check(imports.Count==2&&imports.All(x=>x.Exists&&x.Preview.StartsWith(migrated.Folder)&&File.Exists(x.Preview))
+                        &&imports.Single(x=>x.Id==scheduled).Layers![0].File.StartsWith(migrated.Folder)
+                        &&imports.Any(x=>x.File.StartsWith(migrated.Folder)),"upgrade image, preview and layer paths");
+                    var newPackage=MediaFiles.Import(migrated,pack);
+                    Check(newPackage.Exists&&newPackage.Layers?.Length==1,"import both scene package extensions");
+                    migrated.S.Language="zh-Hans";migrated.Save();
+                }
+                using(var reopened=Store.OpenProfile(sandbox))
+                    Check(!reopened.Migrated&&reopened.S.Language=="zh-Hans"&&File.Exists(previousDb)
+                        &&reopened.Lib.All.Count(x=>x.Local)==3,"upgrade once and keep original database");
                 if(args[0]=="--ui")return failures+InterfaceTest(engine,root,log);
                 var window=new Shell(engine){ShowActivated=false,ShowInTaskbar=false,WindowStartupLocation=WindowStartupLocation.Manual,Left=-15000,Top=-15000};
                 window.Show();
@@ -196,14 +234,6 @@ static partial class Tests
                         var x=MediaFiles.Import(store,name.StartsWith("in.")?To(name):Path.Combine(AppContext.BaseDirectory,name));
                         Check(x.Exists,"import "+name);store.Delete(x);
                     }catch(Exception ex){Check(false,name+" "+ex);}
-                }
-                var pack=To("test.chronowall");
-                void Package(string entry,int schema=1){
-                    using var output=File.Create(pack);
-                    using var zip=new ZipArchive(output,ZipArchiveMode.Create);
-                    using(var file=new StreamWriter(zip.CreateEntry("manifest.json").Open()))
-                        file.Write(JsonSerializer.Serialize(new{schema_version=schema,id="demo",name="試映",version="1.0",author="studio",license="demo",theme_tags=new[]{"moon"},scene_type="layered",preview="cover.jpg",assets=new[]{"assets/body.jpg"},render=new{particles="snow",day_night=true},layers=new[]{new{file="assets/body.jpg",motion=7}}}));
-                    foreach(var name in new[]{"cover.jpg",entry})zip.CreateEntryFromFile(Path.Combine(AppContext.BaseDirectory,"Tide.jpg"),name);
                 }
                 foreach(string name in new[]{"../escape.jpg","assets/run.exe","assets/missing.jpg","assets/body.jpg"}){
                     Package(name,name=="assets/body.jpg"?2:1);

@@ -1,5 +1,5 @@
 using static System.Math;
-namespace ChronoWall;
+namespace SeasonWisp;
 
 sealed partial class Illustration
 {

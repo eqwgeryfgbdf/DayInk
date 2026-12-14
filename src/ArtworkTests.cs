@@ -1,5 +1,5 @@
 using System.Security.Cryptography;
-namespace ChronoWall;
+namespace SeasonWisp;
 
 static partial class Tests
 {

@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
-namespace ChronoWall;
+namespace SeasonWisp;
 
 sealed class Store:IDisposable
 {
@@ -16,6 +16,63 @@ sealed class Store:IDisposable
     public readonly string Root,Folder,LogPath,Marker;
     public Settings S=new();
     public readonly Library Lib=new();
+    public bool Migrated{get;private init;}
+
+    // Build a complete, independent profile before publishing it. Never edit the previous installation.
+    public static Store OpenProfile(string local){
+        string root=Path.Combine(local,"SeasonWisp");
+        string old=Path.Combine(local,"ChronoWall");
+        string database=Path.Combine(old,"data","chronowall.db");
+        if(Directory.Exists(root)||!File.Exists(database))return new Store(root);
+
+        string stage=Path.Combine(local,"SeasonWisp-migration-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(stage);
+        try{
+            using(var input=File.Open(database,FileMode.Open,FileAccess.Read,FileShare.None)){
+                string copy=Path.Combine(stage,"data","seasonwisp.db");
+                Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+                using(var output=File.Create(copy))input.CopyTo(output);
+                foreach(string suffix in new[]{"-wal","-journal"})
+                    if(File.Exists(database+suffix))File.Copy(database+suffix,copy+suffix);
+
+                string settings=Path.Combine(old,"config","settings.json");
+                if(File.Exists(settings)){
+                    Directory.CreateDirectory(Path.Combine(stage,"config"));
+                    File.Copy(settings,Path.Combine(stage,"config","settings.json"));
+                }
+                string library=Path.Combine(old,"library");
+                if(Directory.Exists(library)){
+                    var options=new EnumerationOptions{RecurseSubdirectories=true,IgnoreInaccessible=false,AttributesToSkip=FileAttributes.ReparsePoint};
+                    foreach(string file in Directory.EnumerateFiles(library,"*",options)){
+                        string target=Path.Combine(stage,Path.GetRelativePath(old,file));
+                        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                        File.Copy(file,target);
+                    }
+                }
+                using var staged=new Store(stage);
+                staged.RebaseLibrary(library,Path.Combine(root,"library"));
+            }
+            Directory.Move(stage,root);
+        }catch{
+            if(Directory.Exists(stage))Directory.Delete(stage,true);
+            throw;
+        }
+        return new Store(root){Migrated=true};
+    }
+
+    void RebaseLibrary(string previous,string current){
+        string prefix=previous+Path.DirectorySeparatorChar;
+        string Rebase(string path)=>path.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)
+            ?Path.Combine(current,path[prefix.Length..]):path;
+        foreach(var scene in Lib.All.Where(item=>item.Local)){
+            var updated=scene with{
+                File=Rebase(scene.File),Preview=Rebase(scene.Preview),
+                Layers=scene.Layers?.Select(layer=>layer with{File=Rebase(layer.File)}).ToArray()
+            };
+            Query($"UPDATE library SET json={Q(JsonSerializer.Serialize(updated))} WHERE id={Q(scene.Id)}");
+        }
+    }
+
     public Store(string root){
         Root=root;
         foreach(string x in new[]{"library","logs","config","data","cache","recovery"})Directory.CreateDirectory(Path.Combine(root,x));
@@ -26,7 +83,7 @@ sealed class Store:IDisposable
         if(File.Exists(config))try{S=JsonSerializer.Deserialize<Settings>(File.ReadAllText(config))??new();}catch{Log("settings.reset");}
         if(S.Fps!=15)S.Fps=30;
         S.Disabled??=new();S.Scheduled??=new();
-        if(sqlite3_open16(Path.Combine(root,"data","chronowall.db"),out db)!=0)throw new IOException("無法開啟本機資料庫");
+        if(sqlite3_open16(Path.Combine(root,"data","seasonwisp.db"),out db)!=0)throw new IOException("無法開啟本機資料庫");
         Query("CREATE TABLE IF NOT EXISTS library(id TEXT PRIMARY KEY, json TEXT NOT NULL)");
         Query("CREATE TABLE IF NOT EXISTS favorites(id TEXT PRIMARY KEY)");
         foreach(var row in Query("SELECT json FROM library ORDER BY rowid")){
@@ -127,7 +184,7 @@ static class MediaFiles
         try{
             string ext=Path.GetExtension(source).ToLowerInvariant();
             Scene item;
-            if(ext==".chronowall")item=Package(source,folder,id);
+            if(ext is ".seasonwisp" or ".chronowall")item=Package(source,folder,id);
             else{
                 Require(Images.Contains(ext)||ext==".mp4");
                 string path=Path.Combine(folder,"media"+ext);

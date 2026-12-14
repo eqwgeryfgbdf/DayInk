@@ -1,5 +1,5 @@
 using static System.Math;
-namespace ChronoWall;
+namespace SeasonWisp;
 
 // All effects use the original 1600 × 900 art coordinates, before mirroring.
 // An integer number of cycles fits in 12 seconds. Level zero is an authored pose.

@@ -1,6 +1,6 @@
 using System.IO;
 using static System.Math;
-namespace ChronoWall;
+namespace SeasonWisp;
 partial class Studio
 {
     // Render independently moving objects once, with two logical pixels of bleed.

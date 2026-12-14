@@ -4,9 +4,11 @@
     <TargetFramework>net11.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>ChronoWall</AssemblyName>
-    <Version>0.7.0</Version>
+    <AssemblyName>SeasonWisp</AssemblyName>
+    <Version>0.7.1</Version>
     <Company>EMO Lab</Company>
+    <Product>SeasonWisp</Product>
+    <AssemblyTitle>SeasonWisp</AssemblyTitle>
     <ApplicationIcon>../assets/app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

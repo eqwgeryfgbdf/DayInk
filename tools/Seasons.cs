@@ -1,6 +1,6 @@
 using static System.Math;
 using System.Windows;
-namespace ChronoWall;
+namespace SeasonWisp;
 partial class Studio
 {
     void Petal(double x,double y,double size,int petals,string c){

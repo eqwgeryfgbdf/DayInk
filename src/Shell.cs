@@ -1,7 +1,7 @@
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using Microsoft.Win32;
-namespace ChronoWall;
+namespace SeasonWisp;
 
 sealed partial class Shell:Window
 {
@@ -36,7 +36,7 @@ sealed partial class Shell:Window
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
         UseLayoutRounding=true;
         foreach(var file in new[]{"Styles","zh-TW"})
-            Resources.MergedDictionaries.Add(new ResourceDictionary{Source=new Uri($"/ChronoWall;component/{file}.xaml",UriKind.Relative)});
+            Resources.MergedDictionaries.Add(new ResourceDictionary{Source=new Uri($"/SeasonWisp;component/{file}.xaml",UriKind.Relative)});
         Content=root;
         SizeChanged+=(_,_)=>ResizeContent();
         PreviewKeyDown+=(_,e)=>{
@@ -179,8 +179,8 @@ sealed partial class Shell:Window
             logo=Imaging.CreateBitmapSourceFromHIcon(ico.Handle,Int32Rect.Empty,BitmapSizeOptions.FromEmptyOptions());
         }
         var mark=new Image{Width=43,Height=43,Source=logo};
-        var brand=Locale.English?Line(mark,Space(7),Txt("ChronoWall",15,"White",true))
-            :Line(mark,Space(11),Stack(Txt(T("時景"),22,"White",true),Gap(2),Txt("ChronoWall",12,"SideText")));
+        var brand=Locale.English?Line(mark,Space(7),Txt("SeasonWisp",15,"White",true))
+            :Line(mark,Space(11),Stack(Txt(T("時景"),22,"White",true),Gap(2),Txt("SeasonWisp",12,"SideText")));
         brand.Margin=new(Locale.English?10:21,29,0,33);DockPanel.SetDock(brand,Dock.Top);side.Children.Add(brand);
         string[] glyphs=["\uE80F","\uE91B","\uE787","\uE9D9","\uE713"];
         for(int i=0;i<5;i++){
@@ -196,7 +196,7 @@ sealed partial class Shell:Window
             b.Background=active?B("Selected"):Brushes.Transparent;b.ToolTip=TitleAt(i)+"   Ctrl+"+(i+1);
             DockPanel.SetDock(b,Dock.Top);side.Children.Add(b);
         }
-        var foot=Txt("ChronoWall   "+AppVersion,11,"SideDim");
+        var foot=Txt("SeasonWisp   "+AppVersion,11,"SideDim");
         foot.Margin=new(26,0,12,22);DockPanel.SetDock(foot,Dock.Bottom);side.Children.Add(foot);
         return nav;
     }

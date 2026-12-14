@@ -7,7 +7,7 @@ global using System.Linq;
 using System.IO;
 using System.Globalization;
 using static System.Math;
-namespace ChronoWall;
+namespace SeasonWisp;
 
 // Vector plates authored on a 1600 x 900 canvas. Only the final stills ship with the app.
 partial class Studio(Design style)

@@ -1,6 +1,6 @@
 using Microsoft.Win32;
 using System.Windows.Controls.Primitives;
-namespace ChronoWall;
+namespace SeasonWisp;
 sealed partial class Shell
 {
     Border StyleChoice(Action? reselect=null)=>Segments("內建桌布畫風",["水彩插畫","幾何插畫"],S.Watercolor?"水彩插畫":"幾何插畫",choice=>{
@@ -102,7 +102,7 @@ sealed partial class Shell
         Release();adapt=null;body=new(){MaxWidth=1420};scroll.Content=body;Gallery(true);
     }
     void Import(){
-        var dlg=new OpenFileDialog{Title=T("匯入本機桌布"),Filter=T("支援的素材")+"|*.png;*.jpg;*.jpeg;*.webp;*.mp4;*.chronowall"};
+        var dlg=new OpenFileDialog{Title=T("匯入本機桌布"),Filter=T("支援的素材")+"|*.png;*.jpg;*.jpeg;*.webp;*.mp4;*.seasonwisp;*.chronowall"};
         if(dlg.ShowDialog(this)!=true)return;
         try{var x=MediaFiles.Import(app.Data,dlg.FileName);galleryOffset=scroll.VerticalOffset;Detail(x);}
         catch(Exception e){
@@ -256,7 +256,7 @@ sealed partial class Shell
                 Pair(Line(Btn(T("匯出紀錄"),Export,false,"\uE896"),Space(10),reset),Btn(T("結束時景"),()=>Application.Current.Shutdown()))));
     }
     void Export(){
-        var save=new SaveFileDialog{Filter=T("文字紀錄")+"|*.txt",FileName="ChronoWall-log.txt"};
+        var save=new SaveFileDialog{Filter=T("文字紀錄")+"|*.txt",FileName="SeasonWisp-log.txt"};
         if(save.ShowDialog(this)==true){
             app.Data.Log($"report.OS={Environment.OSVersion.Version}.tier={RenderCapability.Tier>>16}.fps={S.Rate}");
             File.Copy(app.Data.LogPath,save.FileName,true);

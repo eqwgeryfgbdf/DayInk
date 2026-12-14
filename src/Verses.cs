@@ -1,4 +1,4 @@
-namespace ChronoWall;
+namespace SeasonWisp;
 static class Verses
 {
     static readonly string[] Verse=[

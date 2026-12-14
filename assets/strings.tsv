@@ -6,7 +6,7 @@
 常見節慶	常见节日	Festivals
 國際日	国际日	International days
 二十四節氣	二十四节气	24 solar terms
-時景	时景	ChronoWall
+時景	时景	SeasonWisp
 操作未完成，請檢查素材與檔案權限。	操作未完成，请检查素材和文件权限。	Could not complete this action. Check the files and permissions.
 ，已選取	，已选择	, selected
 無法預覽這項素材，請檢查檔案或媒體解碼器。	无法预览此素材，请检查文件或媒体解码器。	Preview unavailable. Check the file or media decoder.
@@ -118,17 +118,17 @@ WPF 硬體加速等級	WPF 硬件加速等级	WPF rendering tier
 智慧模式的內容	智能模式的内容	Smart mode
 系統與診斷	系统与诊断	System & diagnostics
 登入 Windows 時啟動	登录 Windows 时启动	Start when I sign in to Windows
-關閉視窗後，時景會留在系統匣。	关闭窗口后，时景会保留在系统托盘中。	ChronoWall stays in the system tray when you close the window.
+關閉視窗後，時景會留在系統匣。	关闭窗口后，时景会保留在系统托盘中。	SeasonWisp stays in the system tray when you close the window.
 匯出紀錄	导出日志	Export log
-結束時景	退出时景	Quit ChronoWall
+結束時景	退出时景	Quit SeasonWisp
 文字紀錄	文本日志	Text log
 已安全停用桌布。請從設定匯出診斷紀錄。	已安全停用壁纸。请从设置导出诊断日志。	Wallpaper disabled. Export the diagnostic log from Settings.
-無法啟動時景。請確認本機資料目錄可寫入。	无法启动时景。请确认本地数据目录可写入。	ChronoWall could not start. Check that the local data folder is writable.
+無法啟動時景。請確認本機資料目錄可寫入。	无法启动时景。请确认本地数据目录可写入。	SeasonWisp could not start. Check that the local data folder is writable.
 未啟用	未启用	Off
 恢復動態	恢复动画	Resume motion
 繼續播放	继续播放	Resume
 暫停	暂停	Pause
-開啟時景	打开时景	Open ChronoWall
+開啟時景	打开时景	Open SeasonWisp
 切換至靜止	切换到静止模式	Switch to still mode
 下一張適用桌布	下一张可用壁纸	Next wallpaper
 啟用桌布	启用壁纸	Enable wallpaper

@@ -1,4 +1,4 @@
-namespace ChronoWall;
+namespace SeasonWisp;
 
 sealed class SceneView:FrameworkElement,IDisposable
 {

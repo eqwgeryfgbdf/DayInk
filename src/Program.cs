@@ -1,16 +1,16 @@
 using System.Threading;
 using Microsoft.Win32;
-namespace ChronoWall;
+namespace SeasonWisp;
 
 static class Program
 {
-    const string Signal=@"Local\ChronoWall.0.3.";
+    const string Signal=@"Local\SeasonWisp.";
     [STAThread] public static int Main(string[] args){
         if(args.Contains("--quit")){
             if(args.Contains("--uninstall")){
                 using var run=Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run",true);
-                if(run?.GetValue("ChronoWall") is string value&&value==$"\"{Environment.ProcessPath}\" --tray")
-                    run.DeleteValue("ChronoWall",false);
+                if(run?.GetValue("SeasonWisp") is string value&&value==$"\"{Environment.ProcessPath}\" --tray")
+                    run.DeleteValue("SeasonWisp",false);
             }
             if(EventWaitHandle.TryOpenExisting(Signal+"quit",out var ev)){
                 ev.Set();ev.Dispose();
@@ -29,7 +29,7 @@ static class Program
         using var quit=new EventWaitHandle(false,EventResetMode.AutoReset,Signal+"quit");
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
         try{
-            using var store=new Store(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ChronoWall"));
+            using var store=Store.OpenProfile(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
             using var engine=new Engine(store);
             app.DispatcherUnhandledException+=(_,e)=>{
                 store.Log("ui."+e.Exception.GetType().Name);
@@ -41,7 +41,7 @@ static class Program
             if(!args.Contains("--tray")||store.S.First)engine.Open();
             int result=app.Run();a.Unregister(null);b.Unregister(null);return result;
         }catch(Exception e){
-            MessageBox.Show(T("無法啟動時景。請確認本機資料目錄可寫入。")+"\n"+e.GetType().Name,"ChronoWall");return 1;
+            MessageBox.Show(T("無法啟動時景。請確認本機資料目錄可寫入。")+"\n"+e.GetType().Name,"SeasonWisp");return 1;
         }
     }
 }
@@ -75,7 +75,11 @@ sealed class Engine:IDisposable
         Data=store;Locale.Use(S.Language);now=clock??(()=>DateTime.Now);simulate=clock!=null;
         power=new(refresh=>{if(refresh)Detach();Update();});
         if(simulate)return;
-        if(S.Startup&&Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run","ChronoWall",null)==null){S.Startup=false;store.Save();}
+        if(S.Startup&&Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run","SeasonWisp",null)==null){
+            // An MSI upgrade removes the previous Run entry before the new app starts.
+            if(store.Migrated)Startup(true);
+            else{S.Startup=false;store.Save();}
+        }
         int failures=0;
         if(File.Exists(store.Marker)){
             int.TryParse(File.ReadAllText(store.Marker),out failures);
@@ -106,7 +110,7 @@ sealed class Engine:IDisposable
         timer.Tick+=(_,_)=>Update();
         timer.Start();Update();
     }
-    internal static string TrayTitle=>Locale.English?"ChronoWall":T("時景")+" ChronoWall";
+    internal static string TrayTitle=>Locale.English?"SeasonWisp":T("時景")+" SeasonWisp";
     public void ChangeLanguage(string code){
         Locale.Use(code);
         S.Language=Locale.Codes[Locale.Index];
@@ -124,8 +128,8 @@ sealed class Engine:IDisposable
     public void Startup(bool enabled){
         if(!simulate){
             using var key=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
-            if(enabled)key.SetValue("ChronoWall",$"\"{Environment.ProcessPath}\" --tray");
-            else key.DeleteValue("ChronoWall",false);
+            if(enabled)key.SetValue("SeasonWisp",$"\"{Environment.ProcessPath}\" --tray");
+            else key.DeleteValue("SeasonWisp",false);
         }
         S.Startup=enabled;Data.Save();
     }

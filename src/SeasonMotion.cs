@@ -1,5 +1,5 @@
 using static System.Math;
-namespace ChronoWall;
+namespace SeasonWisp;
 sealed partial class Illustration
 {
     void Drift(int n,string hue,double width=1){
