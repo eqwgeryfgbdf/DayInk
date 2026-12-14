@@ -28,7 +28,7 @@ foreach($name in 'fonts','paintings'){
 }
 $runtime=Get-ChildItem "$env:NUGET_PACKAGES\microsoft.netcore.app.runtime.win-x64" -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 Get-Content -LiteralPath "$($runtime.FullName)\LICENSE.TXT","$($runtime.FullName)\THIRD-PARTY-NOTICES.TXT","$env:NUGET_PACKAGES\microsoft.windowsdesktop.app.runtime.win-x64\$($runtime.Name)\LICENSE" | Set-Content -LiteralPath .build\publish\Runtime-Licenses.txt -Encoding utf8
-$msi="dist\ChronoWall-0.5.0-win-x64.msi"
+$msi="dist\ChronoWall-0.6.0-win-x64.msi"
 $include='<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">'
 $files=@($include)
 foreach($file in Get-ChildItem .build\publish -File | Where-Object Name -ne 'ChronoWall.exe'){
