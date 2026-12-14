@@ -18,7 +18,7 @@ static class Program
             }
             return 0;
         }
-        if(args.Contains("--sweep")||args.Contains("--matrix")||args.Contains("--test")||args.Contains("--bench")||args.Contains("--render-test")||args.Contains("--proof"))return Tests.Run(args);
+        if(args.Contains("--ui")||args.Contains("--sweep")||args.Contains("--matrix")||args.Contains("--test")||args.Contains("--bench")||args.Contains("--render-test")||args.Contains("--proof"))return Tests.Run(args);
         using var single=new Mutex(true,Signal+"running",out bool first);
         if(!first){
             if(EventWaitHandle.TryOpenExisting(Signal+"show",out var ev)){ev.Set();ev.Dispose();}

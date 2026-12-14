@@ -100,6 +100,7 @@ static partial class Tests
                 DateTime clock=new(2026,12,14);
                 using var engine=new Engine(store,()=>clock);
                 var s=store.S;var lib=store.Lib;
+                if(args[0]=="--ui")return InterfaceTest(engine,root,log);
                 if(args[0]=="--sweep")return Sweep(root,lib);
                 if(args[0]=="--matrix"){
                     var classic=Directory.CreateDirectory(To("classic")).FullName;
