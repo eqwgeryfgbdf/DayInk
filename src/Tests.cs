@@ -1,6 +1,6 @@
 using System.IO.Compression;
 namespace ChronoWall;
-static class Tests
+static partial class Tests
 {
     static void Wait(int ms){
         var frame=new DispatcherFrame();
@@ -99,7 +99,8 @@ static class Tests
                 DateTime clock=new(2026,12,14);
                 using var engine=new Engine(store,()=>clock);
                 var s=store.S;var lib=store.Lib;
-                if(args[0]=="--proof"){Proofs(lib,s,root);return 0;}
+                if(args[0]=="--matrix")return MatrixTest(lib,root);
+                if(args[0]=="--proof"){s.Still=true;Proofs(lib,s,root);return 0;}
                 Day Day(int m,int d,int year=2026)=>Almanac.Get(new(year,m,d),s);
                 Check(Day(2,17).Events.First().Id=="springfest"&&Day(6,19).Events.First().Id=="dragon"&&Day(9,25).Events.First().Id=="moon","lunar festivals");
                 Check(Day(6,27,2028).Lunar=="農曆閏五月初五"&&!Day(6,27,2028).Events.Any(x=>x.Id=="dragon")&&Day(12,22,2033).Lunar=="農曆閏十一月初一","leap months");

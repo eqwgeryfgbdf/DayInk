@@ -17,8 +17,9 @@ sealed class SceneView:FrameworkElement,IDisposable
     DrawingGroup? lettering;
     BitmapSource? background;
     readonly DrawingVisual motion=new();
-    protected override int VisualChildrenCount=>1;
-    protected override Visual GetVisualChild(int index)=>index==0?motion:throw new ArgumentOutOfRangeException(nameof(index));
+    readonly DrawingVisual titles=new();
+    protected override int VisualChildrenCount=>2;
+    protected override Visual GetVisualChild(int index)=>index==0?motion:index==1?titles:throw new ArgumentOutOfRangeException(nameof(index));
     MatrixTransform? layout;
     // Retain the expensive landscape on its own surface. The animated child
     // can be redrawn without rebuilding geometry or submitting thousands of paths.
@@ -49,6 +50,9 @@ sealed class SceneView:FrameworkElement,IDisposable
     static MatrixTransform CreateFlip(){var t=new MatrixTransform(-1,0,0,1,1600,0);t.Freeze();return t;}
     static readonly RectangleGeometry ClipArea=CreateClip();
     static RectangleGeometry CreateClip(){var clip=new RectangleGeometry(new Rect(0,0,1600,900));clip.Freeze();return clip;}
+    bool stackedCaption;
+    Rect words=Rect.Empty;
+    internal Rect VisibleWords{get;private set;}=Rect.Empty;
     DrawingGroup Caption(){
         var content=new DrawingGroup();
         var art=design!;
@@ -63,11 +67,12 @@ sealed class SceneView:FrameworkElement,IDisposable
                 FormattedText Format(double em)=>new(value,culture,FlowDirection.LeftToRight,type,em,color,1);
                 var text=Format(size);
                 if(text.Width>limit)text=Format(size*limit/text.Width);
+                words.Union(new Rect(x,y,text.Width,text.Height));
                 dc.DrawText(text,new(x,y));
             }
             var foreground=Hex(art.Ink);
             var baseTone=foreground.R+foreground.G+foreground.B>540?Hex("09192c"):Hex(art.Paper);
-            if(art.Motif is "ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun"){
+            if(!stackedCaption && art.Motif is "ice" or "snow" or "bamboo" or "geese" or "fields" or "reeds" or "lotus" or "sun"){
                 var veil=new LinearGradientBrush(Color.FromArgb(108,baseTone.R,baseTone.G,baseTone.B),Color.FromArgb(0,baseTone.R,baseTone.G,baseTone.B),
                     new Point(art.Reverse?1:0,.5),new Point(art.Reverse?0:1,.5));
                 dc.DrawRectangle(veil,null,art.Reverse?new Rect(-320,0,1350,900):new Rect(-580,0,1400,900));
@@ -107,7 +112,7 @@ sealed class SceneView:FrameworkElement,IDisposable
     public SceneView(Scene item,Settings settings,bool thumb=false,Action? error=null,bool preview=false){
         design=Design.Find(item.Id);previewOnly=preview;still=settings.Still||thumb;
         scene=item;prefs=settings;thumbnail=thumb;failed=error;
-        AddVisualChild(motion);
+        AddVisualChild(motion);AddVisualChild(titles);
         ClipToBounds=true;IsHitTestVisible=false;
         if((thumb||still&&item.Kind=="影片")&&item.Preview!="")photo=MediaFiles.Load(item.Preview,thumb?640:4096);
         else if(item.Kind=="影片"){
@@ -206,6 +211,16 @@ sealed class SceneView:FrameworkElement,IDisposable
             return;
         }
         var r=Fit(1600,900);
+        // On tall screens keep the subject at the bottom and put the title in
+        // the open sky. Mirrored plates have their focal point on the left.
+        bool stacked=design!=null&&prefs.Fit=="填滿"&&w/h<1.16;
+        if(stacked){
+            double size=Math.Min(w/827,h/(prefs.Caption?1330:900));
+            double center=design!.Reverse?470:1130;
+            double origin=Math.Clamp(w*.5-center*size,w-1600*size,0);
+            r=new(origin,h-900*size,1600*size,900*size);
+            dc.DrawRectangle(BrushOf(design.Sky),null,new Rect(0,0,w,h));
+        }
         layout=new MatrixTransform(r.Width/1600,0,0,r.Height/900,r.X,r.Y);layout.Freeze();
         dc.PushTransform(layout);
         dc.PushClip(ClipArea);
@@ -252,19 +267,45 @@ sealed class SceneView:FrameworkElement,IDisposable
                 dc.DrawGeometry(BrushOf("0c3148"),null,Geometry.Parse("M0 532 L555 715 0 804Z M1600 585 L1212 731 1600 758Z"));
             }
         }
-        if(design!=null&&prefs.Caption){
-            double left=Math.Max(0,-r.X*1600/r.Width);
-            double shift=design.Reverse?(design.Motif is "ice" or "snow" or "lotus" or "bamboo" or "fan"?790:660)-Math.Max(0,left-40):Math.Max(0,left-150);
-            dc.PushTransform(new TranslateTransform(shift,0));
-            dc.DrawDrawing(lettering??=Caption());
-            captionArea=lettering.Bounds;
-            captionArea.Offset(shift,0);
-            if(design.Reverse)captionArea=Flip.TransformBounds(captionArea);
-            captionArea=plateTransform!.Inverse!.TransformBounds(captionArea);
-            captionArea.Inflate(24,28);
-            dc.Pop();
-        }
         dc.Pop();dc.Pop();
+        using(var overlay=titles.RenderOpen()){
+            captionArea=VisibleWords=Rect.Empty;
+            if(design!=null&&stacked){
+                var fade=new LinearGradientBrush(Hex(design.Sky),Color.FromArgb(0,Hex(design.Sky).R,Hex(design.Sky).G,Hex(design.Sky).B),90);
+                overlay.DrawRectangle(fade,null,new Rect(0,r.Top-1,w,1+r.Height*.175));
+            }
+            if(design!=null&&prefs.Caption){
+                if(stackedCaption!=stacked){stackedCaption=stacked;lettering=null;words=Rect.Empty;}
+                lettering??=Caption();
+                var title=Matrix.Identity;
+                if(stacked){
+                    double k=Math.Min(w*.72/words.Width,Math.Min(r.Top*.76/words.Height,w/590));
+                    title.Scale(k,k);
+                    title.Translate((w-words.Width*k)*.5-words.X*k,(r.Top-words.Height*k)*.5-words.Y*k);
+                }else{
+                    double left=Math.Max(0,-r.X*1600/r.Width);
+                    double shift=design.Reverse?(design.Motif is "ice" or "snow" or "lotus" or "bamboo" or "fan"?790:660)-Math.Max(0,left-40):Math.Max(0,left-150);
+                    double k=Math.Min(1,Math.Min((w*.46)/(words.Width*r.Width/1600),h*.84/(words.Height*r.Height/900)));
+                    title.ScaleAt(k,k,words.X+words.Width/2,words.Y+words.Height/2);
+                    title.Translate(shift,0);
+                    title.Append(layout.Matrix);
+                    Rect area=new MatrixTransform(title).TransformBounds(words);
+                    double margin=.035*w;
+                    title.Translate(Math.Max(0,margin-area.Left)-Math.Max(0,area.Right-w+margin),
+                        Math.Max(0,.05*h-area.Top)-Math.Max(0,area.Bottom-h*.95));
+                }
+                var transform=new MatrixTransform(title);
+                VisibleWords=transform.TransformBounds(words);
+                captionArea=layout.Inverse!.TransformBounds(VisibleWords);
+                if(design.Reverse)captionArea=Flip.TransformBounds(captionArea);
+                captionArea=plateTransform!.Inverse!.TransformBounds(captionArea);
+                captionArea.Inflate(24,28);
+                overlay.PushClip(new RectangleGeometry(stacked?new Rect(0,0,w,h):r));
+                overlay.PushTransform(transform);
+                overlay.DrawDrawing(lettering);
+                overlay.Pop();overlay.Pop();
+            }
+        }
         DrawMotion(t);
     }
 }

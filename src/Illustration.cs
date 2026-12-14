@@ -69,9 +69,12 @@ sealed partial class Illustration(string key,int level)
             double f=(phase*(rain?5+i%3:1+i%2)+i*.61803+.17)%1;
             double x=12+i*437%1580+Beat(2,i)*18,y=-55+f*1010;
             if(rain)x-=f*172;
-            if(text.Contains(new Point(x,y)))continue;
+            double dist=Max(Max(text.Left-x,x-text.Right),Max(text.Top-y,y-text.Bottom));
+            if(dist<0)continue;
+            if(dist<45)Fade(dist/45);
             if(rain)Line(color,1.5,x,y,x-6,y+28);
             else Oval(color,x,y,(2+k*3)*scale,(2+k*3)*scale);
+            if(dist<45)dc.Pop();
         }
     }
     Rect text;
