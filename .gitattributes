@@ -4,3 +4,6 @@
 *.jpg binary
 *.ico binary
 *.mp4 binary
+*.otf binary
+*.ttf binary
+assets/fonts/*.txt -text

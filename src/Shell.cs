@@ -127,7 +127,7 @@ sealed partial class Shell:Window
     TextBlock Themed(string label,double size,Scene item,string color="Ink"){
         var block=Txt(label,size,color,true);
         if(Design.Find(item.Id) is Design art){
-            block.FontFamily=new FontFamily(art.Face);block.FontWeight=art.Weight;
+            block.FontFamily=Lettering.Family(art.Face);block.FontWeight=art.Weight;
         }
         return block;
     }

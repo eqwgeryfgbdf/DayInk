@@ -4,14 +4,8 @@ namespace ChronoWall;
 record Design(string Key,string Label,string Motif,string Sky,string Paper,string Ink,string Color,string Style,string Effect,string Kicker="")
 {
     public bool Reverse=>Motif is "ice" or "kite" or "lotus" or "melon" or "geese" or "snow" or "bamboo" or "sail" or "moon" or "heart" or "fan" or "milky" or "orbit" or "tree" or "book";
-    public string Face=>Style switch {
-        "brush" or "seal"=>"DFKai-SB, BiauKai, Noto Serif TC, PMingLiU",
-        "book" or "moon"=>"Noto Serif TC, PMingLiU, MingLiU",
-        "fine"=>"PMingLiU, Noto Serif TC, MingLiU",
-        "bold"=>"Noto Sans TC, Microsoft JhengHei",
-        _=>"Microsoft JhengHei UI, Noto Sans TC"
-    };
-    public FontWeight Weight=>Style switch {"bold" or "seal"=>FontWeights.Bold,"light"=>FontWeights.Light,_=>FontWeights.Normal};
+    public string Face=>Lettering.Title(this);
+    public FontWeight Weight=>Lettering.Weight(Face);
     public static readonly Dictionary<string,Design> Map=Build();
     public static Design? Find(string key)=>Map.GetValueOrDefault(key);
     static Dictionary<string,Design> Build(){

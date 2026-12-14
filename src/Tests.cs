@@ -116,7 +116,17 @@ static partial class Tests
                 Check(lib.Pick(Day(12,21,2028),s).Id=="term24"||lib.Pick(Day(12,22,2028),s).Id=="term24","solstice illustration beats general observance");
                 Check(lib.Pick(Day(6,19),s).Id=="dragon"&&lib.Pick(Day(3,3),s).Id=="lantern"&&lib.Pick(Day(12,25),s).Id=="christmas","holiday identities");
                 Check(s.Economy&&Design.Map.Count==49&&termScenes.Select(id=>Design.Map[id].Motif).Distinct().Count()==24,"economy default and 24 distinct solar motifs");
-                Check(Design.Map.Values.Select(x=>x.Face).Distinct().Count()>=5&&Design.Map.Values.All(x=>typeof(Tests).Assembly.GetManifestResourceInfo($"plates.{x.Key}.jpg")!=null),"font families and packaged plates");
+                Check(Design.Map.Values.Select(x=>x.Face).Distinct().Count()==3&&Design.Map.Values.All(x=>typeof(Tests).Assembly.GetManifestResourceInfo($"plates.{x.Key}.jpg")!=null),"font families and packaged plates");
+                var titles=Design.Map.Values.Select(x=>x.Label).ToList();
+                var samples=days.Select(day=>lib.Pick(day,s).Caption).Concat(titles).Append("時景節氣驚蟄穀雨");
+                var han=string.Concat(samples).Where(c=>c>='\u3400'&&c<='\u9fff').Distinct().ToArray();
+                foreach(var name in new[]{Lettering.Kai,Lettering.Song,Lettering.Hei}){
+                    var type=new Typeface(Lettering.Family(name),FontStyles.Normal,Lettering.Weight(name),FontStretches.Normal);
+                    bool local=type.TryGetGlyphTypeface(out var font)&&font.FontUri.IsFile&&
+                        Path.GetFullPath(font.FontUri.LocalPath).StartsWith(Path.Combine(AppContext.BaseDirectory,"fonts")+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
+                    var missing=local?new string(han.Where(c=>!font!.CharacterToGlyphMap.ContainsKey(c)).ToArray()):"file unavailable";
+                    Check(local&&missing.Length==0,$"bundled {name} ({han.Length} Han glyphs) missing=[{missing}]");
+                }
                 var window=new Shell(engine){ShowActivated=false,ShowInTaskbar=false,WindowStartupLocation=WindowStartupLocation.Manual,Left=-15000,Top=-15000};
                 window.Show();
                 for(int i=0;i<5;i++){

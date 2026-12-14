@@ -64,7 +64,7 @@ sealed class SceneView:FrameworkElement,IDisposable
         bool traditional=(art.Style is "brush" or "seal" or "fine")&&title.Length<=3;
         using(var dc=content.Open()){
             void Text(string value,string face,double size,double x,double y,double limit,Brush color,FontWeight weight=default){
-                var type=new Typeface(new FontFamily(face),FontStyles.Normal,weight==default?FontWeights.Normal:weight,FontStretches.Normal);
+                var type=new Typeface(Lettering.Family(face),FontStyles.Normal,weight==default?FontWeights.Normal:weight,FontStretches.Normal);
                 FormattedText Format(double em)=>new(value,culture,FlowDirection.LeftToRight,type,em,color,1);
                 var text=Format(size);
                 if(text.Width>limit)text=Format(size*limit/text.Width);
@@ -82,7 +82,6 @@ sealed class SceneView:FrameworkElement,IDisposable
             }
             string date=parts[0];
             string serif="Georgia, Noto Serif TC, PMingLiU";
-            string sans="Segoe UI, Microsoft JhengHei UI";
             if(traditional){
                 double em=title.Length==3?102:136;
                 double top=title.Length==3?255:271;
@@ -90,20 +89,20 @@ sealed class SceneView:FrameworkElement,IDisposable
                 if(date.Length>0)Text(date,"Georgia",28,186,top+22,111,ink);
                 var seal=BrushOf(art.Sky is "86132a" or "78333a" or "2e2146" or "084956"?"ffdd95":"ae392f");
                 dc.DrawRoundedRectangle(seal,null,new Rect(449,top+em*title.Length-64,41,68),5,5);
-                Text("時\n景","DFKai-SB, PMingLiU",25,457,top+em*title.Length-58,34,((SolidColorBrush)seal).Color.R>220?BrushOf("822331"):Brushes.White);
+                Text("時\n景",Lettering.Kai,25,457,top+em*title.Length-58,34,((SolidColorBrush)seal).Color.R>220?BrushOf("822331"):Brushes.White);
             }else{
                 double left=230;
                 bool script=art.Key=="christmas";
                 string kicker=art.Kicker!=""?art.Kicker:scene.Id.StartsWith("term")?"節 氣   /   "+scene.Id[4..]:"";
                 if(date.Length>0)Text(date,art.Style=="bold"?"Bahnschrift":serif,34,left,284,180,ink);
-                if(kicker!="")Text(kicker,script?"Gabriola, Georgia":art.Key=="violet"?"Impact":serif,script?62:29,date.Length==0?left:430,script?247:286,324,ink);
+                if(kicker!="")Text(kicker,script?"Gabriola, Georgia":art.Key=="violet"?"Impact":Lettering.Song,script?62:29,date.Length==0?left:430,script?247:286,324,ink);
                 var label=title.Length<=4?string.Join(art.Style=="bold"?"":" ",title.ToCharArray()):title;
                 double em=title.Length<=4?111:title.Length<=7?74:59;
                 Text(label,art.Face,em,left-6,429-em*.58,554,ink,art.Weight);
                 dc.DrawRectangle(ink,null,new Rect(left,550,art.Style=="bold"?184:85,art.Style=="bold"?8:2));
             }
             if(parts[2].Length>0&&(!previewOnly||ActualWidth>480))
-                Text(parts[2],art.Style is "book" or "fine" or "brush" or "seal" or "moon"?serif:sans,27,232,588,535,ink);
+                Text(parts[2],Lettering.Song,27,232,588,535,ink);
         }
         content.Freeze();return content;
     }

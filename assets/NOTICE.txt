@@ -7,3 +7,8 @@ https://www.hko.gov.hk/tc/gts/time/conversion.htm
 https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
 https://github.com/dotnet/wpf/blob/main/LICENSE.TXT
 固定國際日選錄及譯名參考聯合國列表 https://www.un.org/zh/observances/list-days-weeks 。每日「時景日題」為原創內容。
+
+題字字型依 SIL Open Font License 1.1 原樣隨附，授權與著作權聲明見 fonts 資料夾。
+LXGW WenKai TC Regular v1.530    https://github.com/lxgw/LxgwWenkaiTC/releases/tag/v1.530    WenKai-OFL.txt
+Source Han Serif TC Regular     https://github.com/adobe-fonts/source-han-serif/tree/release/OTF/TraditionalChinese    Serif-LICENSE.txt
+Source Han Sans TC Bold         https://github.com/adobe-fonts/source-han-sans/tree/release/OTF/TraditionalChinese    Sans-LICENSE.txt
