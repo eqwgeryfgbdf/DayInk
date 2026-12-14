@@ -113,7 +113,7 @@ sealed partial class Shell:Window
             DockPanel.SetDock(b,Dock.Top);side.Children.Add(b);
         }
         status.Text="●   "+app.Status;status.Foreground=B("Accent");status.TextWrapping=TextWrapping.Wrap;
-        var foot=Stack(status,Gap(8),Txt("主螢幕   ·   v0.3.1",12,"Dim"));
+        var foot=Stack(status,Gap(8),Txt("主螢幕   ·   v0.4.0",12,"Dim"));
         foot.Margin=new(24,0,16,26);DockPanel.SetDock(foot,Dock.Bottom);side.Children.Add(foot);
         root.Children.Add(side);
         var scroll=new ScrollViewer{Content=body,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Padding=new(30,23,30,18)};
