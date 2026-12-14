@@ -56,6 +56,47 @@ static partial class Tests
                             name+" settings retain switches without calendar statistics");
                 }
             }
+            foreach(var (code,button,scene,term,home) in new[]{
+                ("en","語言 English","Forest Light","Rain Water","Today"),
+                ("zh-Hans","Language 简体中文","林间微光","惊蛰","今天")}){
+                window.Go(4);Wait(100);Click(button);
+                using(var saved=new Store(engine.Data.Root))
+                    Check(saved.S.Language==code&&prefs.Language==code&&saved.S.Festivals&&saved.S.Theme=="淺色",
+                        code+" language persists independently of other preferences");
+                Check(engine.Current.DisplayName==scene&&engine.Current.Caption.Contains(scene)
+                    &&Elements<Button>().Any(b=>AutomationProperties.GetName(b)==home),code+" immediate language change");
+                bool HasHan(string value)=>value.Any(c=>c is >= '\u3400' and <= '\u9fff');
+                var dates=Enumerable.Range(0,3652).Select(i=>new DateTime(2026,1,1).AddDays(i)).ToList();
+                Check(dates.Select(Daily.Title).Distinct().Count()==366&&dates.All(date=>{
+                    var day=Almanac.Get(date,prefs);
+                    var caption=engine.Lib.Pick(day,prefs).Caption;
+                    string text=day.Lunar+day.Summary+caption+Daily.Title(date)+Daily.Text(date);
+                    return Daily.Text(date).Length>0&&caption.Length>0&&(code=="en"?!HasHan(text):HasHan(caption));
+                }),code+" 366 daily stories and 3652 calendar dates with captions");
+                foreach(int width in new[]{1200,880}){
+                    window.Width=width;window.Height=width==1200?850:660;
+                    for(int page=0;page<5;page++){
+                        window.Go(page);Shot(code+"-"+width+"-"+page);
+                        if(code=="en"){
+                            var untranslated=Elements<TextBlock>().Select(t=>t.Text).Where(HasHan)
+                                .Except(Locale.Names).Distinct().ToArray();
+                            Check(untranslated.Length==0,$"English page {page} at {width} {string.Join(", ",untranslated)}".TrimEnd());
+                        }
+                    }
+                }
+                window.Go(2);Wait(120);
+                var dayButton=Named<Button>(code=="en"?"December 18 International Migrants Day":"12 月 18 日 国际移民日");
+                Check((string)dayButton.ToolTip==T("國際移民日")&&Locale.MonthCell(T("國際移民日"))==(code=="en"?"Migrants Day":"国际移民日"),
+                    code+" full calendar tooltip and short label");
+                window.Go(1);Wait(120);Click(T("節氣"));
+                var query=Named<TextBox>(T("搜尋桌布"));
+                query.Text=term;Wait(100);
+                Check(Elements<SceneView>().Count()==1,code+" localized search in solar terms");
+                Click(term);Shot(code+"-detail");Click(T("返回桌布庫"));Click(T("清除搜尋"));Click(T("全部"));
+            }
+            window.Go(4);Wait(100);Click("语言 繁體中文");
+            Check(prefs.Language==Locale.Default&&engine.Current.DisplayName=="林間微光","restore traditional Chinese");
+            window.Width=1200;window.Height=850;
             using(var full=new SceneView(engine.Current,prefs,preview:true)){
                 var dialog=window.PreviewWindow(engine.Current,full);
                 Check(dialog.Owner==window&&dialog.WindowState==WindowState.Maximized&&dialog.WindowStyle==WindowStyle.None,"full screen preview configuration");

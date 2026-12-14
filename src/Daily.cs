@@ -1,14 +1,13 @@
 namespace ChronoWall;
 static class Daily
 {
-    static readonly string[][] Entries=Read();
-    static string[][] Read(){
-        using var reader=new StreamReader(typeof(Daily).Assembly.GetManifestResourceStream("topics.txt")!);
-        return reader.ReadToEnd().Split('\n',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries).Select(x=>x.Split('／')).ToArray();
-    }
+    static readonly string[][][] Entries=Locale.Codes.Select(code=>{
+        string file=code==Locale.Default?"topics.txt":$"topics.{code}.txt";
+        return Locale.ReadLines(file).Select(line=>line.Split('／')).ToArray();
+    }).ToArray();
     public static int Key(DateTime d)=>new DateTime(2028,d.Month,d.Day).DayOfYear;
-    public static string Title(DateTime d)=>Entries[Key(d)-1][0];
-    public static string Text(DateTime d)=>Entries[Key(d)-1][1];
+    public static string Title(DateTime d)=>Entries[Locale.Index][Key(d)-1][0];
+    public static string Text(DateTime d)=>Entries[Locale.Index][Key(d)-1][1];
     // Selected fixed dates. Source: United Nations, International Days and Weeks.
     // A null label keeps the scheduled artwork and ID without naming an observance.
     public static readonly Dictionary<int,string?> World=new(){

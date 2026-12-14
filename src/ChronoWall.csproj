@@ -21,6 +21,9 @@
   <ItemGroup>
     <EmbeddedResource Include="../assets/parts/*.png" WithCulture="false" LogicalName="parts.%(Filename).png"/>
     <EmbeddedResource Include="../assets/plates/*.jpg" LogicalName="plates.%(Filename).jpg"/>
+    <EmbeddedResource Include="../assets/strings.tsv" LogicalName="strings.tsv"/>
+    <EmbeddedResource Include="../assets/topics.zh-Hans.txt" WithCulture="false" LogicalName="topics.zh-Hans.txt"/>
+    <EmbeddedResource Include="../assets/topics.en.txt" WithCulture="false" LogicalName="topics.en.txt"/>
     <EmbeddedResource Include="../assets/topics.txt" LogicalName="topics.txt" /><EmbeddedResource Include="../assets/dates.csv" LogicalName="dates.csv" />
     <Content Include="../assets/paintings/*.png" Link="paintings/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <Content Include="../assets/fonts/*" Link="fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />

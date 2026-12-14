@@ -83,17 +83,25 @@ sealed class SceneView:FrameworkElement,IDisposable
     DrawingGroup Caption(){
         var content=new DrawingGroup();
         var art=design!;
-        string[] parts=scene.Caption.Length>0?scene.Caption.Split('\n'):["",art.Label,""];
+        string[] parts=scene.Caption.Length>0?scene.Caption.Split('\n'):["",T(art.Label),""];
         var ink=BrushOf(art.Ink);
-        var culture=CultureInfo.GetCultureInfo("zh-TW");
+        var culture=Locale.Culture;
         string title=parts[1];
-        bool traditional=(art.Style is "brush" or "seal" or "fine")&&title.Length<=3;
+        bool traditional=!Locale.English&&(art.Style is "brush" or "seal" or "fine")&&title.Length<=3;
         using(var dc=content.Open()){
             void Text(string value,string face,double size,double x,double y,double limit,Brush color,FontWeight weight=default){
                 var type=new Typeface(Lettering.Family(face),FontStyles.Normal,weight==default?FontWeights.Normal:weight,FontStretches.Normal);
                 FormattedText Format(double em)=>new(value,culture,FlowDirection.LeftToRight,type,em,color,1);
                 var text=Format(size);
+                if(Locale.English&&text.Width>limit&&value.Contains(' ')&&(value==title||value==parts[2])){
+                    // Split close to the middle so both lines remain readable on the wallpaper.
+                    int split=Enumerable.Range(1,value.Length-1).Where(i=>value[i]==' ').MinBy(i=>Math.Abs(i*2-value.Length));
+                    value=value[..split]+"\n"+value[(split+1)..];
+                    size=Math.Min(size,y<550?51:25);
+                    text=Format(size);
+                }
                 if(text.Width>limit)text=Format(size*limit/text.Width);
+                if(Locale.English&&value.Contains('\n')&&y<550)y=429-text.Height/2;
                 words.Union(new Rect(x,y,text.Width,text.Height));
                 dc.DrawText(text,new(x,y));
             }
@@ -116,15 +124,15 @@ sealed class SceneView:FrameworkElement,IDisposable
                 var seal=BrushOf(art.Sky is "86132a" or "78333a" or "2e2146" or "084956"?"ffdd95":"ae392f");
                 dc.DrawRoundedRectangle(seal,null,new Rect(449,top+em*title.Length-64,41,68),5,5);
                 var stampInk=((SolidColorBrush)seal).Color.R>220?BrushOf("822331"):Brushes.White;
-                Text("時",Lettering.Kai,23,458,top+em*title.Length-60,27,stampInk);
+                Text(T("時"),Lettering.Kai,23,458,top+em*title.Length-60,27,stampInk);
                 Text("景",Lettering.Kai,23,458,top+em*title.Length-32,27,stampInk);
             }else{
                 double left=230;
                 bool script=art.Key=="christmas";
-                string kicker=art.Kicker!=""?art.Kicker:scene.Id.StartsWith("term")?"節 氣   /   "+scene.Id[4..]:"";
+                string kicker=art.Kicker!=""?T(art.Kicker):scene.Id.StartsWith("term")?T("節 氣")+"   /   "+scene.Id[4..]:"";
                 if(date.Length>0)Text(date,dateFace,34,left,284,180,ink);
                 if(kicker!="")Text(kicker,script?"Gabriola, Georgia":art.Key=="violet"?"Impact":Lettering.Song,script?62:29,date.Length==0?left:430,script?247:286,324,ink);
-                var label=title.Length<=4?string.Join(art.Style=="bold"?"":" ",title.ToCharArray()):title;
+                var label=!Locale.English&&title.Length<=4?string.Join(art.Style=="bold"?"":" ",title.ToCharArray()):title;
                 double em=title.Length<=4?111:title.Length<=7?74:59;
                 Text(label,art.Face,em,left-6,429-em*.58,554,ink,art.Weight);
                 dc.DrawRectangle(ink,null,new Rect(left,550,art.Style=="bold"?184:85,art.Style=="bold"?8:2));

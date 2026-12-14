@@ -103,7 +103,7 @@
                   </ControlTemplate>
                 </DatePickerTextBox.Template>
               </DatePickerTextBox>
-              <Button x:Name="PART_Button" ToolTip="選擇日期" AutomationProperties.Name="選擇日期" Grid.Column="1" Background="Transparent"
+              <Button x:Name="PART_Button" ToolTip="{DynamicResource PickDate}" AutomationProperties.Name="{DynamicResource PickDate}" Grid.Column="1" Background="Transparent"
                       Padding="0" Width="33" Height="33" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Content="&#xE787;" FontSize="16"/>
               <Popup x:Name="PART_Popup" AllowsTransparency="True" Placement="Bottom" StaysOpen="False"/>
             </Grid>

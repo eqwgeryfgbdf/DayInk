@@ -18,7 +18,7 @@ namespace ChronoWall;
 record Event(string Id,string Name,string Category,string Theme,int Priority);
 record Day(DateTime Date,string Lunar,List<Event> Events,string Season,bool Supported)
 {
-    public string Summary => Events.Count==0 ? (Supported ? "四季日常" : "曆表範圍外 · 使用季節主題") : string.Join("  ·  ",Events.Select(x=>x.Name));
+    public string Summary => Events.Count==0 ? T(Supported ? "四季日常" : "曆表範圍外 · 使用季節主題") : string.Join("  ·  ",Events.Select(x=>x.Name));
 }
 static class Almanac
 {
@@ -39,13 +39,15 @@ static class Almanac
         date=date.Date;
         var season=date.Month switch{3 or 4 or 5=>"spring",6 or 7 or 8=>"summer",9 or 10 or 11=>"autumn",_=>"winter"};
         var events=new List<Event>();
-        if(date.Year is <2026 or >2035)return new(date,"支援 2026–2035 年",events,season,false);
+        if(date.Year is <2026 or >2035)return new(date,T("支援 2026–2035 年"),events,season,false);
         var start=Starts.Last(x=>x.date<=date);
         int d=(date-start.date).Days+1;
         string day=d switch{10=>"初十",20=>"二十",30=>"三十",_=>"初十廿"[d/10].ToString()+"一二三四五六七八九"[d%10-1]};
-        string lunar="農曆"+(start.leap?"閏":"")+Months[start.m-1]+"月"+day;
+        string lunar=Locale.English
+            ?$"Lunar month {start.m}{(start.leap?" (leap)":"")}, day {d}"
+            :(Locale.Index==1?"农历"+(start.leap?"闰":""):"農曆"+(start.leap?"閏":""))+Months[start.m-1]+"月"+day;
         void Add(string id,string name,string type,string theme,int weight){
-            if(!s.Disabled.Contains(id)) events.Add(new(id,name,type,theme,weight));
+            if(!s.Disabled.Contains(id)) events.Add(new(id,T(name),type,theme,weight));
         }
         void AddArt(string id,string theme,int weight)=>Add(id,Design.Map[theme].Label,"插畫主題",theme,weight);
         if(s.Festivals){
@@ -94,6 +96,7 @@ static class Almanac
 
 class Settings
 {
+    public string Language{get;set;}=Locale.Default;
     public bool Enabled{get;set;}
     public string Fixed{get;set;}="";
     public string Temporary{get;set;}="";
@@ -132,6 +135,10 @@ class Settings
 record Layer(string File,double Motion=0,double Rotation=0,double Zoom=0,double Opacity=1,double Seconds=12);
 record Scene(string Id,string Name,string Kind="動畫",string File="",string Preview="",string Author="EMO Lab",string License="隨附使用",string Source="內建",string[]? Tags=null,Layer[]? Layers=null,string Particles="none",bool Cycle=false,int Variant=0,string Caption="")
 {
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string DisplayName=>Local?Name:T(Name);
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string DisplayAuthor=>Local&&License=="使用者自備"&&Author=="未指定"?T(Author):Author;
     public bool Local=>Id.StartsWith("local-");
     public bool Exists=> (File==""||System.IO.File.Exists(File)) && (Layers?.All(l=>System.IO.File.Exists(l.File))??true);
 }
@@ -175,7 +182,7 @@ class Library
                 if(!daily)return item with{Variant=s.Fixed==item.Id?s.FixedVariant:0};
                 var current=day.Events.FirstOrDefault();
                 string title=current?.Name??Daily.Title(day.Date);
-                string detail=Verses.Line(current,day.Date);
+                string detail=T(Verses.Line(current,day.Date));
                 return item with{Variant=Daily.Key(day.Date),Caption=s.Caption?$"{day.Date:MM · dd}\n{title}\n{detail}":""};
             }
         }

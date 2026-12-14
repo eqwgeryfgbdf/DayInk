@@ -1,0 +1,356 @@
+今日	今天	Today
+桌布庫	壁纸库	Library
+行事曆	日历	Calendar
+效能	性能	Performance
+設定	设置	Settings
+常見節慶	常见节日	Festivals
+國際日	国际日	International days
+二十四節氣	二十四节气	24 solar terms
+時景	时景	ChronoWall
+操作未完成，請檢查素材與檔案權限。	操作未完成，请检查素材和文件权限。	Could not complete this action. Check the files and permissions.
+，已選取	，已选择	, selected
+無法預覽這項素材，請檢查檔案或媒體解碼器。	无法预览此素材，请检查文件或媒体解码器。	Preview unavailable. Check the file or media decoder.
+靜止	静止	Still
+節能 8 FPS	节能 8 FPS	Eco 8 FPS
+均衡 15 FPS	均衡 15 FPS	Balanced 15 FPS
+細緻 30 FPS	精细 30 FPS	High 30 FPS
+水彩插畫	水彩插画	Watercolor
+幾何插畫	几何插画	Geometric
+移除收藏	取消收藏	Remove from favorites
+加入收藏	添加到收藏	Add to favorites
+收藏	收藏	Favorites
+關閉預覽 (Esc)	关闭预览 (Esc)	Close preview (Esc)
+全螢幕預覽	全屏预览	Full screen
+查看行事曆	查看日历	View calendar
+接下來的日子	即将到来	Coming up
+明天	明天	Tomorrow
+{0} 天後	{0} 天后	In {0} days
+瀏覽行事曆，探索其他日期的桌布。	浏览日历，探索其他日期的壁纸。	Visit the calendar to see more wallpapers.
+重新整理	刷新	Refresh
+開啟行事曆	打开日历	Open calendar
+桌布預覽	壁纸预览	Preview
+固定模式	固定模式	Pinned
+今日限定	仅限今天	Today only
+智慧模式	智能模式	Smart
+套用智慧模式	启用智能模式	Use smart mode
+停用桌布	停用壁纸	Disable wallpaper
+選擇桌布	选择壁纸	Choose
+套用桌布	应用壁纸	Apply
+重新掛載	重新加载	Retry
+智慧偏好	智能偏好	Preferences
+登入時啟動	登录时启动	Start at sign-in
+主螢幕	主显示器	Main display
+瀏覽內建作品和已匯入的素材。	浏览内置作品和已导入的素材。	Browse built-in wallpapers and your imports.
+匯入素材	导入素材	Import
+搜尋名稱、作者或標籤	搜索名称、作者或标签	Search by name, artist or tag
+搜尋桌布	搜索壁纸	Search wallpapers
+搜尋桌布、作者或標籤	搜索壁纸、作者或标签	Search wallpapers, artists or tags
+清除搜尋	清空搜索	Clear search
+沒有符合條件的桌布	没有匹配的壁纸	No matching wallpapers
+顯示所有作品	显示全部作品	Show all wallpapers
+已匯入	已导入	Imported
+全部	全部	All
+節日	节日	Holidays
+節氣	节气	Solar terms
+四季	四季	Seasons
+動畫	动画	Animated
+影片	视频	Video
+靜態	静态	Image
+內建	内置	Built-in
+預覽	预览	Preview
+隨附使用	随附使用	Included with the app
+未指定	未指定	Unknown
+使用者自備	用户提供	User-provided
+返回桌布庫	返回壁纸库	Back to library
+套用並固定	应用并固定	Apply and pin
+僅套用到今天	仅应用到今天	Use for today
+取消節日排程	取消节日安排	Remove schedule
+套用至對應節日	应用到对应节日	Use on matching holidays
+刪除	删除	Delete
+從桌布庫刪除此副本？原始檔案會保留。	从壁纸库删除此副本？原始文件将保留。	Delete this copy from the library? The original file will be kept.
+刪除桌布	删除壁纸	Delete wallpaper
+固定模式會保留這張桌布。僅套用到今天會在午夜恢復智慧模式。	固定模式会保留这张壁纸。仅应用到今天会在午夜恢复智能模式。	Pin to keep this wallpaper, or use it for today to resume smart mode at midnight.
+內建桌布畫風	内置壁纸风格	Art style
+變更會套用到所有內建插畫。	更改将应用到所有内置插画。	Applies to all built-in illustrations.
+來源	来源	Source
+匯入本機桌布	导入本地壁纸	Import wallpaper
+支援的素材	支持的素材	Supported files
+無法匯入，請確認檔案未損壞且不超過 512 MB。	无法导入，请确认文件未损坏且不超过 512 MB。	Import failed. Check that the file is intact and under 512 MB.
+支援 PNG、JPEG、WebP、H.264 MP4 和第 1 版場景套件。	支持 PNG、JPEG、WebP、H.264 MP4 和第 1 版场景包。	Supported formats include PNG, JPEG, WebP, H.264 MP4 and v1 scene packages.
+選取日期，預覽當天的智慧桌布。	选择日期，预览当天的智能壁纸。	Pick a date to preview its wallpaper.
+今天	今天	Today
+選擇日期	选择日期	Pick a date
+上個月	上个月	Previous month
+下個月	下个月	Next month
+智慧主題	智能主题	Smart pick
+套用並固定此場景	应用并固定此场景	Apply and pin
+圓點標示節日或節氣，點選日期查看詳情。	圆点标示节日或节气，点击日期查看详情。	Dots mark events. Select a date for details.
+節日標示僅供參考，請另查官方放假與補班資訊。	节日标记仅供参考，请另查官方放假与调休信息。	For days off and work schedules, check your local calendar.
+調整桌布的動態細節，以及需要自動暫停的時機。	调整壁纸的动画细节和自动暂停时间。	Choose animation quality and when to pause.
+WPF 硬體加速等級	WPF 硬件加速等级	WPF rendering tier
+無動畫	无动画	No motion
+節能	节能	Eco
+均衡	均衡	Balanced
+細緻	精细	High
+播放模式	播放模式	Playback mode
+靜止使用專屬構圖，智慧模式每天換景。暫停則保留目前畫面。影片在動態模式依來源幀率播放。	静止模式使用专属构图，智能模式每天换景。暂停会保留当前画面。视频在动态模式下按原始帧率播放。	Still mode uses a fixed composition. Smart mode changes daily. Pause freezes the current frame. Videos play at their original frame rate.
+自動暫停	自动暂停	Auto-pause
+使用全螢幕應用程式時暫停	使用全屏应用时暂停	Pause in full-screen apps
+使用電池供電時暫停	使用电池供电时暂停	Pause on battery power
+螢幕關閉或電腦進入睡眠時自動暫停，喚醒後重新檢查桌面。	屏幕关闭或电脑休眠时自动暂停，唤醒后重新检查桌面。	Playback pauses while the display is off or the computer is asleep.
+變更會自動儲存在這台電腦。	更改会自动保存在这台电脑上。	Changes are saved on this computer.
+語言	语言	Language
+介面外觀	界面外观	Appearance
+系統	系统	System
+淺色	浅色	Light
+深色	深色	Dark
+桌布縮放	壁纸缩放	Wallpaper fit
+填滿	填充	Fill
+符合	适应	Fit
+延展	拉伸	Stretch
+恢復預設值	恢复默认设置	Reset defaults
+停用桌布並重設偏好？已匯入的素材與收藏會保留。	停用壁纸并重置偏好？已导入的素材与收藏会保留。	Disable the wallpaper and reset preferences? Your imports and favorites will be kept.
+外觀與桌布	外观与壁纸	Appearance & wallpaper
+題字會依畫面搭配文楷、宋體或黑體。	题字会根据画面搭配文楷、宋体或黑体。	Caption fonts vary by illustration.
+顯示桌布題字	显示壁纸题字	Show captions
+智慧模式會加上日期與短句。	智能模式会加上日期和短句。	Smart mode adds the date and a short line.
+文化與日期	文化与日期	Calendar
+智慧模式的內容	智能模式的内容	Smart mode
+系統與診斷	系统与诊断	System & diagnostics
+登入 Windows 時啟動	登录 Windows 时启动	Start when I sign in to Windows
+關閉視窗後，時景會留在系統匣。	关闭窗口后，时景会保留在系统托盘中。	ChronoWall stays in the system tray when you close the window.
+匯出紀錄	导出日志	Export log
+結束時景	退出时景	Quit ChronoWall
+文字紀錄	文本日志	Text log
+已安全停用桌布。請從設定匯出診斷紀錄。	已安全停用壁纸。请从设置导出诊断日志。	Wallpaper disabled. Export the diagnostic log from Settings.
+無法啟動時景。請確認本機資料目錄可寫入。	无法启动时景。请确认本地数据目录可写入。	ChronoWall could not start. Check that the local data folder is writable.
+未啟用	未启用	Off
+恢復動態	恢复动画	Resume motion
+繼續播放	继续播放	Resume
+暫停	暂停	Pause
+開啟時景	打开时景	Open ChronoWall
+切換至靜止	切换到静止模式	Switch to still mode
+下一張適用桌布	下一张可用壁纸	Next wallpaper
+啟用桌布	启用壁纸	Enable wallpaper
+掛載失敗 · 保留原桌布	加载失败 · 保留原壁纸	Could not apply wallpaper
+等待桌面	等待桌面	Waiting for desktop
+靜止模式	静止模式	Still
+已暫停	已暂停	Paused
+靜態顯示	静态显示	Static image
+播放中	播放中	Playing
+四季日常	四季日常	Seasonal scene
+曆表範圍外 · 使用季節主題	超出日历范围 · 使用季节主题	Outside calendar range · Seasonal scene
+支援 2026–2035 年	支持 2026–2035 年	Calendar covers 2026–2035
+插畫主題	插画主题	Illustration
+固定節日	固定节日	Fixed date
+文化紀念日	文化纪念日	Cultural observance
+傳統節日	传统节日	Traditional festival
+國際主題日	国际主题日	International observance
+元旦	元旦	New Year’s Day
+兒童節	儿童节	Children’s Day
+勞動節	劳动节	Labor Day
+父親節	父亲节	Father’s Day
+母親節	母亲节	Mother’s Day
+春節	春节	Lunar New Year
+元宵節	元宵节	Lantern Festival	Lanterns
+端午節	端午节	Dragon Boat Festival	Dragon Boats
+七夕	七夕	Qixi Festival
+中秋節	中秋节	Mid-Autumn Festival	Mid-Autumn
+重陽節	重阳节	Double Ninth Festival	Double Ninth
+除夕	除夕	Lunar New Year’s Eve	New Year’s Eve
+情人節	情人节	Valentine’s Day
+萬聖節	万圣节	Halloween
+聖誕節	圣诞节	Christmas
+清明節	清明节	Qingming Festival	Qingming
+時	时	C
+新 春	新 春	NEW YEAR
+上 元	上 元	LANTERNS
+端 陽	端 阳	DRAGON BOATS
+節 氣	节 气	SOLAR TERM
+極光之潮	极光之潮	Aurora Tide
+湖山靜影	湖山静影	Still Waters
+小寒	小寒	Minor Cold
+大寒	大寒	Major Cold
+立春	立春	Start of Spring
+雨水	雨水	Rain Water
+驚蟄	惊蛰	Awakening of Insects	Insects Stir
+春分	春分	Spring Equinox
+清明	清明	Pure Brightness
+穀雨	谷雨	Grain Rain
+立夏	立夏	Start of Summer
+小滿	小满	Grain Buds
+芒種	芒种	Grain in Ear
+夏至	夏至	Summer Solstice
+小暑	小暑	Minor Heat
+大暑	大暑	Major Heat
+立秋	立秋	Start of Autumn
+處暑	处暑	End of Heat
+白露	白露	White Dew
+秋分	秋分	Autumn Equinox
+寒露	寒露	Cold Dew
+霜降	霜降	Frost’s Descent
+立冬	立冬	Start of Winter
+小雪	小雪	Minor Snow
+大雪	大雪	Major Snow
+冬至	冬至	Winter Solstice
+春櫻漫山	春樱漫山	Cherry Hills
+青嶼晴波	青屿晴波	Sunlit Isles
+楓紅薄暮	枫红薄暮	Maples at Dusk
+雪落群峰	雪落群峰	Snowy Peaks
+月滿山河	月满山河	Moonlit Mountains
+燈火迎春	灯火迎春	Lights of Spring
+元宵夜遊	元宵夜游	Lantern Walk
+端午競渡	端午竞渡	Dragon Boats
+竹雨溪流	竹雨溪流	Bamboo Creek
+曙光初現	曙光初现	First Light
+靜謐遠山	静谧远山	Distant Hills
+花間微光	花间微光	Among Flowers
+南瓜之夜	南瓜之夜	Pumpkin Night
+雪夜星燈	雪夜星灯	Snow and Stars
+煙花映城	烟花映城	City Fireworks
+銀河相會	银河相会	Across the Stars
+重陽菊影	重阳菊影	Autumn Mums
+白鴿與橄欖枝	白鸽与橄榄枝	Dove and Olive Branch	Dove & Olive
+林間微光	林间微光	Forest Light
+書頁之間	书页之间	Between Pages
+星際軌道	星际轨道	Star Trails
+蔚藍行星	蔚蓝行星	Blue Planet
+心意相連	心意相连	Kindred Hearts
+乘風遠行	乘风远行	On the Wind
+城市剪影	城市剪影	City Skyline
+世界點字日	世界盲文日	World Braille Day	Braille Day
+國際教育日	国际教育日	International Day of Education	Education Day
+國際潔淨能源日	国际清洁能源日	Clean Energy Day	Clean Energy
+國際和平共處日	国际和平共处日	Peaceful Coexistence Day	Coexistence
+世界濕地日	世界湿地日	World Wetlands Day	Wetlands Day
+國際人類博愛日	国际人类博爱日	Human Fraternity Day	Fraternity
+世界豆類日	世界豆类日	World Pulses Day	Pulses Day
+女性與女孩參與科學國際日	女性与女孩参与科学国际日	Women and Girls in Science Day	Women in Science
+世界廣播日	世界广播日	World Radio Day	Radio Day
+世界社會正義日	世界社会正义日	Social Justice Day	Social Justice
+國際母語日	国际母语日	Mother Language Day	Languages
+世界海草日	世界海草日	World Seagrass Day	Seagrass Day
+世界野生動植物日	世界野生动植物日	World Wildlife Day	Wildlife Day
+國際婦女節	国际妇女节	International Women’s Day	Women’s Day
+國際女性法官日	国际女性法官日	Women Judges Day	Women Judges
+國際幸福日	国际幸福日	International Day of Happiness	Happiness
+國際森林日	国际森林日	International Day of Forests	Forests Day
+世界水日	世界水日	World Water Day	Water Day
+世界氣象日	世界气象日	World Meteorological Day	Weather Day
+國際零廢棄日	国际零废弃日	Zero Waste Day
+世界自閉症關注日	世界自闭症关注日	Autism Awareness Day	Autism
+國際良心日	国际良心日	Day of Conscience	Conscience
+世界衛生日	世界卫生日	World Health Day	Health Day
+國際載人太空飛行日	国际载人太空飞行日	Human Space Flight Day	Space Flight
+中文日	中文日	Chinese Language Day	Chinese
+世界創意與創新日	世界创意与创新日	Creativity and Innovation Day	Creativity
+世界地球日	世界地球日	Earth Day
+世界閱讀與版權日	世界阅读与版权日	World Book and Copyright Day	Book Day
+世界智慧財產權日	世界知识产权日	World Intellectual Property Day	IP Day
+國際爵士樂日	国际爵士乐日	International Jazz Day	Jazz Day
+國際茶日	国际茶日	International Tea Day	Tea Day
+國際生物多樣性日	国际生物多样性日	Biodiversity Day	Biodiversity
+全球父母日	全球父母日	Global Day of Parents	Parents Day
+世界自行車日	世界自行车日	World Bicycle Day	Bicycle Day
+世界環境日	世界环境日	World Environment Day	Environment
+世界食品安全日	世界食品安全日	World Food Safety Day	Food Safety
+世界海洋日	世界海洋日	World Oceans Day	Oceans Day
+國際遊戲日	国际游戏日	International Day of Play	Play Day
+世界無童工日	世界无童工日	Day Against Child Labor	End Child Labor
+世界捐血日	世界献血日	World Blood Donor Day	Blood Donors
+永續美食日	可持续美食日	Sustainable Gastronomy Day	Food Culture
+世界難民日	世界难民日	World Refugee Day	Refugee Day
+國際瑜伽日	国际瑜伽日	International Day of Yoga	Yoga Day
+海員日	海员日	Day of the Seafarer	Seafarers
+國際熱帶日	国际热带日	Day of the Tropics	Tropics
+國際小行星日	国际小行星日	Asteroid Day
+世界人口日	世界人口日	World Population Day	Population
+國際希望日	国际希望日	International Day of Hope	Hope Day
+世界青年技能日	世界青年技能日	World Youth Skills Day	Youth Skills
+國際月球日	国际月球日	International Moon Day	Moon Day
+國際友誼日	国际友谊日	Friendship Day
+世界原住民族日	世界原住民族日	Indigenous Peoples’ Day	Indigenous Peoples
+世界鋼鼓日	世界钢鼓日	World Steelpan Day	Steelpan
+國際青年日	国际青年日	International Youth Day	Youth Day
+世界人道日	世界人道日	World Humanitarian Day	Humanitarian Aid
+世界湖泊日	世界湖泊日	World Lake Day
+國際慈善日	国际慈善日	International Day of Charity	Charity Day
+國際潔淨空氣藍天日	国际清洁空气蓝天日	Clean Air for Blue Skies Day	Clean Air
+國際識字日	国际识字日	International Literacy Day	Literacy Day
+國際臭氧層保護日	国际臭氧层保护日	World Ozone Day	Ozone Day
+國際同工同酬日	国际同工同酬日	International Equal Pay Day	Equal Pay
+世界清潔日	世界清洁日	World Cleanup Day	Cleanup Day
+國際和平日	国际和平日	International Day of Peace	Peace Day
+國際手語日	国际手语日	Day of Sign Languages	Sign Language
+世界旅遊日	世界旅游日	World Tourism Day	Tourism Day
+國際翻譯日	国际翻译日	International Translation Day	Translation
+國際高齡者日	国际高龄者日	Day of Older Persons	Older People
+國際非暴力日	国际非暴力日	Day of Non-Violence	Nonviolence
+世界教師日	世界教师日	World Teachers’ Day	Teachers’ Day
+世界棉花日	世界棉花日	World Cotton Day	Cotton Day
+世界郵政日	世界邮政日	World Post Day
+世界心理健康日	世界心理健康日	World Mental Health Day	Mental Health
+國際女孩日	国际女孩日	Day of the Girl	Girls’ Day
+世界糧食日	世界粮食日	World Food Day
+國際消除貧窮日	国际消除贫穷日	End Poverty Day	End Poverty
+國際雪豹日	国际雪豹日	Snow Leopard Day	Snow Leopards
+世界影音遺產日	世界影音遗产日	Audiovisual Heritage Day	Media Heritage
+世界城市日	世界城市日	World Cities Day	Cities Day
+世界海嘯意識日	世界海啸意识日	Tsunami Awareness Day	Tsunami Safety
+世界糖尿病日	世界糖尿病日	World Diabetes Day	Diabetes Day
+國際寬容日	国际宽容日	Day for Tolerance	Tolerance
+世界兒童日	世界儿童日	World Children’s Day	Children’s Day
+世界電視日	世界电视日	World Television Day	TV Day
+世界永續交通日	世界可持续交通日	Sustainable Transport Day	Transport
+世界愛滋日	世界艾滋病日	World AIDS Day
+廢除奴隸制度國際日	废除奴隶制度国际日	Day for the Abolition of Slavery	End Slavery
+國際身心障礙者日	国际残疾人日	Day of Persons with Disabilities	Disability Day
+世界土壤日	世界土壤日	World Soil Day
+國際民航日	国际民航日	Civil Aviation Day	Civil Aviation
+人權日	人权日	Human Rights Day	Human Rights
+國際山岳日	国际山岳日	International Mountain Day	Mountain Day
+國際移民日	国际移民日	International Migrants Day	Migrants Day
+國際人類團結日	国际人类团结日	Human Solidarity Day	Solidarity
+世界冥想日	世界冥想日	World Meditation Day	Meditation
+寒枝上，幾點梅紅先報春。	寒枝上，几点梅红先报春。	Red plum blossoms hint at spring.
+山河凝雪，靜候春回。	山河凝雪，静候春回。	Snowy hills wait for spring.
+燕子掠過新綠的田埂。	燕子掠过新绿的田埂。	Swallows skim the green fields.
+簷下聽雨，一把紙傘走過小巷。	檐下听雨，一把纸伞走过小巷。	A paper umbrella passes in the rain.
+一聲春雷，萬物醒來。	一声春雷，万物醒来。	Thunder wakes the earth.
+風箏升起，晝夜平分。	风筝升起，昼夜平分。	Kites rise as day and night meet.
+柳色入煙，遙寄思念。	柳色入烟，遥寄思念。	Willows fade into mist and memory.
+春雨落盡，竹筍破土。	春雨落尽，竹笋破土。	Bamboo shoots rise after rain.
+風從荷塘來，夏天到了。	风从荷塘来，夏天到了。	Summer drifts in from the lotus pond.
+麥穗漸飽，尚有餘地。	麦穗渐饱，尚有余地。	Grain swells in the ear.
+風過金黃的田，正是收種時。	风过金黄的田，正是收种时。	Golden fields ripple at harvest.
+把一年最長的白晝留給海。	把一年最长的白昼留给海。	Save the longest day for the sea.
+一把摺扇，搖來午後微風。	一把折扇，摇来午后微风。	A folding fan stirs the afternoon.
+切開一顆冰涼的西瓜。	切开一颗冰凉的西瓜。	Slice a cool watermelon.
+第一片紅葉，寫下秋意。	第一片红叶，写下秋意。	One red leaf announces autumn.
+暑氣漸散，雁影向南。	暑气渐散，雁影向南。	Geese head south as the heat fades.
+晨光藏在葉尖的一滴露。	晨光藏在叶尖的一滴露。	Dawn rests in a drop of dew.
+一半日光，一半月色。	一半日光，一半月色。	Half daylight, half moonlight.
+蘆花泛白，水岸添涼。	芦花泛白，水岸添凉。	White reeds line the cooling shore.
+枝頭柿紅，等一場霜。	枝头柿红，等一场霜。	Red persimmons await the frost.
+掩窗點燈，收好一季的秋。	掩窗点灯，收好一季的秋。	Light a lamp as autumn ends.
+雪花輕落，兔足留痕。	雪花轻落，兔足留痕。	Rabbit tracks cross fresh snow.
+松林披白，群峰無聲。	松林披白，群峰无声。	Snow falls on silent peaks.
+一碗湯圓，暖過最長的夜。	一碗汤圆，暖过最长的夜。	Sweet rice balls warm the longest night.
+開門迎春，願新歲平安。	开门迎春，愿新岁平安。	Open the door to a peaceful year.
+燈火團圓，一起守歲。	灯火团圆，一起守岁。	We stay up together to welcome the year.
+花燈照夜，月圓人團圓。	花灯照夜，月圆人团圆。	Lanterns glow under a full moon.
+艾草迎風，鼓聲催舟。	艾草迎风，鼓声催舟。	Drums drive the boats onward.
+一輪明月，千里同看。	一轮明月，千里同看。	One moon shines on us all.
+銀河兩岸，今夜相逢。	银河两岸，今夜相逢。	The stars meet again tonight.
+登高望遠，籬下菊黃。	登高望远，篱下菊黄。	Chrysanthemums glow by the fence.
+願記憶留存，願和平長在。	愿记忆留存，愿和平长在。	May memory endure and peace remain.
+湖畔燈明，煙花映照萬家。	湖畔灯明，烟花映照万家。	Fireworks light the lakeside homes.
+沿著溪流，聽葉間的風。	沿着溪流，听叶间的风。	Hear the wind in the leaves by the stream.
+迎接新年的第一道曙光。	迎接新年的第一道曙光。	Welcome the first light of the year.
+雪落松枝，燈火映著每一份心意。	雪落松枝，灯火映着每一份心意。	Pines glow in the falling snow.
+南瓜燈亮了，今晚有糖嗎？	南瓜灯亮了，今晚有糖吗？	The pumpkins glow. Any treats tonight?
+一束花，送給一路照顧我的人。	一束花，送给一路照顾我的人。	Flowers for the one who cared for me.
+記得那些並肩走過的路。	记得那些并肩走过的路。	Remember our walks side by side.
+今天，讓想像力乘風起飛。	今天，让想象力乘风起飞。	Let your imagination take flight.
+把喜歡說給在意的人聽。	把喜欢说给在意的人听。	Tell someone how much they mean to you.
+謝謝每一雙讓城市運轉的手。	谢谢每一双让城市运转的手。	Thanks to the hands that keep us going.

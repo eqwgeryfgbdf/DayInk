@@ -34,14 +34,14 @@ static class Program
             app.DispatcherUnhandledException+=(_,e)=>{
                 store.Log("ui."+e.Exception.GetType().Name);
                 engine.Stop();e.Handled=true;
-                MessageBox.Show("已安全停用桌布。請從設定匯出診斷紀錄。","時景");
+                MessageBox.Show(T("已安全停用桌布。請從設定匯出診斷紀錄。"),T("時景"));
             };
             var a=ThreadPool.RegisterWaitForSingleObject(open,(_,_)=>app.Dispatcher.BeginInvoke(engine.Open),null,-1,false);
             var b=ThreadPool.RegisterWaitForSingleObject(quit,(_,_)=>app.Dispatcher.BeginInvoke(app.Shutdown),null,-1,true);
             if(!args.Contains("--tray")||store.S.First)engine.Open();
             int result=app.Run();a.Unregister(null);b.Unregister(null);return result;
         }catch(Exception e){
-            MessageBox.Show($"無法啟動時景。請確認本機資料目錄可寫入。\n{e.GetType().Name}","ChronoWall");return 1;
+            MessageBox.Show(T("無法啟動時景。請確認本機資料目錄可寫入。")+"\n"+e.GetType().Name,"ChronoWall");return 1;
         }
     }
 }
@@ -58,12 +58,13 @@ sealed class Engine:IDisposable
     readonly bool simulate;
     public DateTime Today=>now().Date;
     public Scene Current=>Lib.Pick(Almanac.Get(Today,S),S);
-    public string Status{get;private set;}="未啟用";
+    string status="未啟用";
+    public string Status=>T(status);
     public bool Manual{get;private set;}
     public string? Active{get;private set;}
     public bool Blocked=>tries>=3;
     internal DateTime DisplayedDate{get;private set;}
-    public string PlaybackAction=>S.Still?"恢復動態":Manual?"繼續播放":"暫停";
+    public string PlaybackAction=>T(S.Still?"恢復動態":Manual?"繼續播放":"暫停");
     Desktop? host;
     int tries;
     DateTime retry,stable,last;
@@ -71,7 +72,7 @@ sealed class Engine:IDisposable
     public event Action? Changed;
     public bool Eco=>power.Sleeping||S.Battery&&Forms.SystemInformation.PowerStatus.PowerLineStatus==Forms.PowerLineStatus.Offline||S.Fullscreen&&Desktop.Fullscreen();
     public Engine(Store store,Func<DateTime>? clock=null){
-        Data=store;now=clock??(()=>DateTime.Now);simulate=clock!=null;
+        Data=store;Locale.Use(S.Language);now=clock??(()=>DateTime.Now);simulate=clock!=null;
         power=new(refresh=>{if(refresh)Detach();Update();});
         if(simulate)return;
         if(S.Startup&&Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run","ChronoWall",null)==null){S.Startup=false;store.Save();}
@@ -82,26 +83,35 @@ sealed class Engine:IDisposable
             if(failures>=2){S.Enabled=false;store.Save();failures=0;}
         }
         File.WriteAllText(store.Marker,(failures+1).ToString());
-        tray=new Forms.NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!),Visible=true,Text="時景 ChronoWall"};
+        tray=new Forms.NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!),Visible=true,Text=TrayTitle};
         var menu=new Forms.ContextMenuStrip();
-        menu.Items.Add("開啟時景",null,(_,_)=>Open());
+        var launch=menu.Items.Add("開啟時景",null,(_,_)=>Open());
         var today=menu.Items.Add("今日主題",null,(_,_)=>{Open();main?.Go(0);});
         var pause=menu.Items.Add("暫停",null,(_,_)=>Toggle());
         var still=menu.Items.Add("切換至靜止",null,(_,_)=>SetRate(0));
         var next=menu.Items.Add("下一張適用桌布",null,(_,_)=>Next());
         var stop=menu.Items.Add("停用桌布",null,(_,_)=>{if(S.Enabled)Stop();else Apply(S.Fixed,false,S.FixedVariant);});
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("結束時景",null,(_,_)=>Application.Current.Shutdown());
+        var exit=menu.Items.Add("結束時景",null,(_,_)=>Application.Current.Shutdown());
         menu.Opening+=(_,_)=>{
-            today.Text="今日 · "+Current.Name;
+            launch.Text=T("開啟時景");exit.Text=T("結束時景");
+            still.Text=T("切換至靜止");next.Text=T("下一張適用桌布");
+            today.Text=T("今日")+" · "+Current.DisplayName;
             pause.Enabled=next.Enabled=S.Enabled;
             pause.Text=PlaybackAction;still.Visible=!S.Still;still.Enabled=S.Enabled;
-            stop.Text=S.Enabled?"停用桌布":"啟用桌布";
+            stop.Text=T(S.Enabled?"停用桌布":"啟用桌布");
         };
         tray.ContextMenuStrip=menu;
         tray.DoubleClick+=(_,_)=>Open();
         timer.Tick+=(_,_)=>Update();
         timer.Start();Update();
+    }
+    internal static string TrayTitle=>Locale.English?"ChronoWall":T("時景")+" ChronoWall";
+    public void ChangeLanguage(string code){
+        Locale.Use(code);
+        S.Language=Locale.Codes[Locale.Index];
+        if(tray!=null)tray.Text=TrayTitle;
+        Refresh();
     }
     public void Open(){
         if(main==null){
@@ -157,7 +167,7 @@ sealed class Engine:IDisposable
         var before=(Active,Status,last);
         last=Today;
         if(S.Temporary!=""&&S.Until!=last){S.Temporary="";Data.Save();}
-        if(!S.Enabled)Status="未啟用";
+        if(!S.Enabled)status="未啟用";
         else{
             bool auto=Eco;
             if(host!=null&&!host.Valid){Data.Log("shell.lost");Detach();tries++;}
@@ -182,7 +192,7 @@ sealed class Engine:IDisposable
                 }
             }
             host?.Pause(auto||S.Still||Manual);
-            Status=Blocked?"掛載失敗 · 保留原桌布":Active==null?"等待桌面":S.Still?"靜止模式":Manual?"已暫停":auto?"自動暫停":Current.Kind=="靜態"?"靜態顯示":"播放中";
+            status=Blocked?"掛載失敗 · 保留原桌布":Active==null?"等待桌面":S.Still?"靜止模式":Manual?"已暫停":auto?"自動暫停":Current.Kind=="靜態"?"靜態顯示":"播放中";
         }
         if(before!=(Active,Status,last))Changed?.Invoke();
     }

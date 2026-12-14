@@ -24,14 +24,13 @@ sealed partial class Shell:Window
     string search="",filter="全部";
     bool dark;
     int shownRate;
-    static readonly CultureInfo Tw=CultureInfo.GetCultureInfo("zh-TW");
+    static CultureInfo UiCulture=>Locale.Culture;
     static Brush ColorOf(string hex)=>(Brush)new BrushConverter().ConvertFromString("#"+hex)!;
     Brush B(string key)=>(Brush)Resources[key];
-    string TitleAt(int index)=>(string)FindResource("Page"+index);
+    string TitleAt(int index)=>T((string)FindResource("Page"+index));
     public Shell(Engine engine){
         app=engine;selected=app.Today;
-        Title="時景  ·  ChronoWall";
-        FontFamily=new FontFamily("Microsoft JhengHei UI");FontSize=14;
+        FontSize=14;
         Width=Math.Min(1200,SystemParameters.WorkArea.Width);Height=Math.Min(850,SystemParameters.WorkArea.Height);
         MinWidth=880;MinHeight=580;
         WindowStartupLocation=WindowStartupLocation.CenterScreen;
@@ -116,7 +115,7 @@ sealed partial class Shell:Window
         NameFor(button,text);
         if(primary){button.Foreground=Brushes.White;button.Background=B("Solid");button.FontWeight=FontWeights.Bold;}
         if(glyph!=null)button.Content=Line(Glyph(glyph,16,primary?"White":"Ink"),Space(8),Txt(text,14,primary?"White":"Ink",primary));
-        button.Click+=(_,_)=>{try{action();}catch(Exception e){app.Data.Log("action."+e.GetType().Name);MessageBox.Show(this,"操作未完成，請檢查素材與檔案權限。","時景");}};
+        button.Click+=(_,_)=>{try{action();}catch(Exception e){app.Data.Log("action."+e.GetType().Name);MessageBox.Show(this,T("操作未完成，請檢查素材與檔案權限。"),T("時景"));}};
         return button;
     }
     Button Tool(string label,string glyph,Action action,string color="Dim",bool overlay=false){
@@ -129,7 +128,8 @@ sealed partial class Shell:Window
         var box=new CheckBox{Content=inline?label:null,IsChecked=value};
         NameFor(box,label);box.Click+=(_,_)=>{change(box.IsChecked==true);app.Data.Save();};return box;
     }
-    Border Segments(string name,string[] values,string current,Action<string> pick){
+    Border Segments(string name,string[] values,string current,Action<string> pick,Func<string,string>? display=null){
+        var label=display??T;
         var group=new UniformGrid{Rows=1};
         var surface=new Border{Background=B("Soft"),CornerRadius=new(12),Padding=new(3),Child=group,VerticalAlignment=VerticalAlignment.Center};
         void Select(string value){
@@ -137,11 +137,11 @@ sealed partial class Shell:Window
                 bool on=(string)b.Tag==value;
                 b.Background=on?B("Card"):Brushes.Transparent;b.Foreground=B(on?"Accent":"Dim");
                 b.BorderBrush=on?B("Edge"):Brushes.Transparent;b.FontWeight=on?FontWeights.Bold:FontWeights.Normal;
-                NameFor(b,name+" "+b.Tag+(on?"，已選取":""));
+                NameFor(b,T(name)+" "+label((string)b.Tag)+(on?T("，已選取"):""));
             }
         }
         foreach(string value in values){
-            var b=Btn(value,()=>{if(current==value)return;pick(value);current=value;Select(value);});
+            var b=Btn(label(value),()=>{if(current==value)return;pick(value);current=value;Select(value);});
             b.Tag=value;b.Padding=new(13,7,13,7);b.MinHeight=32;b.FontSize=13;group.Children.Add(b);
         }
         Select(current);return surface;
@@ -155,7 +155,7 @@ sealed partial class Shell:Window
     void ResizeContent(){
         if(root.ColumnDefinitions.Count==0)return;
         bool compact=ActualWidth<1030;
-        root.ColumnDefinitions[0].Width=new(compact?166:208);
+        root.ColumnDefinitions[0].Width=new(compact?(Locale.English?178:166):208);
         scroll.Padding=compact?new(20,22,20,18):new(34,28,34,18);
         adapt?.Invoke();
     }
@@ -179,8 +179,9 @@ sealed partial class Shell:Window
             logo=Imaging.CreateBitmapSourceFromHIcon(ico.Handle,Int32Rect.Empty,BitmapSizeOptions.FromEmptyOptions());
         }
         var mark=new Image{Width=43,Height=43,Source=logo};
-        var brand=Line(mark,Space(11),Stack(Txt("時景",22,"White",true),Gap(2),Txt("ChronoWall",12,"SideText")));
-        brand.Margin=new(21,29,0,33);DockPanel.SetDock(brand,Dock.Top);side.Children.Add(brand);
+        var brand=Locale.English?Line(mark,Space(7),Txt("ChronoWall",15,"White",true))
+            :Line(mark,Space(11),Stack(Txt(T("時景"),22,"White",true),Gap(2),Txt("ChronoWall",12,"SideText")));
+        brand.Margin=new(Locale.English?10:21,29,0,33);DockPanel.SetDock(brand,Dock.Top);side.Children.Add(brand);
         string[] glyphs=["\uE80F","\uE91B","\uE787","\uE9D9","\uE713"];
         for(int i=0;i<5;i++){
             if(i==3){
@@ -201,6 +202,10 @@ sealed partial class Shell:Window
     }
     static string AppVersion=>"v"+typeof(Shell).Assembly.GetName().Version!.ToString(3);
     public void Go(int index){
+        Title=Engine.TrayTitle;
+        Language=System.Windows.Markup.XmlLanguage.GetLanguage(UiCulture.Name);
+        FontFamily=new FontFamily(Locale.Index switch{1=>"Microsoft YaHei UI",2=>"Segoe UI",_=>"Microsoft JhengHei UI"});
+        Resources["PickDate"]=T("選擇日期");
         Release();page=index;shownRate=S.Rate;Palette();adapt=null;
         root.Children.Clear();root.ColumnDefinitions.Clear();body=new(){MaxWidth=1420};
         root.ColumnDefinitions.Add(new());root.ColumnDefinitions.Add(new());
@@ -218,33 +223,33 @@ sealed partial class Shell:Window
     FrameworkElement Art(Scene scene,double height,bool thumb=false){
         var box=new Border{Height=height,CornerRadius=new(14),Background=B("Soft")};
         box.SizeChanged+=(_,_)=>box.Clip=new RectangleGeometry(new Rect(0,0,box.ActualWidth,box.ActualHeight),14,14);
-        void Error(){box.Child=Txt("無法預覽這項素材，請檢查檔案或媒體解碼器。",14,"Dim");}
+        void Error(){box.Child=Txt(T("無法預覽這項素材，請檢查檔案或媒體解碼器。"),14,"Dim");}
         try{
             var v=new SceneView(scene,S,thumb,Error,true);views.Add(v);box.Child=v;
             if(!thumb){preview=v;v.Pause(S.Still||app.Manual||app.Eco);}
         }catch{Error();}
         return box;
     }
-    string Speed=>S.Rate switch{0=>"靜止",8=>"節能 8 FPS",15=>"均衡 15 FPS",_=>"細緻 30 FPS"};
-    string ArtworkName(Scene item)=>Design.Find(item.Id)!=null?(S.Watercolor?"水彩插畫":"幾何插畫"):item.Kind;
+    string Speed=>T(S.Rate switch{0=>"靜止",8=>"節能 8 FPS",15=>"均衡 15 FPS",_=>"細緻 30 FPS"});
+    string ArtworkName(Scene item)=>T(Design.Find(item.Id)!=null?(S.Watercolor?"水彩插畫":"幾何插畫"):item.Kind);
     Button Heart(Scene scene,bool overlay,Action? changed=null){
         Button button=null!;
         void Sync(){
             var saved=Lib.Favorites.Contains(scene.Id);
             button.Content=Glyph(saved?"\uEB52":"\uEB51",18,saved?(overlay?"White":"Alert"):overlay?"White":"Dim");
             button.Background=overlay?saved?ColorOf("C34A5B"):ColorOf("A40E2629"):Brushes.Transparent;
-            string label=saved?"移除收藏":"加入收藏";
-            button.ToolTip=label;NameFor(button,label+" · "+scene.Name);
+            string label=T(saved?"移除收藏":"加入收藏");
+            button.ToolTip=label;NameFor(button,label+" · "+scene.DisplayName);
         }
-        button=Tool("收藏","\uEB51",()=>{app.Data.Star(scene);Sync();changed?.Invoke();},overlay:overlay);
+        button=Tool(T("收藏"),"\uEB51",()=>{app.Data.Star(scene);Sync();changed?.Invoke();},overlay:overlay);
         if(!overlay)button.BorderBrush=Brushes.Transparent;
         Sync();return button;
     }
     internal Window PreviewWindow(Scene scene,SceneView full){
         var panel=new Grid{Background=Brushes.Black};panel.Children.Add(full);
-        var dialog=new Window{Owner=this,Content=panel,Title=scene.Name,WindowStyle=WindowStyle.None,
+        var dialog=new Window{Owner=this,Content=panel,Title=scene.DisplayName,WindowStyle=WindowStyle.None,
             ResizeMode=ResizeMode.NoResize,WindowState=WindowState.Maximized,ShowInTaskbar=false,Resources=Resources};
-        var close=Tool("關閉預覽 (Esc)","\uE711",dialog.Close,overlay:true);
+        var close=Tool(T("關閉預覽 (Esc)"),"\uE711",dialog.Close,overlay:true);
         close.HorizontalAlignment=HorizontalAlignment.Right;close.VerticalAlignment=VerticalAlignment.Top;close.Margin=new(20);
         panel.Children.Add(close);dialog.PreviewKeyDown+=(_,e)=>{if(e.Key==Key.Escape)dialog.Close();};
         dialog.Deactivated+=(_,_)=>full.Pause(true);
@@ -267,67 +272,67 @@ sealed partial class Shell:Window
                 Child=Line(dot,Space(8),Txt(state,12,"White",true))};
             hero.Children.Add(badge);
         }
-        var tools=Line(Heart(item,true),Space(8),Tool("全螢幕預覽","\uE740",()=>Enlarge(item),overlay:true));
+        var tools=Line(Heart(item,true),Space(8),Tool(T("全螢幕預覽"),"\uE740",()=>Enlarge(item),overlay:true));
         tools.HorizontalAlignment=HorizontalAlignment.Right;tools.VerticalAlignment=VerticalAlignment.Top;tools.Margin=new(16);
         hero.Children.Add(tools);
         return hero;
     }
     Border Upcoming(Day? next){
-        var more=Tool("查看行事曆","\uE72A",()=>{selected=next?.Date??app.Today;Go(2);},"Accent");
+        var more=Tool(T("查看行事曆"),"\uE72A",()=>{selected=next?.Date??app.Today;Go(2);},"Accent");
         more.Background=Brushes.Transparent;more.BorderBrush=Brushes.Transparent;
-        var title=Txt("接下來的日子",13,"Gold",true);
+        var title=Txt(T("接下來的日子"),13,"Gold",true);
         if(next!=null){
             var date=Txt(next.Date.ToString("dd"),20,"Gold",true);
             date.FontFamily=new("Segoe UI");date.HorizontalAlignment=HorizontalAlignment.Center;
-            var label=Txt(next.Date.ToString("M 月"),11,"Gold",true);label.HorizontalAlignment=HorizontalAlignment.Center;
+            var label=Txt(DateLabel(next.Date,"M 月","MMM"),11,"Gold",true);label.HorizontalAlignment=HorizontalAlignment.Center;
             var tile=new Border{Background=B("Cream"),CornerRadius=new(10),Width=51,Padding=new(1,4,1,4),Child=Stack(label,date)};
             var until=(next.Date-app.Today).Days;
-            string when=until==1?"明天":$"{until} 天後";
+            string when=until==1?T("明天"):string.Format(T("{0} 天後"),until);
             var eventName=Stack(title,Gap(5),Single(next.Summary,17,"Ink",true));
             eventName.VerticalAlignment=VerticalAlignment.Center;
-            var timing=Txt(next.Date.ToString("dddd",Tw)+"   ·   "+when,13,"Dim");
+            var timing=Txt(next.Date.ToString("dddd",UiCulture)+"   ·   "+when,13,"Dim");
             return Card(Pair(Lead(tile,eventName,15),Line(timing,Space(12),more)),16);
         }
-        return Card(Pair(Stack(title,Gap(5),Txt("瀏覽行事曆，探索其他日期的桌布。",14,"Dim")),more),16);
+        return Card(Pair(Stack(title,Gap(5),Txt(T("瀏覽行事曆，探索其他日期的桌布。"),14,"Dim")),more),16);
     }
     void Today(){
         selected=app.Today;
         var d=Almanac.Get(selected,S);var next=Almanac.Next(selected,S);var current=app.Current;
-        var date=Line(Txt(selected.ToString("M 月 d 日",Tw),29,"Ink",true),Space(14),Pill(selected.ToString("dddd",Tw)));
-        var heading=Stack(date,Gap(6),Single($"{selected.Year} 年    ·    {d.Lunar}    ·    {d.Summary}",14,"Dim"));
-        var refresh=Tool("重新整理","\uE72C",()=>{Lib.Failed.Clear();app.Update();Go(0);});
-        Add(Pair(heading,Line(refresh,Space(9),Tool("開啟行事曆","\uE787",()=>Go(2)))),Gap(21));
-        var hero=ArtworkPanel(current,310,S.Enabled?app.Status:"桌布預覽");
-        string mode=S.Fixed!=""?"固定模式":S.Temporary!=""?"今日限定":"智慧模式";
+        var date=Line(Txt(DateLabel(selected,"M 月 d 日","MMMM d"),29,"Ink",true),Space(14),Pill(selected.ToString("dddd",UiCulture)));
+        var heading=Stack(date,Gap(6),Single($"{DateLabel(selected,"yyyy 年","yyyy")}    ·    {d.Lunar}    ·    {d.Summary}",14,"Dim"));
+        var refresh=Tool(T("重新整理"),"\uE72C",()=>{Lib.Failed.Clear();app.Update();Go(0);});
+        Add(Pair(heading,Line(refresh,Space(9),Tool(T("開啟行事曆"),"\uE787",()=>Go(2)))),Gap(21));
+        var hero=ArtworkPanel(current,310,S.Enabled?app.Status:T("桌布預覽"));
+        string mode=T(S.Fixed!=""?"固定模式":S.Temporary!=""?"今日限定":"智慧模式");
         var buttons=Line();
         if(S.Fixed!=""||S.Temporary!=""){
-            var smart=Btn("套用智慧模式",()=>{app.Apply("");Go(0);});
+            var smart=Btn(T("套用智慧模式"),()=>{app.Apply("");Go(0);});
             smart.Padding=new(10,8,10,8);smart.Foreground=B("Accent");
             buttons.Children.Add(smart);
             buttons.Children.Add(Space(8));
         }
-        if(S.Enabled){buttons.Children.Add(Tool("停用桌布","\uE71A",app.Stop));buttons.Children.Add(Space(8));}
-        var choose=Btn("選擇桌布",()=>Go(1),false,"\uE91B");
+        if(S.Enabled){buttons.Children.Add(Tool(T("停用桌布"),"\uE71A",app.Stop));buttons.Children.Add(Space(8));}
+        var choose=Btn(T("選擇桌布"),()=>Go(1),false,"\uE91B");
         buttons.Children.Add(choose);buttons.Children.Add(Space(9));
-        if(!S.Enabled)buttons.Children.Add(Btn("套用桌布",()=>{app.Apply(S.Fixed,false,S.FixedVariant);Go(0);},true,"\uE73E"));
-        else if(app.Blocked)buttons.Children.Add(Btn("重新掛載",app.Refresh,true,"\uE72C"));
+        if(!S.Enabled)buttons.Children.Add(Btn(T("套用桌布"),()=>{app.Apply(S.Fixed,false,S.FixedVariant);Go(0);},true,"\uE73E"));
+        else if(app.Blocked)buttons.Children.Add(Btn(T("重新掛載"),app.Refresh,true,"\uE72C"));
         else buttons.Children.Add(Btn(app.PlaybackAction,app.Toggle,true,S.Still||app.Manual?"\uE768":"\uE769"));
-        string meta=ArtworkName(current)+"   ·   "+(current.Kind=="動畫"?Speed:current.Author);
-        var name=Single(current.Name,21,"Ink",true);
+        string meta=ArtworkName(current)+"   ·   "+(current.Kind=="動畫"?Speed:current.DisplayAuthor);
+        var name=Single(current.DisplayName,21,"Ink",true);
         var summary=Stack(Pair(name,Pill(mode),8),Gap(5),Single(meta,13,"Dim"));
         summary.HorizontalAlignment=HorizontalAlignment.Left;
         var actions=Pair(summary,buttons);actions.Margin=new(19,15,19,16);
         var card=Card(Stack(hero,actions),0);
         Add(card,Upcoming(next));
-        var prefs=Btn("智慧偏好",()=>Go(4),false,"\uE713");prefs.Padding=new(12,8,12,8);
+        var prefs=Btn(T("智慧偏好"),()=>Go(4),false,"\uE713");prefs.Padding=new(12,8,12,8);
         if(S.First){
             var choices=Row();
-            foreach(var c in new[]{Check((string)FindResource("Festivals"),S.Festivals,v=>{S.Festivals=v;Go(0);}),Check("國際日",S.International,v=>{S.International=v;Go(0);}),
-                    Check("二十四節氣",S.Terms,v=>{S.Terms=v;Go(0);}),Check("登入時啟動",S.Startup,app.Startup)}){
+            foreach(var c in new[]{Check(T((string)FindResource("Festivals")),S.Festivals,v=>{S.Festivals=v;Go(0);}),Check(T("國際日"),S.International,v=>{S.International=v;Go(0);}),
+                    Check(T("二十四節氣"),S.Terms,v=>{S.Terms=v;Go(0);}),Check(T("登入時啟動"),S.Startup,app.Startup)}){
                 c.Margin=new(0,0,21,0);choices.Children.Add(c);
             }
             Add(Pair(choices,prefs));
-        }else Add(Pair(Single($"主螢幕   ·   {current.Author}   ·   {S.Fit}",13,"Dim"),prefs));
+        }else Add(Pair(Single($"{T("主螢幕")}   ·   {current.DisplayAuthor}   ·   {T(S.Fit)}",13,"Dim"),prefs));
         adapt=()=>{
             ((FrameworkElement)hero.Children[0]).Height=Math.Clamp(ActualHeight*.44,238,Math.Min(570,Math.Max(300,ActualWidth*.4)));
             choose.Padding=ActualWidth<1030?new(9,8,9,8):new(16,10,16,10);
