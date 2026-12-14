@@ -99,15 +99,16 @@ sealed partial class Shell
         Add(Pair(panel,details),DailyCard(d));
     }
     void Performance(){
-        Heading("效能","依主螢幕狀態調整播放。暫停會保留目前畫面。");
-        var pause=Btn(app.Manual?"繼續播放":"暫停播放",app.Toggle,true);pause.IsEnabled=S.Enabled;
+        Heading("效能","靜止模式每天自動換景。暫停會暫時停在目前畫面。");
+        var pause=Btn(app.PlaybackAction,app.Toggle,true);pause.IsEnabled=S.Enabled;
         Add(Card(Pair(Stack(Txt(app.Status,21,"Accent",true),Gap(7),Txt($"WPF 硬體加速等級 {RenderCapability.Tier>>16}   ·   主螢幕",13,"Dim")),pause)),
-        Card(Pair(Stack(Txt("動畫更新上限",16,"Ink",true),Gap(6),Txt("節能模式減少粒子與重繪次數。影片依來源幀率播放。",13,"Dim")),
-            Combo(["節能 8 FPS","15 FPS","30 FPS"],S.Economy?"節能 8 FPS":S.Fps+" FPS",s=>{S.Economy=s.StartsWith("節能");S.Fps=s.StartsWith("15")?15:30;app.Refresh();}))),
+        Card(Pair(Stack(Txt("播放模式",16,"Ink",true),Gap(6),Txt("靜止保留完整構圖。動態依所選級別增加細節，影片依來源播放。",13,"Dim")),
+            Combo(["靜止","節能 8 FPS","均衡 15 FPS","細緻 30 FPS"],
+                S.Rate switch{0=>"靜止",8=>"節能 8 FPS",15=>"均衡 15 FPS",_=>"細緻 30 FPS"},
+                value=>app.SetRate(value switch{"靜止"=>0,"節能 8 FPS"=>8,"均衡 15 FPS"=>15,_=>30})))),
         Card(Stack(Txt("自動暫停",16,"Ink",true),Gap(9),
             Check("使用全螢幕應用程式時暫停",S.Fullscreen,v=>{S.Fullscreen=v;app.Update();}),
             Check("使用電池供電時暫停",S.Battery,v=>{S.Battery=v;app.Update();}),
-            Check("低動態模式，固定動畫和影片畫面",S.Still,v=>{S.Still=v;app.Update();}),
             Gap(9),Txt("螢幕關閉或睡眠時會自動暫停，喚醒後重新檢查桌面。",13,"Dim"))));
     }
     void Options(){
@@ -130,7 +131,7 @@ sealed partial class Shell
     void Export(){
         var save=new SaveFileDialog{Filter="文字紀錄|*.txt",FileName="ChronoWall-log.txt"};
         if(save.ShowDialog(this)==true){
-            app.Data.Log($"report.OS={Environment.OSVersion.Version}.tier={RenderCapability.Tier>>16}.fps={(S.Economy?8:S.Fps)}");
+            app.Data.Log($"report.OS={Environment.OSVersion.Version}.tier={RenderCapability.Tier>>16}.fps={S.Rate}");
             File.Copy(app.Data.LogPath,save.FileName,true);
         }
     }

@@ -18,6 +18,7 @@ sealed partial class Shell:Window
     DateTime selected;
     string search="",filter="全部";
     bool dark;
+    int shownRate;
     static readonly CultureInfo Tw=CultureInfo.GetCultureInfo("zh-TW");
     static Brush ColorOf(string hex)=>(Brush)new BrushConverter().ConvertFromString("#"+hex)!;
     Brush B(string key)=>(Brush)Resources[key];
@@ -88,10 +89,11 @@ sealed partial class Shell:Window
     void Release(){foreach(var v in views)v.Dispose();views.Clear();preview=null;}
     void UpdateStatus(){
         status.Text="●   "+app.Status;status.Foreground=B("Accent");status.TextWrapping=TextWrapping.Wrap;
-        if(page is 0 or 3 && IsLoaded)Dispatcher.BeginInvoke(()=>{if(IsLoaded&&page is 0 or 3)Go(page);});
+        if(IsLoaded && (page is 0 or 3 || shownRate!=S.Rate))
+            Dispatcher.BeginInvoke(()=>{if(IsLoaded)Go(page);});
     }
     public void Go(int index){
-        Release();page=index;Palette();
+        Release();page=index;shownRate=S.Rate;Palette();
         root.Children.Clear();root.ColumnDefinitions.Clear();body=new();status=new();
         root.ColumnDefinitions.Add(new(){Width=new(186)});root.ColumnDefinitions.Add(new());
         var side=new DockPanel{LastChildFill=false,Background=B("Side")};
@@ -160,7 +162,7 @@ sealed partial class Shell:Window
         if(!S.Enabled)buttons.Children.Add(Btn("套用桌布",()=>{app.Apply(S.Fixed,false,S.FixedVariant);Go(0);},true));
         else{
             if(app.Blocked)buttons.Children.Add(Btn("重新掛載",app.Refresh,true));
-            else buttons.Children.Add(Btn(app.Manual?"繼續播放":"暫停",app.Toggle,true));
+            else buttons.Children.Add(Btn(app.PlaybackAction,app.Toggle,true));
             buttons.Children.Add(Btn("停用",app.Stop));
         }
         buttons.Children.Add(Btn("選擇桌布",()=>Go(1)));

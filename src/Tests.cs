@@ -67,7 +67,7 @@ static class Tests
     public static int Run(string[] args){
         if(args.Length==4&&args[0]=="--render-test")return RenderTest(args);
         if(args.Length!=2||!Directory.Exists(args[1]))return 2;
-        string root=args[1];
+        string root=Path.GetFullPath(args[1]);
         string To(string file)=>Path.Combine(root,file);
         using var log=new StreamWriter(To("test.txt")){AutoFlush=true};
         int failures=0;
@@ -125,6 +125,16 @@ static class Tests
                 clock=new(2026,12,24,23,59,59);engine.Apply("spring",true);
                 clock=clock.AddSeconds(1);engine.Update();Check(engine.Active=="christmas"&&s.Temporary=="","midnight and override expiry");
                 engine.Apply("moon");clock=new(2027,1,1);engine.Update();Check(engine.Active=="moon","fixed across year");
+                engine.SetRate(15);engine.SetRate(0);
+                Check(s.Still&&s.Rate==0&&s.Fps==15&&engine.Status=="靜止模式","still remembers previous tier");
+                clock=new(2026,12,15);engine.Apply("");
+                Check(engine.Current.Caption.Contains("語言旅程"),"winter first caption");
+                clock=clock.AddDays(1);engine.Update();
+                Check(engine.DisplayedDate==clock&&engine.Active=="winter"&&engine.Current.Caption.Contains("一年的聲音")&&s.Still,"still same plate, new day");
+                engine.Toggle();
+                Check(s.Rate==15&&!engine.Manual,"resume saved tier");
+                engine.SetRate(8);engine.SetRate(0);engine.Toggle();
+                Check(s.Rate==8,"resume economy");
                 engine.Stop();
                 foreach(var name in new[]{"Tide.jpg","Tide.mp4","in.webp","in.png"}){
                     try{

@@ -62,6 +62,8 @@ sealed class Engine:IDisposable
     public bool Manual{get;private set;}
     public string? Active{get;private set;}
     public bool Blocked=>tries>=3;
+    internal DateTime DisplayedDate{get;private set;}
+    public string PlaybackAction=>S.Still?"恢復動態":Manual?"繼續播放":"暫停";
     Desktop? host;
     int tries;
     DateTime retry,stable,last;
@@ -85,6 +87,7 @@ sealed class Engine:IDisposable
         menu.Items.Add("開啟時景",null,(_,_)=>Open());
         var today=menu.Items.Add("今日主題",null,(_,_)=>{Open();main?.Go(0);});
         var pause=menu.Items.Add("暫停",null,(_,_)=>Toggle());
+        var still=menu.Items.Add("切換至靜止",null,(_,_)=>SetRate(0));
         var next=menu.Items.Add("下一張適用桌布",null,(_,_)=>Next());
         var stop=menu.Items.Add("停用桌布",null,(_,_)=>{if(S.Enabled)Stop();else Apply(S.Fixed,false,S.FixedVariant);});
         menu.Items.Add(new Forms.ToolStripSeparator());
@@ -92,7 +95,7 @@ sealed class Engine:IDisposable
         menu.Opening+=(_,_)=>{
             today.Text="今日 · "+Current.Name;
             pause.Enabled=next.Enabled=S.Enabled;
-            pause.Text=Manual?"繼續播放":"暫停";
+            pause.Text=PlaybackAction;still.Visible=!S.Still;still.Enabled=S.Enabled;
             stop.Text=S.Enabled?"停用桌布":"啟用桌布";
         };
         tray.ContextMenuStrip=menu;
@@ -128,7 +131,18 @@ sealed class Engine:IDisposable
         Apply(item.Id,S.Fixed=="");
     }
     internal void HideForBenchmark()=>host?.HideForBenchmark();
-    public void Toggle(){if(!S.Enabled)return;Manual=!Manual;Update();}
+    public void SetRate(int rate){
+        bool changed=S.Rate!=rate;
+        S.ChooseRate(rate);
+        Manual=false;
+        if(changed)Refresh();else Update();
+        if(changed)Changed?.Invoke();
+    }
+    public void Toggle(){
+        if(!S.Enabled)return;
+        if(S.Still){SetRate(S.Economy?8:S.Fps);return;}
+        Manual=!Manual;Update();
+    }
     public void Stop(){
         Manual=false;S.Enabled=false;tries=0;Detach();Data.Save();Update();
     }
@@ -153,13 +167,13 @@ sealed class Engine:IDisposable
                     }
                     for(int i=0;i<Lib.All.Count;i++){
                         var item=Current;
-                        if(Active==item.Id && (before.last==last || item.Variant==0))break;
-                        if(simulate){Active=item.Id;break;}
+                        if(Active==item.Id && (DisplayedDate==last || item.Variant==0))break;
+                        if(simulate){Active=item.Id;DisplayedDate=last;break;}
                         SceneView next;
                         try{next=new(item,S,false,()=>Reject(item));}
                         catch when(item!=Lib.Safe){Lib.Failed.Add(item.Id);Data.Log("media.invalid");continue;}
                         try{host!.Display(next);}catch{next.Dispose();throw;}
-                        Active=item.Id;break;
+                        Active=item.Id;DisplayedDate=last;break;
                     }
                     if((DateTime.UtcNow-stable).TotalSeconds>60)tries=0;
                 }catch(Exception e){
@@ -167,7 +181,7 @@ sealed class Engine:IDisposable
                 }
             }
             host?.Pause(auto||S.Still||Manual);
-            Status=Blocked?"掛載失敗 · 保留原桌布":Active==null?"等待桌面":Manual?"已暫停":auto?"自動暫停":S.Still?"低動態":Current.Kind=="靜態"?"靜態顯示":"播放中";
+            Status=Blocked?"掛載失敗 · 保留原桌布":Active==null?"等待桌面":S.Still?"靜止模式":Manual?"已暫停":auto?"自動暫停":Current.Kind=="靜態"?"靜態顯示":"播放中";
         }
         if(before!=(Active,Status,last))Changed?.Invoke();
     }

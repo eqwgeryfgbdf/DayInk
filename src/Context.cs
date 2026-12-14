@@ -102,6 +102,15 @@ class Settings
     public bool Battery{get;set;}=true;
     public bool Fullscreen{get;set;}=true;
     public bool Still{get;set;}
+    [System.Text.Json.Serialization.JsonIgnore]
+    public int Rate=>Still?0:Economy?8:Fps;
+    public void ChooseRate(int rate){
+        if(rate is not (0 or 8 or 15 or 30))throw new ArgumentOutOfRangeException(nameof(rate));
+        Still=rate==0;
+        if(Still)return; // Keep the previous tier for 恢復動態.
+        Economy=rate==8;
+        if(!Economy)Fps=rate;
+    }
     public bool Caption{get;set;}=true;
     public HashSet<string> Scheduled{get;set;}=new();
     public int FixedVariant{get;set;}

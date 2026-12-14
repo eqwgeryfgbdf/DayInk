@@ -9,7 +9,7 @@ sealed class SceneView:FrameworkElement,IDisposable
     readonly BitmapSource[] layers=[];
     readonly BitmapSource? photo;
     readonly MediaPlayer? player;
-    readonly bool thumbnail,previewOnly;
+    readonly bool thumbnail,previewOnly,still;
     readonly Design? design;
     readonly Action? failed;
     bool paused=true,disposed,ready;
@@ -97,11 +97,11 @@ sealed class SceneView:FrameworkElement,IDisposable
     public bool VideoReady=>ready;
     public int Frames{get;private set;}
     public SceneView(Scene item,Settings settings,bool thumb=false,Action? error=null,bool preview=false){
-        design=Design.Find(item.Id);previewOnly=preview;
+        design=Design.Find(item.Id);previewOnly=preview;still=settings.Still||thumb;
         scene=item;prefs=settings;thumbnail=thumb;failed=error;
         AddVisualChild(motion);
         ClipToBounds=true;IsHitTestVisible=false;
-        if(thumb&&item.Preview!="")photo=MediaFiles.Load(item.Preview,640);
+        if((thumb||still&&item.Kind=="影片")&&item.Preview!="")photo=MediaFiles.Load(item.Preview,thumb?640:4096);
         else if(item.Kind=="影片"){
             player=new(){IsMuted=true,Volume=0,ScrubbingEnabled=true};
             player.MediaOpened+=(_,_)=>{
@@ -129,6 +129,7 @@ sealed class SceneView:FrameworkElement,IDisposable
     }
     void Fail(){if(!disposed&&failed!=null)Dispatcher.BeginInvoke(()=>{if(!disposed)failed();});}
     public void Pause(bool pause){
+        pause|=still;
         if(disposed||pause==paused)return;
         paused=pause;
         if(paused){clock.Stop();tick.Stop();player?.Pause();}
@@ -198,8 +199,8 @@ sealed class SceneView:FrameworkElement,IDisposable
         layout=new MatrixTransform(r.Width/1600,0,0,r.Height/900,r.X,r.Y);layout.Freeze();
         dc.PushTransform(layout);
         dc.PushClip(ClipArea);
-        double t=clock.Elapsed.TotalSeconds;
-        var now=DateTime.Now.TimeOfDay;
+        double t=still?0:clock.Elapsed.TotalSeconds;
+        var now=still?TimeSpan.FromHours(12):DateTime.Now.TimeOfDay;
         if(layers.Length>0){
             for(int i=0;i<layers.Length;i++){
                 var l=scene.Layers![i];
