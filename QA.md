@@ -1,3 +1,13 @@
+# SeasonWisp 時景 0.7.1 驗證紀錄
+
+2026-12-14 使用 Windows Installer 管理式解包，336 個檔案的 SHA-256 均與發布目錄相符。解包版的 [141 項檢查](qa/v0.7.1/interface-tests.txt)全部通過。
+
+- [繁體中文](qa/v0.7.1/today.png)、[簡體中文](qa/v0.7.1/zh-Hans-today.png)與 [English](qa/v0.7.1/en-today.png) 使用 SeasonWisp 品牌，兩種中文介面分別保留「時景」及「时景」。
+- 檢查 MSI 產品名稱、安裝目錄、捷徑、登錄項目與執行檔版本。新版與 0.6.0、0.7.0 的 UpgradeCode 相同，ProductCode 不同。
+- 在隔離目錄建立舊版資料庫與測試素材，確認可複製設定、收藏、排程和圖片，重新對應預覽與圖層路徑，並保留原資料庫。重新開啟不會覆寫新偏好。兩種場景套件副檔名都能匯入。
+
+[安裝檔](dist/SeasonWisp-0.7.1-win-x64.msi)尚未簽章，附 [SHA-256 校驗檔](dist/SeasonWisp-0.7.1-win-x64.msi.sha256)。未執行實際安裝、原機升級、登入啟動或實機桌布掛載。以下歷史版本保留原發行名稱及校驗資料。
+
 # ChronoWall 0.7.0 驗證紀錄
 
 2026-12-14 以 Windows Installer 管理式解包，336 個檔案的 SHA-256 均與發布目錄相符。解包版的 [134 項檢查](qa/v0.7.0/interface-tests.txt)全部通過。
@@ -6,7 +16,7 @@
 - 在 1200 與 880 像素視窗繪製五頁，檢查按鈕寬度、[英文月曆簡稱](qa/v0.7.0/en-calendar.png)和完整提示。以 Rain Water 和「惊蛰」搜尋節氣並開啟作品詳情。
 - 三語版均檢查 2026–2035 年共 3,652 天的曆表、題字及 366 個不同日題標題。未逐句人工校閱所有譯文。
 
-[安裝檔](dist/ChronoWall-0.7.0-win-x64.msi)未簽章，附 [SHA-256 校驗檔](dist/ChronoWall-0.7.0-win-x64.msi.sha256)。本次使用隔離資料及模擬日期，未執行本機安裝、升級、實機桌布掛載或系統匣操作測試。
+[安裝檔](dist/legacy/ChronoWall-0.7.0-win-x64.msi)未簽章，附 [SHA-256 校驗檔](dist/legacy/ChronoWall-0.7.0-win-x64.msi.sha256)。本次使用隔離資料及模擬日期，未執行本機安裝、升級、實機桌布掛載或系統匣操作測試。
 
 # ChronoWall 0.6.2 驗證紀錄
 
@@ -15,11 +25,11 @@
 - [首頁](qa/v0.6.2/today.png)與[設定](qa/v0.6.2/settings.png)在淺色、深色及窄視窗均顯示「常見節慶」、「國際日」及「二十四節氣」。讀取舊版已關閉的節慶偏好後，儲存並重新載入仍維持關閉。
 - 檢查 2026–2035 年共 3,652 天的[行事曆](qa/v0.6.2/calendar.png)、日題及桌布題字，確認未出現測試列出的地區與政治用語。保留 240 筆節氣、366 則日題與每年 104 個國際日排程。2 月 28 日、10 月 10 日及 10 個國際日顯示插畫名稱，同日其他節日仍會列出。
 
-[安裝檔](dist/ChronoWall-0.6.2-win-x64.msi)未簽章，附 [SHA-256 校驗檔](dist/ChronoWall-0.6.2-win-x64.msi.sha256)。未執行本機安裝、升級、實機桌布掛載或動畫效能測試。
+[安裝檔](dist/legacy/ChronoWall-0.6.2-win-x64.msi)未簽章，附 [SHA-256 校驗檔](dist/legacy/ChronoWall-0.6.2-win-x64.msi.sha256)。未執行本機安裝、升級、實機桌布掛載或動畫效能測試。
 
 # ChronoWall 0.6.1 驗證紀錄
 
-2026-12-14 使用 Windows Installer 管理式解包，逐一比對 336 個發布檔案的 SHA-256。使用解包版執行[介面測試](qa/v0.6.1/interface-tests.txt)，65 項全部通過。此版未簽章，未在本機安裝或升級。可用[校驗檔](dist/ChronoWall-0.6.1-win-x64.msi.sha256)核對安裝檔。
+2026-12-14 使用 Windows Installer 管理式解包，逐一比對 336 個發布檔案的 SHA-256。使用解包版執行[介面測試](qa/v0.6.1/interface-tests.txt)，65 項全部通過。此版未簽章，未在本機安裝或升級。可用[校驗檔](dist/legacy/ChronoWall-0.6.1-win-x64.msi.sha256)核對安裝檔。
 
 - 淺色、深色與窄視窗的五頁側欄皆已移除主螢幕狀態。
 - [首頁](qa/v0.6.1/today.png)及[行事曆](qa/v0.6.1/calendar.png)移除日題卡片。首頁的近期節日可連到行事曆的對應日期。
@@ -31,7 +41,7 @@
 
 2026-12-14 在 Windows x64、1920 × 1080 主螢幕驗證新版介面。使用 Windows Installer 管理式解包，336 個檔案逐一比對 SHA-256，全部與發布目錄相同。未執行安裝、升級或解除安裝。
 
-- 未簽章的 [MSI](dist/ChronoWall-0.6.0-win-x64.msi) 共 270,471,168 bytes，[SHA-256](dist/ChronoWall-0.6.0-win-x64.msi.sha256) 為 `6C89C9538DF384C94D3A62AF8CE82DF43583AAA3E112884C57A818DF8D97CAC5`。
+- 未簽章的 [MSI](dist/legacy/ChronoWall-0.6.0-win-x64.msi) 共 270,471,168 bytes，[SHA-256](dist/legacy/ChronoWall-0.6.0-win-x64.msi.sha256) 為 `6C89C9538DF384C94D3A62AF8CE82DF43583AAA3E112884C57A818DF8D97CAC5`。
 - 解包版 ChronoWall.dll 的 SHA-256 為 `80D68E6D883C8311239E5FA7757EC0C2B3EC4F54CEC5821C8F39C0F11F89FE3A`。
 
 | 解包版測試 | 通過 | 範圍 |

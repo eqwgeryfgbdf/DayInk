@@ -1,0 +1,141 @@
+PASS lunar festivals
+PASS leap months
+PASS coinciding events
+PASS out of range
+PASS 3652 dates & 240 terms
+PASS 366 unique daily stories, deterministic variants, 104 UN observances
+PASS legacy festival preference survives a settings round trip
+PASS calendar keeps artwork and coinciding observances
+PASS neutral calendar, daily topics and captions across all supported dates
+PASS 104 international dates per year including 10 illustration titles
+PASS international days reuse artwork with event names
+PASS 49 paintings available by default
+PASS all terms resolve to illustrated plates
+PASS solstice illustration beats general observance
+PASS holiday identities
+PASS economy default and 24 distinct solar motifs
+PASS font families and packaged plates
+PASS bundled LXGW WenKai TC (1024 Han glyphs) missing=[]
+PASS bundled Source Han Serif TC (1024 Han glyphs) missing=[]
+PASS bundled Source Han Sans TC (1024 Han glyphs) missing=[]
+PASS upgrade preferences, schedule and favorites
+PASS upgrade image, preview and layer paths
+PASS import both scene package extensions
+PASS upgrade once and keep original database
+PASS traditional brand and executable
+PASS light0 within width 1187
+PASS light0 no sidebar status
+PASS light0 no daily card
+PASS light0 calendar options
+PASS light1 within width 1187
+PASS light1 no sidebar status
+PASS light2 within width 1187
+PASS light2 no sidebar status
+PASS light2 no daily card
+PASS light3 within width 1187
+PASS light3 no sidebar status
+PASS light4 within width 1187
+PASS light4 no sidebar status
+PASS light4 calendar options
+PASS light settings retain switches without calendar statistics
+PASS dark0 within width 1187
+PASS dark0 no sidebar status
+PASS dark0 no daily card
+PASS dark0 calendar options
+PASS dark1 within width 1187
+PASS dark1 no sidebar status
+PASS dark2 within width 1187
+PASS dark2 no sidebar status
+PASS dark2 no daily card
+PASS dark3 within width 1187
+PASS dark3 no sidebar status
+PASS dark4 within width 1187
+PASS dark4 no sidebar status
+PASS dark4 calendar options
+PASS dark settings retain switches without calendar statistics
+PASS compact0 within width 867
+PASS compact0 no sidebar status
+PASS compact0 no daily card
+PASS compact0 calendar options
+PASS compact1 within width 867
+PASS compact1 no sidebar status
+PASS compact2 within width 867
+PASS compact2 no sidebar status
+PASS compact2 no daily card
+PASS compact3 within width 867
+PASS compact3 no sidebar status
+PASS compact4 within width 867
+PASS compact4 no sidebar status
+PASS compact4 calendar options
+PASS compact settings retain switches without calendar statistics
+PASS en window and navigation brand
+PASS en language persists independently of other preferences
+PASS en immediate language change
+PASS en 366 daily stories and 3652 calendar dates with captions
+PASS en-1200-0 within width 1187
+PASS English page 0 at 1200
+PASS en-1200-1 within width 1187
+PASS English page 1 at 1200
+PASS en-1200-2 within width 1187
+PASS English page 2 at 1200
+PASS en-1200-3 within width 1187
+PASS English page 3 at 1200
+PASS en-1200-4 within width 1187
+PASS English page 4 at 1200
+PASS en-880-0 within width 867
+PASS English page 0 at 880
+PASS en-880-1 within width 867
+PASS English page 1 at 880
+PASS en-880-2 within width 867
+PASS English page 2 at 880
+PASS en-880-3 within width 867
+PASS English page 3 at 880
+PASS en-880-4 within width 867
+PASS English page 4 at 880
+PASS en full calendar tooltip and short label
+PASS en localized search in solar terms
+PASS en-detail within width 867
+PASS zh-Hans window and navigation brand
+PASS zh-Hans language persists independently of other preferences
+PASS zh-Hans immediate language change
+PASS zh-Hans 366 daily stories and 3652 calendar dates with captions
+PASS zh-Hans-1200-0 within width 1187
+PASS zh-Hans-1200-1 within width 1187
+PASS zh-Hans-1200-2 within width 1187
+PASS zh-Hans-1200-3 within width 1187
+PASS zh-Hans-1200-4 within width 1187
+PASS zh-Hans-880-0 within width 867
+PASS zh-Hans-880-1 within width 867
+PASS zh-Hans-880-2 within width 867
+PASS zh-Hans-880-3 within width 867
+PASS zh-Hans-880-4 within width 867
+PASS zh-Hans full calendar tooltip and short label
+PASS zh-Hans localized search in solar terms
+PASS zh-Hans-detail within width 867
+PASS restore traditional Chinese
+PASS full screen preview configuration
+PASS paint and close preview
+PASS upcoming date link
+PASS calendar dates aligned across multi-line labels
+PASS all library entries
+PASS reuse 24 solar term cards
+PASS search within category
+PASS favorite added
+PASS detail within width 867
+PASS change artwork in detail
+PASS search restored on back
+PASS empty favorites
+PASS return to scroll position
+PASS temporary within width 867
+PASS apply for today
+PASS resume smart mode
+PASS date text populated
+PASS December to January
+PASS date picker updates festival preview
+PASS pin preview from calendar
+PASS still selection
+PASS restore balanced playback
+PASS manual pause
+PASS resume playback
+PASS appearance, fit and caption toggle
+PASS disable desktop
