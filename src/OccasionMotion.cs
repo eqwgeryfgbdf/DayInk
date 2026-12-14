@@ -72,12 +72,9 @@ sealed partial class Illustration
                 if(Medium){Pin(1446,506,9*Beat(2));Path("8841745d","M0 0 Q43 -39 82 -22 Q27 7 0 0");dc.Pop();}
                 if(High)Shine(915+Beat()*71,342+Beat()*41,.76,.82);break;
             case "roots":
-                for(int i=0;i<3;i++){
-                    double f=Cycle(2,i/3d);
-                    Fade(Sin(f*PI));Ring("ac957661",1149,429,351+f*79,351+f*79,1.8);dc.Pop();
-                }
-                if(Medium)Haze(1104,388,132,"5ffff3c6");
-                if(High){Pin(1349+Beat()*115,643+Beat(2)*22);Path("194b4f","M-44 -14 Q-15 -17 0 0 Q3 -17 44 -28 Q18 -16 0 10Z");dc.Pop();}break;
+                Glints(15,1143,493,362,245);
+                if(Medium)Haze(1028,682,262,"58ffefcf");
+                if(High)Drift(8,"d898ae55");break;
             case "pages":
                 Shine(1300+117*Beat(),547-7*Beat(2),.73,.83);
                 if(Medium){Pin(1475,533,-6+6*Beat(2));
@@ -104,7 +101,7 @@ sealed partial class Illustration
             case "play":if(High)Haze(1162,780,360,"4144766e");break;
             case "city":
                 Windows();
-                if(Medium){Fade(.49+.45*Beat(2));Line("adfce5ba",6,1197+29*Beat(),378,1197+29*Beat(),704);dc.Pop();}
+                if(Medium)for(int i=0;i<5;i++)Shine(706+i*186,634,1.2,.5+.43*Beat(2,i));
                 if(High)Haze(1306,514,380,"29346777");break;
             default:throw new InvalidOperationException(key);
         }
@@ -112,7 +109,7 @@ sealed partial class Illustration
     static readonly Geometry Globe=new EllipseGeometry(new Point(1116,429),229,229);
     void Windows(){
         for(int i=0;i<29;i++){
-            Fade(.48+.47*Beat(2,i));dc.DrawRectangle(Paint("ffdfa3"),null,new(465+i*38,838+i%3*19,8,12));dc.Pop();
+            Fade(.48+.47*Beat(2,i));dc.DrawRectangle(Paint("ffdfa3"),null,new(637+i*33,838+i%3*19,18,3));dc.Pop();
         }
     }
 }

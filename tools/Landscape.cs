@@ -69,7 +69,7 @@ partial class Studio
                 if(key=="city")Clouds(1292,316,1.7,"69fff8e7");break;
             case "seven":Aura(1170,430,569,281,"f2afff",54);Bank(792,60,"42505889",1);break;
             case "peace":Clouds(890,350,1.3,"5ff5fff6");Clouds(1309,591,.9,"6dfff5df");break;
-            case "roots":RippleField(1120,492,840,366,"67a36d49",81);break;
+            case "roots":Clouds(782,578,1.6,"83fff7dc");break;
             case "pages":Aura(1132,659,491,77,"794f29",133);Clouds(1284,206,1.2,"79fff5d2");break;
             case "space":case "earth":Aura(1116,429,504,496,key=="earth"?"45ffed":"907fee",155);break;
             case "heart":Aura(1130,453,509,498,"fffbdf",202);Aura(1124,726,282,31,"8a3349",99);break;
@@ -108,7 +108,7 @@ partial class Studio
             case "blossom":P("c7d16375","M1120 708 Q996 636 997 752 L1120 719 Q1245 787 1237 669Z");break;
             case "violet":Aura(1090,760,376,56,"ff7b15",156);break;
             case "christmas":for(int i=0;i<4;i++)At(875+115*i,755-i%2*42,1,0,()=>{Ring("ffd698",13,-8,15,4,10);Ring("ffd698",-13,-8,15,4,10);});break;
-            case "fireworks":case "city":for(int i=0;i<8;i++)L("7cfff6af",2,1142,368+i*48,1251,368+i*48);break;
+            case "fireworks":case "city":RippleField(1084,849,784,35,"7cfff6af",49);break;
             case "peace":for(int i=0;i<6;i++)Curve("49758c8b",2,$"M{795+26*i} {294+27*i} q87 49 199 49");break;
             case "pages":for(int k=0;k<12;k++)L("23a16947",1,1118+k,303,1118+k,568);break;
             case "space":case "earth":

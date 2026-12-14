@@ -111,6 +111,9 @@ static partial class Tests
                 var days=dates.Select(d=>Almanac.Get(d,s)).ToList();
                 Check(days.Last().Date==new DateTime(2035,12,31)&&days.SelectMany(x=>x.Events).Count(x=>x.Category=="節氣")==240,"3652 dates & 240 terms");
                 Check(dates.Select(Daily.Title).Distinct().Count()==366&&dates.All(x=>Daily.Text(x).Length>3)&&days.All(x=>lib.Pick(x,s).Variant==Daily.Key(x.Date)),"366 unique daily stories, deterministic variants, "+Daily.World.Count+" UN observances");
+                Check(Day(10,10).Events[0].Id=="national"&&lib.Pick(Day(10,10),s).Caption.Contains("煙花映城")
+                    &&lib.Pick(Day(2,28),s).Caption.Contains("白鴿與橄欖枝")&&lib.Pick(Day(12,14),s).Caption.Contains("林間微光")
+                    &&days.All(day=>!new[]{"台灣","臺灣","二二八","國慶日"}.Any(lib.Pick(day,s).Caption.Contains)),"neutral art captions preserve calendar events");
                 var termScenes=days.SelectMany(day=>day.Events.Where(e=>e.Category=="節氣")).Select(e=>e.Theme).Distinct().ToArray();
                 Check(termScenes.Length==24&&termScenes.All(id=>Design.Map.ContainsKey(id)),"all terms resolve to illustrated plates");
                 Check(lib.Pick(Day(12,21,2028),s).Id=="term24"||lib.Pick(Day(12,22,2028),s).Id=="term24","solstice illustration beats general observance");

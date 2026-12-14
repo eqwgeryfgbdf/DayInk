@@ -167,8 +167,11 @@ class Library
                 bool daily=forecast||s.Fixed==""&&(s.Temporary==""||s.Until.Date!=day.Date);
                 if(item.Local||item.Kind!="動畫")return item;
                 if(!daily)return item with{Variant=s.Fixed==item.Id?s.FixedVariant:0};
-                string title=day.Events.FirstOrDefault()?.Name??Daily.Title(day.Date);
-                string detail=Verses.Line(day.Events.FirstOrDefault(),day.Date);
+                // Keep the actual event in the calendar while using the scene title on the desktop.
+                var current=day.Events.FirstOrDefault();
+                string title=current?.Id is "national" or "peace" or "un1214"?item.Name:current?.Name??Daily.Title(day.Date);
+                string detail=Verses.Line(current,day.Date)
+                    .Replace("台灣原生動物","本地原生動物").Replace("台灣海岸線","海岸線").Replace("台灣手語","手語");
                 return item with{Variant=Daily.Key(day.Date),Caption=s.Caption?$"{day.Date:MM · dd}\n{title}\n{detail}":""};
             }
         }

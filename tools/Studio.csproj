@@ -7,5 +7,5 @@
   <SelfContained>true</SelfContained>
   <Nullable>enable</Nullable>
  </PropertyGroup>
- <ItemGroup><Compile Include="../src/Design.cs" Link="Design.cs"/></ItemGroup>
+ <ItemGroup><Compile Include="../src/Design.cs" Link="Design.cs"/><Compile Include="../src/Lettering.cs" Link="Lettering.cs"/><Using Include="System.IO" /></ItemGroup>
 </Project>
