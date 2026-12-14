@@ -118,8 +118,8 @@ partial class Studio(Design style)
                 for(int i=0;i<6;i++){
                     int x=850+i*75;
                     O("d43226",x,481,21);R("e3cd84",x-24,504,55,38,6);
-                    L("76301c",10,x+40,459,x-41,640);
-                    L(W,21,x-35,618,x-57,666);
+                    Part(i,()=>{L("76301c",10,x+40,459,x-41,640);
+                    L(W,21,x-35,618,x-57,666);});
                 }
                 P("b53028","M1310 558 Q1390 436 1270 339 L1330 356 L1230 266 L1355 290 L1335 208 L1410 285 L1527 311 L1536 367 L1402 374 L1534 394 L1517 416 L1419 410 Q1418 520 1340 576Z");
                 P("ffce4e","M1290 312 L1424 331 L1526 311 L1526 349 L1378 369Z M1328 295 L1261 186 L1364 261 L1363 199 L1400 285Z");
@@ -143,7 +143,7 @@ partial class Studio(Design style)
                     O(i%2==0?"98ffe4ba":"7bb4b9fc",x,y,rand.NextDouble()*2.4);
                 }
                 Star(W,905,319,3);Star(A,1292,580,3.7);
-                for(int i=0;i<12;i++)Bird(N,699+i*84,690-Sin(i*.29)*180,.5,.8*i);
+                for(int i=0;i<12;i++)Part(i,()=>Bird(N,699+i*84,690-Sin(i*.29)*180,.5,.8*i));
                 Ridge(N,822,79,7);break;
             case "tree":
                 Stars();O("13fffb9f",1120,393,340);
@@ -175,7 +175,7 @@ partial class Studio(Design style)
                     O(j%2==0?W:"f6abb1",x,y,54,45);O("bbfff3da",x+16,y-18,13,6);
                 }
                 O(W,1110,466,66,52);
-                for(int i=0;i<5;i++)At(1000+i*66,358,1,0,()=>Curve("70ffeac9",7,"M0 0 C-58 -61 43 -102 1 -175"));
+                // Steam is drawn on the moving layer, including its still pose.
                 break;
         }
     }

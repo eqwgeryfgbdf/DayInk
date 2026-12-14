@@ -125,7 +125,7 @@ sealed class SceneView:FrameworkElement,IDisposable
         }
         else if(item.File!="")photo=MediaFiles.Load(item.File,thumb?640:4096);
         else if(item.Layers!=null)layers=item.Layers.Select(l=>MediaFiles.Load(l.File)).ToArray();
-        if(design!=null&&item.Id is "term04" or "term13" or "lantern" or "term23" or "winter")
+        if(design!=null)
             illustration=new Illustration(item.Id,still?0:settings.Rate);
         double step=1000.0/(settings.Economy?8:preview?Math.Min(15,settings.Fps):settings.Fps);
         tick.Interval=TimeSpan.FromMilliseconds(step);

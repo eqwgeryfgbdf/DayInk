@@ -71,7 +71,7 @@ partial class Studio
             case "winter":Bank(533,74,"4656849c",2);Clouds(1200,264,1.2,"68fffdfa");break;
             case "term23":Bank(565,94,"606b82ac",5);Aura(1116,286,490,472,"bfdbfe",86);break;
             case "lantern":Aura(1148,331,680,641,"ff8c52",91);break;
-            default:break;
+            default:Landscape();break;
         }
     }
     void Finish(){
@@ -104,7 +104,7 @@ partial class Studio
             case "lantern":
                 for(int i=0;i<8;i++)Roof(751+109*i,745+19*Sin(i*2),.26+i*.03,"ea372035");
                 RippleField(1160,819,802,86,"64ffac65",48);break;
-            default:break;
+            default:Accents();break;
         }
         // Uncoated paper fibres and soft edge falloff.
         for(int i=0;i<3600;i++){

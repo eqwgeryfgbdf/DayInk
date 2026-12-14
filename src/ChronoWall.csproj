@@ -19,6 +19,7 @@
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../assets/parts/*.png" WithCulture="false" LogicalName="parts.%(Filename).png"/>
     <EmbeddedResource Include="../assets/plates/*.jpg" LogicalName="plates.%(Filename).jpg"/>
     <EmbeddedResource Include="../assets/topics.txt" LogicalName="topics.txt" /><EmbeddedResource Include="../assets/dates.csv" LogicalName="dates.csv" />
     <Content Include="../assets/Tide.mp4;../assets/Tide.jpg;../assets/NOTICE.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />

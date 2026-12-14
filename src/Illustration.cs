@@ -77,6 +77,7 @@ sealed partial class Illustration(string key,int level)
     Rect text;
     public void Draw(DrawingContext context,double seconds,Rect caption){
         dc=context;text=caption;phase=level==0?0:seconds%Period/Period;
+        Objects();
         switch(key){
             case "term04":
                 // The last umbrella rib ends at (1529, 574). One impact per cycle.
@@ -135,7 +136,7 @@ sealed partial class Illustration(string key,int level)
                     double u=Cycle(2,i*.073);Fade(Sin(u*PI));Oval("beffffff",859+u*601,421+Cos(u*Tau)*31+i*3,6,2);dc.Pop();
                 }
                 break;
-            default:throw new InvalidOperationException(key);
+            default:Season();break;
         }
         dc=null!;
     }
