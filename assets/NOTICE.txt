@@ -1,4 +1,4 @@
-ChronoWall 時景 0.6.2 | EMO Lab
+ChronoWall 時景 0.7.0 | EMO Lab
 水彩插畫以 OpenAI ImageGen 生成。幾何畫風、分層動畫及極光影片由專案程式繪製。使用桌布時無需連線或登入雲端服務。
 曆表以香港天文台 2026–2035 公曆與農曆日期對照表之日期事實整理，採 UTC+8。
 https://www.hko.gov.hk/tc/gts/time/conversion.htm
