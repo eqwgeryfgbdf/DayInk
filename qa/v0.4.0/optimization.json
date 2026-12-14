@@ -1,0 +1,72 @@
+[
+  {
+    "Label": "newblend-term04",
+    "Scene": "term04",
+    "Mode": "30",
+    "Seconds": 6.062,
+    "WorkingSetMiB": 131.4,
+    "GPU3D_ms_per_s": 26.004,
+    "CPU_ms_per_s": 41.241,
+    "Measured": "1920x1080 29.99 updates/sec mode=30"
+  },
+  {
+    "Label": "newblend-term23",
+    "Scene": "term23",
+    "Mode": "30",
+    "Seconds": 6.056,
+    "WorkingSetMiB": 135.3,
+    "GPU3D_ms_per_s": 122.562,
+    "CPU_ms_per_s": 30.961,
+    "Measured": "1920x1080 30.00 updates/sec mode=30"
+  },
+  {
+    "Label": "oldblend-term04",
+    "Scene": "term04",
+    "Mode": "30",
+    "Seconds": 6.066,
+    "WorkingSetMiB": 131.1,
+    "GPU3D_ms_per_s": 48.208,
+    "CPU_ms_per_s": 33.483,
+    "Measured": "1920x1080 29.91 updates/sec mode=30"
+  },
+  {
+    "Label": "oldblend-term23",
+    "Scene": "term23",
+    "Mode": "30",
+    "Seconds": 6.086,
+    "WorkingSetMiB": 129.8,
+    "GPU3D_ms_per_s": 134.236,
+    "CPU_ms_per_s": 25.675,
+    "Measured": "1920x1080 29.93 updates/sec mode=30"
+  },
+  {
+    "Label": "opt040-term04",
+    "Scene": "term04",
+    "Mode": "30",
+    "Seconds": 6.061,
+    "WorkingSetMiB": 130.5,
+    "GPU3D_ms_per_s": 25.899,
+    "CPU_ms_per_s": 48.983,
+    "Measured": "1920x1080 30.00 updates/sec mode=30"
+  },
+  {
+    "Label": "opt040-term23",
+    "Scene": "term23",
+    "Mode": "30",
+    "Seconds": 6.078,
+    "WorkingSetMiB": 133.4,
+    "GPU3D_ms_per_s": 14.725,
+    "CPU_ms_per_s": 17.996,
+    "Measured": "1920x1080 29.92 updates/sec mode=30"
+  },
+  {
+    "Label": "opt040-winter",
+    "Scene": "winter",
+    "Mode": "30",
+    "Seconds": 6.057,
+    "WorkingSetMiB": 130.9,
+    "GPU3D_ms_per_s": 5.609,
+    "CPU_ms_per_s": 25.797,
+    "Measured": "1920x1080 29.98 updates/sec mode=30"
+  }
+]

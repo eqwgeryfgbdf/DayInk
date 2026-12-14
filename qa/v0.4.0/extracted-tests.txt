@@ -1,0 +1,40 @@
+PASS lunar festivals
+PASS leap months
+PASS coinciding events
+PASS out of range
+PASS 3652 dates & 240 terms
+PASS 366 unique daily stories, deterministic variants, 104 UN observances
+PASS all terms resolve to illustrated plates
+PASS solstice illustration beats general observance
+PASS holiday identities
+PASS economy default and 24 distinct solar motifs
+PASS font families and packaged plates
+PASS five WPF pages and dark theme rendered
+PASS midnight and override expiry
+PASS fixed across year
+PASS still remembers previous tier
+PASS winter first caption
+PASS screen off defers display date
+PASS still same plate, new day
+PASS resume saved tier
+PASS resume economy
+PASS today-only expires while still
+PASS fixed still survives midnight
+PASS restart with still and saved tier
+PASS import Tide.jpg
+PASS import Tide.mp4
+PASS import in.webp
+PASS import in.png
+PASS reject ../escape.jpg
+PASS reject assets/run.exe
+PASS reject assets/missing.jpg
+PASS reject assets/body.jpg
+PASS package priority
+PASS missing asset fallback
+PASS hidden host parent and Z order Progman / Raised
+PASS live desktop 1920 x 1080 updates=29.86/s, pause, detach
+PASS MediaPlayer H.264 decoded
+PASS still video cover without animation timer
+PASS paused H.264 without poster
+PASS 15 FPS and pause 19 frames in 1.25s
+PASS SQLite favorites & settings

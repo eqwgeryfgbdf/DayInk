@@ -1,0 +1,202 @@
+[
+  {
+    "Label": "pilot040-lantern-15",
+    "Scene": "lantern",
+    "Mode": "15",
+    "Seconds": 6.065,
+    "WorkingSetMiB": 135.6,
+    "GPU3D_ms_per_s": 5.015,
+    "CPU_ms_per_s": 12.881,
+    "Measured": "1920x1080 14.98 updates/sec mode=15"
+  },
+  {
+    "Label": "pilot040-lantern-30",
+    "Scene": "lantern",
+    "Mode": "30",
+    "Seconds": 6.058,
+    "WorkingSetMiB": 137.6,
+    "GPU3D_ms_per_s": 24.316,
+    "CPU_ms_per_s": 12.896,
+    "Measured": "1920x1080 29.86 updates/sec mode=30"
+  },
+  {
+    "Label": "pilot040-lantern-8",
+    "Scene": "lantern",
+    "Mode": "8",
+    "Seconds": 6.068,
+    "WorkingSetMiB": 130.4,
+    "GPU3D_ms_per_s": 1.661,
+    "CPU_ms_per_s": 18.024,
+    "Measured": "1920x1080 7.99 updates/sec mode=8"
+  },
+  {
+    "Label": "pilot040-lantern-still",
+    "Scene": "lantern",
+    "Mode": "still",
+    "Seconds": 6.062,
+    "WorkingSetMiB": 128.4,
+    "GPU3D_ms_per_s": 0.0,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 0.00 updates/sec mode=0"
+  },
+  {
+    "Label": "pilot040-term04-15",
+    "Scene": "term04",
+    "Mode": "15",
+    "Seconds": 6.067,
+    "WorkingSetMiB": 132.4,
+    "GPU3D_ms_per_s": 12.41,
+    "CPU_ms_per_s": 5.151,
+    "Measured": "1920x1080 14.99 updates/sec mode=15"
+  },
+  {
+    "Label": "pilot040-term04-30",
+    "Scene": "term04",
+    "Mode": "30",
+    "Seconds": 6.07,
+    "WorkingSetMiB": 134.6,
+    "GPU3D_ms_per_s": 25.334,
+    "CPU_ms_per_s": 18.02,
+    "Measured": "1920x1080 29.64 updates/sec mode=30"
+  },
+  {
+    "Label": "pilot040-term04-8",
+    "Scene": "term04",
+    "Mode": "8",
+    "Seconds": 6.069,
+    "WorkingSetMiB": 129.1,
+    "GPU3D_ms_per_s": 6.469,
+    "CPU_ms_per_s": 15.448,
+    "Measured": "1920x1080 8.00 updates/sec mode=8"
+  },
+  {
+    "Label": "pilot040-term04-still",
+    "Scene": "term04",
+    "Mode": "still",
+    "Seconds": 6.078,
+    "WorkingSetMiB": 127.9,
+    "GPU3D_ms_per_s": 0.0,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 0.00 updates/sec mode=0"
+  },
+  {
+    "Label": "pilot040-term13-15",
+    "Scene": "term13",
+    "Mode": "15",
+    "Seconds": 6.061,
+    "WorkingSetMiB": 131.7,
+    "GPU3D_ms_per_s": 8.012,
+    "CPU_ms_per_s": 2.578,
+    "Measured": "1920x1080 14.99 updates/sec mode=15"
+  },
+  {
+    "Label": "pilot040-term13-30",
+    "Scene": "term13",
+    "Mode": "30",
+    "Seconds": 6.061,
+    "WorkingSetMiB": 133.8,
+    "GPU3D_ms_per_s": 18.386,
+    "CPU_ms_per_s": 20.624,
+    "Measured": "1920x1080 29.86 updates/sec mode=30"
+  },
+  {
+    "Label": "pilot040-term13-8",
+    "Scene": "term13",
+    "Mode": "8",
+    "Seconds": 6.065,
+    "WorkingSetMiB": 130.3,
+    "GPU3D_ms_per_s": 1.349,
+    "CPU_ms_per_s": 23.186,
+    "Measured": "1920x1080 7.99 updates/sec mode=8"
+  },
+  {
+    "Label": "pilot040-term13-still",
+    "Scene": "term13",
+    "Mode": "still",
+    "Seconds": 6.073,
+    "WorkingSetMiB": 126.1,
+    "GPU3D_ms_per_s": 0.0,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 0.00 updates/sec mode=0"
+  },
+  {
+    "Label": "pilot040-term23-15",
+    "Scene": "term23",
+    "Mode": "15",
+    "Seconds": 6.058,
+    "WorkingSetMiB": 134.3,
+    "GPU3D_ms_per_s": 2.466,
+    "CPU_ms_per_s": 10.316,
+    "Measured": "1920x1080 15.00 updates/sec mode=15"
+  },
+  {
+    "Label": "pilot040-term23-30",
+    "Scene": "term23",
+    "Mode": "30",
+    "Seconds": 6.067,
+    "WorkingSetMiB": 130.2,
+    "GPU3D_ms_per_s": 22.72,
+    "CPU_ms_per_s": 20.604,
+    "Measured": "1920x1080 29.91 updates/sec mode=30"
+  },
+  {
+    "Label": "pilot040-term23-8",
+    "Scene": "term23",
+    "Mode": "8",
+    "Seconds": 6.069,
+    "WorkingSetMiB": 130.1,
+    "GPU3D_ms_per_s": 1.1,
+    "CPU_ms_per_s": 18.022,
+    "Measured": "1920x1080 8.00 updates/sec mode=8"
+  },
+  {
+    "Label": "pilot040-term23-still",
+    "Scene": "term23",
+    "Mode": "still",
+    "Seconds": 6.064,
+    "WorkingSetMiB": 126.6,
+    "GPU3D_ms_per_s": 0.0,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 0.00 updates/sec mode=0"
+  },
+  {
+    "Label": "pilot040-winter-15",
+    "Scene": "winter",
+    "Mode": "15",
+    "Seconds": 6.057,
+    "WorkingSetMiB": 134.0,
+    "GPU3D_ms_per_s": 2.706,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 14.99 updates/sec mode=15"
+  },
+  {
+    "Label": "pilot040-winter-30",
+    "Scene": "winter",
+    "Mode": "30",
+    "Seconds": 6.069,
+    "WorkingSetMiB": 139.1,
+    "GPU3D_ms_per_s": 33.24,
+    "CPU_ms_per_s": 15.447,
+    "Measured": "1920x1080 29.93 updates/sec mode=30"
+  },
+  {
+    "Label": "pilot040-winter-8",
+    "Scene": "winter",
+    "Mode": "8",
+    "Seconds": 6.066,
+    "WorkingSetMiB": 131.3,
+    "GPU3D_ms_per_s": 0.87,
+    "CPU_ms_per_s": 18.032,
+    "Measured": "1920x1080 8.00 updates/sec mode=8"
+  },
+  {
+    "Label": "pilot040-winter-still",
+    "Scene": "winter",
+    "Mode": "still",
+    "Seconds": 6.062,
+    "WorkingSetMiB": 129.8,
+    "GPU3D_ms_per_s": 0.0,
+    "CPU_ms_per_s": 0.0,
+    "Measured": "1920x1080 0.00 updates/sec mode=0"
+  }
+]
