@@ -1,0 +1,65 @@
+PASS light0 within width 1187
+PASS light0 no sidebar status
+PASS light0 no daily card
+PASS light1 within width 1187
+PASS light1 no sidebar status
+PASS light2 within width 1187
+PASS light2 no sidebar status
+PASS light2 no daily card
+PASS light3 within width 1187
+PASS light3 no sidebar status
+PASS light4 within width 1187
+PASS light4 no sidebar status
+PASS light settings retain switches without calendar statistics
+PASS dark0 within width 1187
+PASS dark0 no sidebar status
+PASS dark0 no daily card
+PASS dark1 within width 1187
+PASS dark1 no sidebar status
+PASS dark2 within width 1187
+PASS dark2 no sidebar status
+PASS dark2 no daily card
+PASS dark3 within width 1187
+PASS dark3 no sidebar status
+PASS dark4 within width 1187
+PASS dark4 no sidebar status
+PASS dark settings retain switches without calendar statistics
+PASS compact0 within width 867
+PASS compact0 no sidebar status
+PASS compact0 no daily card
+PASS compact1 within width 867
+PASS compact1 no sidebar status
+PASS compact2 within width 867
+PASS compact2 no sidebar status
+PASS compact2 no daily card
+PASS compact3 within width 867
+PASS compact3 no sidebar status
+PASS compact4 within width 867
+PASS compact4 no sidebar status
+PASS compact settings retain switches without calendar statistics
+PASS full screen preview configuration
+PASS paint and close preview
+PASS upcoming date link
+PASS calendar dates aligned across multi-line labels
+PASS all library entries
+PASS reuse 24 solar term cards
+PASS search within category
+PASS favorite added
+PASS detail within width 867
+PASS change artwork in detail
+PASS search restored on back
+PASS empty favorites
+PASS return to scroll position
+PASS temporary within width 867
+PASS apply for today
+PASS resume smart mode
+PASS date text populated
+PASS December to January
+PASS date picker updates festival preview
+PASS pin preview from calendar
+PASS still selection
+PASS restore balanced playback
+PASS manual pause
+PASS resume playback
+PASS appearance, fit and caption toggle
+PASS disable desktop
