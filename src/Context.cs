@@ -47,14 +47,15 @@ static class Almanac
         void Add(string id,string name,string type,string theme,int weight){
             if(!s.Disabled.Contains(id)) events.Add(new(id,name,type,theme,weight));
         }
-        if(s.Taiwan){
+        void AddArt(string id,string theme,int weight)=>Add(id,Design.Map[theme].Label,"插畫主題",theme,weight);
+        if(s.Festivals){
             switch(date.Month*100+date.Day){
-                case 101: Add("new","元旦","國定節日","dawn",85);break;
-                case 228: Add("peace","二二八和平紀念日","紀念日","peace",120);break;
-                case 404: Add("child","兒童節","國定節日","play",60);break;
-                case 501: Add("labor","勞動節","國定節日","city",65);break;
+                case 101: Add("new","元旦","固定節日","dawn",85);break;
+                case 228: AddArt("peace","peace",120);break;
+                case 404: Add("child","兒童節","固定節日","play",60);break;
+                case 501: Add("labor","勞動節","固定節日","city",65);break;
                 case 808: Add("father","父親節","文化紀念日","dawn",52);break;
-                case 1010: Add("national","國慶日","國定節日","fireworks",89);break;
+                case 1010: AddArt("national","fireworks",89);break;
             }
             if(date.Month==5 && date.DayOfWeek==DayOfWeek.Sunday && date.Day is >=8 and <=14)
                 Add("mother","母親節","文化紀念日","blossom",55);
@@ -76,10 +77,11 @@ static class Almanac
         int md=date.Month*100+date.Day;
         if(s.International&&Daily.World.TryGetValue(md,out string? world)){
             var topic=Design.World(md);
-            Add("un"+md,world,"國際日",topic,30);
+            if(world==null)AddArt("un"+md,topic,30);
+            else Add("un"+md,world,"國際日",topic,30);
         }
         if(Solar.TryGetValue(date,out int n)){
-            if(s.Taiwan&&n==7)Add("qingming","清明節","傳統節日","mist",118);
+            if(s.Festivals&&n==7)Add("qingming","清明節","傳統節日","mist",118);
             if(s.Terms)Add($"term{n:00}",Terms[n-1],"節氣",$"term{n:00}",42);
         }
         return new(date,lunar,events.OrderByDescending(x=>x.Priority).ThenBy(x=>x.Id,StringComparer.Ordinal).ToList(),season,true);
@@ -115,7 +117,10 @@ class Settings
     public bool Caption{get;set;}=true;
     public HashSet<string> Scheduled{get;set;}=new();
     public int FixedVariant{get;set;}
-    public bool Taiwan{get;set;}=true;
+    public bool Festivals{get;set;}=true;
+    // Accept the old key on load. Only Festivals is written on save.
+    [System.Text.Json.Serialization.JsonPropertyName("Taiwan")]
+    public bool LegacyFestivals{set=>Festivals=value;}
     public bool International{get;set;}=true;
     public bool Terms{get;set;}=true;
     public HashSet<string> Disabled{get;set;}=new();
@@ -168,11 +173,9 @@ class Library
                 bool daily=forecast||s.Fixed==""&&(s.Temporary==""||s.Until.Date!=day.Date);
                 if(item.Local||item.Kind!="動畫")return item;
                 if(!daily)return item with{Variant=s.Fixed==item.Id?s.FixedVariant:0};
-                // Keep the actual event in the calendar while using the scene title on the desktop.
                 var current=day.Events.FirstOrDefault();
-                string title=current?.Id is "national" or "peace"?item.Name:current?.Name??Daily.Title(day.Date);
-                string detail=Verses.Line(current,day.Date)
-                    .Replace("台灣原生動物","本地原生動物").Replace("台灣海岸線","海岸線").Replace("台灣手語","手語");
+                string title=current?.Name??Daily.Title(day.Date);
+                string detail=Verses.Line(current,day.Date);
                 return item with{Variant=Daily.Key(day.Date),Caption=s.Caption?$"{day.Date:MM · dd}\n{title}\n{detail}":""};
             }
         }

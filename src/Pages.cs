@@ -229,7 +229,7 @@ sealed partial class Shell
         });
         var size=Segments("桌布縮放",["填滿","符合","延展"],S.Fit,v=>{S.Fit=v;app.Refresh();});
         var events=Row();
-        foreach(var c in new[]{Check("台灣節慶",S.Taiwan,v=>{S.Taiwan=v;app.Update();}),
+        foreach(var c in new[]{Check((string)FindResource("Festivals"),S.Festivals,v=>{S.Festivals=v;app.Update();}),
             Check("國際日",S.International,v=>{S.International=v;app.Update();}),
             Check("二十四節氣",S.Terms,v=>{S.Terms=v;app.Update();})}){
             c.Margin=new(16,0,0,0);events.Children.Add(c);

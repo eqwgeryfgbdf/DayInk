@@ -322,7 +322,7 @@ sealed partial class Shell:Window
         var prefs=Btn("智慧偏好",()=>Go(4),false,"\uE713");prefs.Padding=new(12,8,12,8);
         if(S.First){
             var choices=Row();
-            foreach(var c in new[]{Check("台灣節慶",S.Taiwan,v=>{S.Taiwan=v;Go(0);}),Check("國際日",S.International,v=>{S.International=v;Go(0);}),
+            foreach(var c in new[]{Check((string)FindResource("Festivals"),S.Festivals,v=>{S.Festivals=v;Go(0);}),Check("國際日",S.International,v=>{S.International=v;Go(0);}),
                     Check("二十四節氣",S.Terms,v=>{S.Terms=v;Go(0);}),Check("登入時啟動",S.Startup,app.Startup)}){
                 c.Margin=new(0,0,21,0);choices.Children.Add(c);
             }

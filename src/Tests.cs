@@ -42,7 +42,7 @@ static partial class Tests
                     var day=days.FirstOrDefault(x=>x.Events.FirstOrDefault()?.Theme==item.Id);
                     if(design.Key.StartsWith("term")){
                         var date=days.First(x=>x.Events.Any(e=>e.Id==item.Id)).Date;
-                        day=Almanac.Get(date,new Settings{Taiwan=false,International=false});
+                        day=Almanac.Get(date,new Settings{Festivals=false,International=false});
                     }
                     if(item.Id=="festival")day=Almanac.Get(new(2026,2,17),settings);
                     if(item.Id=="roots")day=Almanac.Get(new(2026,9,27),settings);
@@ -100,7 +100,6 @@ static partial class Tests
                 DateTime clock=new(2026,12,14);
                 using var engine=new Engine(store,()=>clock);
                 var s=store.S;var lib=store.Lib;
-                if(args[0]=="--ui")return InterfaceTest(engine,root,log);
                 if(args[0]=="--sweep")return Sweep(root,lib);
                 if(args[0]=="--matrix"){
                     var classic=Directory.CreateDirectory(To("classic")).FullName;
@@ -116,12 +115,26 @@ static partial class Tests
                 var days=dates.Select(d=>Almanac.Get(d,s)).ToList();
                 Check(days.Last().Date==new DateTime(2035,12,31)&&days.SelectMany(x=>x.Events).Count(x=>x.Category=="節氣")==240,"3652 dates & 240 terms");
                 Check(dates.Select(Daily.Title).Distinct().Count()==366&&dates.All(x=>Daily.Text(x).Length>3)&&days.All(x=>lib.Pick(x,s).Variant==Daily.Key(x.Date)),"366 unique daily stories, deterministic variants, "+Daily.World.Count+" UN observances");
-                Check(Day(10,10).Events[0].Id=="national"&&lib.Pick(Day(10,10),s).Caption.Contains("煙花映城")
-                    &&lib.Pick(Day(2,28),s).Caption.Contains("白鴿與橄欖枝")&&lib.Pick(Day(12,14),s).Caption.Contains(Daily.World[1214])
-                    &&days.All(day=>!new[]{"台灣","臺灣","二二八","國慶日"}.Any(lib.Pick(day,s).Caption.Contains)),"neutral art captions preserve calendar events");
-                var onlyWorld=new Settings{Taiwan=false,Terms=false,International=true};
-                var shared=days.Select(d=>Almanac.Get(d.Date,onlyWorld)).Where(d=>d.Events.FirstOrDefault()?.Id.StartsWith("un")==true).ToArray();
-                Check(shared.Length>0&&shared.All(day=>{
+                var legacy=JsonSerializer.Deserialize<Settings>("""{"Taiwan":false}""")!;
+                var saved=JsonSerializer.Serialize(legacy);
+                Check(!legacy.Festivals&&!saved.Contains("Taiwan")&&!JsonSerializer.Deserialize<Settings>(saved)!.Festivals,
+                    "legacy festival preference survives a settings round trip");
+                Check(Day(10,10).Events[0] is {Id:"national",Name:"煙花映城"}&&Day(10,10).Summary.Contains("世界心理健康日")
+                    &&Day(2,28).Summary=="白鴿與橄欖枝"&&Day(12,14).Summary=="林間微光"
+                    &&Day(12,14).Events.Single().Category=="插畫主題","calendar keeps artwork and coinciding observances");
+                string[] excluded=["台灣","臺灣","二二八","國慶日","國定節日","殖民主義","國際民主日"];
+                Check(days.All(day=>{
+                    string content=string.Join("\n",day.Summary,string.Join("\n",day.Events.Select(e=>e.Category)),
+                        Daily.Title(day.Date),Daily.Text(day.Date),lib.Pick(day,s).Caption);
+                    return !excluded.Any(content.Contains);
+                }),"neutral calendar, daily topics and captions across all supported dates");
+                var onlyWorld=new Settings{Festivals=false,Terms=false,International=true};
+                var worldDays=dates.Select(d=>Almanac.Get(d,onlyWorld)).ToArray();
+                var observances=worldDays.SelectMany(day=>day.Events).Where(e=>e.Id.StartsWith("un")).ToArray();
+                Check(observances.Length==1040&&observances.Count(e=>e.Category=="插畫主題")==100,
+                    "104 international dates per year including 10 illustration titles");
+                var shared=worldDays.Where(d=>d.Events.FirstOrDefault()?.Id.StartsWith("un")==true);
+                Check(shared.All(day=>{
                     var picked=lib.Pick(day,onlyWorld);
                     return picked.Id==Design.World(day.Date.Month*100+day.Date.Day)&&picked.Caption.Split('\n')[1]==day.Events[0].Name;
                 }),"international days reuse artwork with event names");
@@ -142,6 +155,7 @@ static partial class Tests
                     var missing=local?new string(han.Where(c=>!font!.CharacterToGlyphMap.ContainsKey(c)).ToArray()):"file unavailable";
                     Check(local&&missing.Length==0,$"bundled {name} ({han.Length} Han glyphs) missing=[{missing}]");
                 }
+                if(args[0]=="--ui")return failures+InterfaceTest(engine,root,log);
                 var window=new Shell(engine){ShowActivated=false,ShowInTaskbar=false,WindowStartupLocation=WindowStartupLocation.Manual,Left=-15000,Top=-15000};
                 window.Show();
                 for(int i=0;i<5;i++){

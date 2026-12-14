@@ -47,6 +47,10 @@ static partial class Tests
                     Check(!labels.Contains("主螢幕")&&!labels.Contains(engine.Status),name+page+" no sidebar status");
                     if(page is 0 or 2)
                         Check(!labels.Contains("時景日題")&&!labels.Contains(Daily.Text(engine.Today)+"。"),name+page+" no daily card");
+                    if(page is 0 or 4){
+                        var options=Elements<CheckBox>().Select(b=>AutomationProperties.GetName(b)).ToHashSet();
+                        Check(options.IsSupersetOf(["常見節慶","國際日","二十四節氣"]),name+page+" calendar options");
+                    }
                     if(page==4)
                         Check(!labels.Any(x=>x.Contains("本機時區"))&&Elements<CheckBox>().Any(b=>AutomationProperties.GetName(b)=="國際日"),
                             name+" settings retain switches without calendar statistics");
