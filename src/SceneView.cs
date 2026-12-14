@@ -107,20 +107,22 @@ sealed class SceneView:FrameworkElement,IDisposable
                 layer.Freeze();veilDrawing=layer;
             }
             string date=parts[0];
-            string serif="Georgia, Noto Serif TC, PMingLiU";
+            string dateFace=date.Any(c=>c>='\u3400')?Lettering.Song:art.Style=="bold"?"Bahnschrift, Segoe UI":"Georgia, Segoe UI";
             if(traditional){
                 double em=title.Length==3?102:136;
                 double top=title.Length==3?255:271;
                 for(int i=0;i<title.Length;i++)Text(title[i].ToString(),art.Face,em,302,top+i*em,em*1.08,ink,art.Weight);
-                if(date.Length>0)Text(date,"Georgia",28,186,top+22,111,ink);
+                if(date.Length>0)Text(date,dateFace,28,186,top+22,111,ink);
                 var seal=BrushOf(art.Sky is "86132a" or "78333a" or "2e2146" or "084956"?"ffdd95":"ae392f");
                 dc.DrawRoundedRectangle(seal,null,new Rect(449,top+em*title.Length-64,41,68),5,5);
-                Text("時\n景",Lettering.Kai,25,457,top+em*title.Length-58,34,((SolidColorBrush)seal).Color.R>220?BrushOf("822331"):Brushes.White);
+                var stampInk=((SolidColorBrush)seal).Color.R>220?BrushOf("822331"):Brushes.White;
+                Text("時",Lettering.Kai,23,458,top+em*title.Length-60,27,stampInk);
+                Text("景",Lettering.Kai,23,458,top+em*title.Length-32,27,stampInk);
             }else{
                 double left=230;
                 bool script=art.Key=="christmas";
                 string kicker=art.Kicker!=""?art.Kicker:scene.Id.StartsWith("term")?"節 氣   /   "+scene.Id[4..]:"";
-                if(date.Length>0)Text(date,art.Style=="bold"?"Bahnschrift":serif,34,left,284,180,ink);
+                if(date.Length>0)Text(date,dateFace,34,left,284,180,ink);
                 if(kicker!="")Text(kicker,script?"Gabriola, Georgia":art.Key=="violet"?"Impact":Lettering.Song,script?62:29,date.Length==0?left:430,script?247:286,324,ink);
                 var label=title.Length<=4?string.Join(art.Style=="bold"?"":" ",title.ToCharArray()):title;
                 double em=title.Length<=4?111:title.Length<=7?74:59;

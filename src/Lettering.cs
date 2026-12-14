@@ -8,7 +8,12 @@ static class Lettering
     static readonly Dictionary<string,FontFamily> Families=new();
     internal static FontFamily Family(string name){
         if(!Families.TryGetValue(name,out var font)){
-            font=name is Kai or Song or Hei?new FontFamily(Folder,"./#"+name):new FontFamily(name);
+            if(name is Kai or Song or Hei){
+                var bundled=new FontFamily(Folder,"./#"+name);
+                var face=new Typeface(bundled,FontStyles.Normal,Weight(name),FontStretches.Normal);
+                font=face.TryGetGlyphTypeface(out var glyph)&&glyph.FontUri.IsFile&&
+                    Folder.IsBaseOf(glyph.FontUri)?bundled:new FontFamily("Microsoft JhengHei UI");
+            }else font=new FontFamily(name);
             Families[name]=font;
         }
         return font;
