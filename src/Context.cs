@@ -98,6 +98,7 @@ class Settings
     public DateTime Until{get;set;}
     public bool Startup{get;set;}
     public int Fps{get;set;}=30;
+    public bool Economy{get;set;}=true;
     public bool Battery{get;set;}=true;
     public bool Fullscreen{get;set;}=true;
     public bool Still{get;set;}

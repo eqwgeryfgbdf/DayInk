@@ -13,7 +13,39 @@ sealed class SceneView:FrameworkElement,IDisposable
     readonly Action? failed;
     bool paused=true,disposed,ready;
     int minute=-1;
-    DrawingGroup? backdrop,lettering;
+    DrawingGroup? lettering;
+    BitmapSource? background;
+    readonly DrawingVisual motion=new();
+    protected override int VisualChildrenCount=>1;
+    protected override Visual GetVisualChild(int index)=>index==0?motion:throw new ArgumentOutOfRangeException(nameof(index));
+    MatrixTransform? layout;
+    // Retain the expensive landscape on its own surface. The animated child
+    // can be redrawn without rebuilding geometry or submitting thousands of paths.
+    BitmapSource Bake(double hour,int width){
+        var visual=new DrawingVisual();
+        using(var dc=visual.RenderOpen()){
+            dc.PushTransform(new ScaleTransform(width/1600d,width/1600d));
+            dc.DrawDrawing(Landscape(hour));
+            dc.Pop();
+        }
+        var surface=new RenderTargetBitmap(width,width*9/16,96,96,PixelFormats.Pbgra32);
+        surface.Render(visual);surface.Freeze();return surface;
+    }
+    void Advance(){
+        if(disposed||paused)return;
+        if(layers.Length>0||minute!=(int)DateTime.Now.TimeOfDay.TotalMinutes){InvalidateVisual();return;}
+        if(layout!=null)DrawMotion(clock.Elapsed.TotalSeconds);
+    }
+    void DrawMotion(double t){
+        using var dc=motion.RenderOpen();
+        dc.PushTransform(layout!);
+        dc.PushClip(ClipArea);
+        Effects(dc,t);
+        dc.Pop();dc.Pop();
+        Frames++;
+    }
+    static readonly RectangleGeometry ClipArea=CreateClip();
+    static RectangleGeometry CreateClip(){var clip=new RectangleGeometry(new Rect(0,0,1600,900));clip.Freeze();return clip;}
     DrawingGroup Caption(){
         var content=new DrawingGroup();
         var lines=scene.Caption.Split('\n');
@@ -36,6 +68,7 @@ sealed class SceneView:FrameworkElement,IDisposable
     public int Frames{get;private set;}
     public SceneView(Scene item,Settings settings,bool thumb=false,Action? error=null){
         scene=item;prefs=settings;thumbnail=thumb;failed=error;
+        AddVisualChild(motion);
         ClipToBounds=true;IsHitTestVisible=false;
         if(thumb&&item.Preview!="")photo=MediaFiles.Load(item.Preview,640);
         else if(item.Kind=="影片"){
@@ -53,14 +86,14 @@ sealed class SceneView:FrameworkElement,IDisposable
         }
         else if(item.File!="")photo=MediaFiles.Load(item.File,thumb?640:4096);
         else if(item.Layers!=null)layers=item.Layers.Select(l=>MediaFiles.Load(l.File)).ToArray();
-        tick.Interval=TimeSpan.FromMilliseconds(1000.0/settings.Fps);
-        double step=1000.0/settings.Fps;
+        double step=1000.0/(settings.Economy?8:settings.Fps);
+        tick.Interval=TimeSpan.FromMilliseconds(step);
         tick.Tick+=(_,_)=>{
             double ms=clock.Elapsed.TotalMilliseconds;
             double until=step-(ms%step);
             if(until<step*.28)until+=step;
             tick.Interval=TimeSpan.FromMilliseconds(until);
-            InvalidateVisual();
+            Advance();
         };
     }
     void Fail(){if(!disposed&&failed!=null)Dispatcher.BeginInvoke(()=>{if(!disposed)failed();});}
@@ -199,15 +232,16 @@ sealed class SceneView:FrameworkElement,IDisposable
         }
         group.Freeze();return group;
     }
+    Brush[]? inks;
+    Pen? stroke;
     void Effects(DrawingContext dc,double t){
         string fx=scene.Local?scene.Particles:scene.Id switch{
             "winter" or "christmas"=>"snow","spring" or "blossom"=>"pink","autumn"=>"leaves","river"=>"rain",
             "festival" or "moon"=>"lantern","mist"=>"fog","safe"=>"none",_=>"firefly"};
         if(fx=="none")return;
         if(!scene.Local){
-            dc.PushOpacity(fx=="fog"?.24:.1);
-            for(int i=0;i<7;i++)dc.DrawEllipse(Brushes.White,null,new(140+i*251+Math.Sin(t*.07+i)*110,403+Math.Sin(i)*68),260,5+i*1.6);
-            dc.Pop();
+            var cloud=fx=="fog"?Mist:Cloud;
+            for(int i=0;i<(prefs.Economy?3:7);i++)dc.DrawEllipse(cloud,null,new(140+i*251+Math.Sin(t*.07+i)*110,403+Math.Sin(i)*68),260,5+i*1.6);
         }
         if(fx=="fog")return;
         if(fx=="lantern"){
@@ -223,26 +257,27 @@ sealed class SceneView:FrameworkElement,IDisposable
             fx="firefly";
         }
         var tint=fx switch{"rain"=>"c0edff","leaves"=>"ff9a48","pink"=>"ffc4cf","snow"=>"ffffff",_=>"ffe79a"};
-        var brush=BrushOf(tint);
-        var pen=new Pen(brush,1.5);
-        for(int i=0;i<(fx is "rain" or "snow"?155:57);i++){
+        inks??=Enumerable.Range(0,9).Select(i=>{var c=Hex(tint);c.A=(byte)(40+i*22);return (Brush)Paint(c);}).ToArray();
+        if(stroke==null){stroke=new Pen(inks[5],1.5);stroke.Freeze();}
+        int count=fx is "rain" or "snow"?115:48;
+        if(prefs.Economy)count/=3;
+        for(int i=0;i<count;i++){
             var (x,y,v)=Dust[i];
             double a=t*v+i;
             x+=Math.Sin(a*.56)*36;
             y=fx=="firefly"?y+Math.Sin(a)*16:(y+v*t*(fx=="rain"?365:26))%966-32;
-            dc.PushOpacity(.51+.35*Math.Sin(a));
-            if(fx=="rain")dc.DrawLine(pen,new(x,y),new(x-7,y+24));
+            var brush=inks[(int)Math.Round(4+4*Math.Sin(a))];
+            if(fx=="rain")dc.DrawLine(stroke,new(x,y),new(x-7,y+24));
             else if(fx is "leaves" or "pink"){
                 dc.PushTransform(new RotateTransform(a*55,x,y));
                 dc.DrawEllipse(brush,null,new(x,y),8*v,3.4*v);dc.Pop();
             }else dc.DrawEllipse(brush,null,new(x,y),2.7*v,2.7*v);
-            dc.Pop();
         }
     }
+    static readonly Brush Mist=BrushOf("3dffffff"),Cloud=BrushOf("19ffffff");
     protected override void OnRender(DrawingContext dc){
         double w=ActualWidth,h=ActualHeight;
         if(w<=0||h<=0)return;
-        Frames++;
         dc.DrawRectangle(BrushOf("12253b"),null,new(0,0,w,h));
         Rect Fit(double iw,double ih){
             if(prefs.Fit=="延展")return new(0,0,w,h);
@@ -255,8 +290,9 @@ sealed class SceneView:FrameworkElement,IDisposable
             return;
         }
         var r=Fit(1600,900);
-        dc.PushTransform(new MatrixTransform(r.Width/1600,0,0,r.Height/900,r.X,r.Y));
-        dc.PushClip(new RectangleGeometry(Full));
+        layout=new MatrixTransform(r.Width/1600,0,0,r.Height/900,r.X,r.Y);layout.Freeze();
+        dc.PushTransform(layout);
+        dc.PushClip(ClipArea);
         double t=clock.Elapsed.TotalSeconds;
         var now=DateTime.Now.TimeOfDay;
         if(layers.Length>0){
@@ -270,13 +306,15 @@ sealed class SceneView:FrameworkElement,IDisposable
             }
             if(scene.Cycle){dc.PushOpacity(Night(now.TotalHours)*.53);dc.DrawRectangle(BrushOf("0b1740"),null,Full);dc.Pop();}
         }else{
-            if(backdrop==null||minute!=(int)now.TotalMinutes){
-                minute=(int)now.TotalMinutes;backdrop=Landscape(now.TotalHours);
+            double dpi=VisualTreeHelper.GetDpi(this).DpiScaleX;
+            int pixels=Math.Clamp((int)Math.Ceiling(r.Width*dpi/16)*16,320,thumbnail?480:2560);
+            if(background==null||minute!=(int)now.TotalMinutes||background.PixelWidth!=pixels){
+                minute=(int)now.TotalMinutes;background=Bake(now.TotalHours,pixels);
             }
-            dc.DrawDrawing(backdrop);
+            dc.DrawImage(background,Full);
         }
-        Effects(dc,t);
         if(scene.Caption.Length>0&&w>=600&&h>=w*.50)dc.DrawDrawing(lettering??=Caption());
         dc.Pop();dc.Pop();
+        DrawMotion(t);
     }
 }

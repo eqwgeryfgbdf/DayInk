@@ -102,8 +102,8 @@ sealed partial class Shell
         Heading("效能","依主螢幕狀態調整播放。暫停會保留目前畫面。");
         var pause=Btn(app.Manual?"繼續播放":"暫停播放",app.Toggle,true);pause.IsEnabled=S.Enabled;
         Add(Card(Pair(Stack(Txt(app.Status,21,"Accent",true),Gap(7),Txt($"WPF 硬體加速等級 {RenderCapability.Tier>>16}   ·   主螢幕",13,"Dim")),pause)),
-        Card(Pair(Stack(Txt("動畫更新上限",16,"Ink",true),Gap(6),Txt("適用於 2D 場景，影片依來源幀率播放。",13,"Dim")),
-            Combo(["15 FPS","30 FPS"],S.Fps+" FPS",s=>{S.Fps=s.StartsWith("15")?15:30;app.Refresh();}))),
+        Card(Pair(Stack(Txt("動畫更新上限",16,"Ink",true),Gap(6),Txt("節能模式減少粒子與重繪次數。影片依來源幀率播放。",13,"Dim")),
+            Combo(["節能 8 FPS","15 FPS","30 FPS"],S.Economy?"節能 8 FPS":S.Fps+" FPS",s=>{S.Economy=s.StartsWith("節能");S.Fps=s.StartsWith("15")?15:30;app.Refresh();}))),
         Card(Stack(Txt("自動暫停",16,"Ink",true),Gap(9),
             Check("使用全螢幕應用程式時暫停",S.Fullscreen,v=>{S.Fullscreen=v;app.Update();}),
             Check("使用電池供電時暫停",S.Battery,v=>{S.Battery=v;app.Update();}),

@@ -15,7 +15,20 @@ static class Tests
         var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(bmp));
         using var stream=File.Create(file);encoder.Save(stream);
     }
+    static int RenderTest(string[] args){
+        var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
+        var settings=new Settings{Economy=args[3]=="eco",Fps=args[3]=="15"?15:30};
+        var lib=new Library();
+        var input=args[2]=="today"?lib.Pick(Almanac.Get(new DateTime(2026,12,14),settings),settings):lib.All.First(x=>x.Id==args[2]);
+        using var desktop=new Desktop();
+        var view=new SceneView(input,settings);
+        desktop.Display(view);desktop.Pause(false);
+        Wait(1500);int start=view.Frames;var sw=Stopwatch.StartNew();Wait(15000);sw.Stop();
+        File.WriteAllText(Path.Combine(args[1],"frames.txt"),$"{view.ActualWidth}x{view.ActualHeight} {(view.Frames-start)/sw.Elapsed.TotalSeconds:F2} updates/sec");
+        return 0;
+    }
     public static int Run(string[] args){
+        if(args.Length==4&&args[0]=="--render-test")return RenderTest(args);
         if(args.Length!=2||!Directory.Exists(args[1]))return 2;
         string root=args[1];
         string To(string file)=>Path.Combine(root,file);
@@ -92,12 +105,12 @@ static class Tests
                 engine.Apply("");clock=new(2026,9,25);engine.Update();
                 Check(engine.Active==scene.Id,"package priority");
                 File.Delete(scene.Layers![0].File);engine.Update();Check(engine.Active=="moon","missing asset fallback");
-                engine.Stop();s.Fps=15;store.Save();
+                engine.Stop();s.Economy=false;s.Fps=15;store.Save();
                 try{
                     using var host=new Desktop();
                     Check(host.Valid,"hidden host parent and Z order "+host.Layout);
-                    var sample=new SceneView(lib.All[3],new Settings());
-                    host.Display(sample);host.Pause(false);Wait(400);int warm=sample.Frames;var measure=Stopwatch.StartNew();Wait(3000);measure.Stop();host.Pause(true);Wait(100);
+                    var sample=new SceneView(lib.All[3],new Settings{Economy=false});
+                    host.Display(sample);host.Pause(false);Wait(700);int warm=sample.Frames;var measure=Stopwatch.StartNew();Wait(3000);measure.Stop();host.Pause(true);Wait(100);
                     var countHost=sample.Frames;Wait(200);
                     Check(host.Valid&&sample.ActualWidth>0&&sample.ActualHeight>0&&countHost>=10&&countHost==sample.Frames,$"live desktop {sample.ActualWidth} x {sample.ActualHeight} updates={(countHost-warm)/measure.Elapsed.TotalSeconds:F2}/s, pause, detach");
                 }catch(Exception ex){Check(false,"desktop "+ex);}
