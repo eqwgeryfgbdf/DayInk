@@ -17,14 +17,15 @@ static class Tests
     }
     static int RenderTest(string[] args){
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
-        var settings=new Settings{Economy=args[3]=="eco",Fps=args[3]=="15"?15:30};
+        if(args[3] is not ("eco" or "8" or "15" or "30" or "still"))return 2;
+        var settings=new Settings{Still=args[3]=="still",Economy=args[3] is "eco" or "8",Fps=args[3]=="15"?15:30};
         var lib=new Library();
         var input=args[2]=="today"?lib.Pick(Almanac.Get(new DateTime(2026,12,14),settings),settings):lib.All.First(x=>x.Id==args[2]);
         using var desktop=new Desktop();
         var view=new SceneView(input,settings);
-        desktop.Display(view);desktop.Pause(false);
+        desktop.Display(view);desktop.Pause(settings.Still);
         Wait(1500);int start=view.Frames;var sw=Stopwatch.StartNew();Wait(15000);sw.Stop();
-        File.WriteAllText(Path.Combine(args[1],"frames.txt"),$"{view.ActualWidth}x{view.ActualHeight} {(view.Frames-start)/sw.Elapsed.TotalSeconds:F2} updates/sec");
+        File.WriteAllText(Path.Combine(args[1],"frames.txt"),$"{view.ActualWidth}x{view.ActualHeight} {(view.Frames-start)/sw.Elapsed.TotalSeconds:F2} updates/sec mode={(settings.Still?0:settings.Economy?8:settings.Fps)}");
         return 0;
     }
     static void Proofs(Library lib,Settings settings,string root){
