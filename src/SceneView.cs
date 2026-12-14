@@ -27,12 +27,20 @@ sealed class SceneView:FrameworkElement,IDisposable
         if(layers.Length>0||minute!=(int)DateTime.Now.TimeOfDay.TotalMinutes){InvalidateVisual();return;}
         if(layout!=null)DrawMotion(clock.Elapsed.TotalSeconds);
     }
+    Illustration? illustration;
+    Rect captionArea=Rect.Empty;
+    MatrixTransform? plateTransform;
+    internal void Sample(double seconds)=>DrawMotion(seconds);
     void DrawMotion(double t){
         using var dc=motion.RenderOpen();
         dc.PushTransform(layout!);
         dc.PushClip(ClipArea);
         if(design?.Reverse==true)dc.PushTransform(Flip);
-        Effects(dc,t);
+        if(illustration!=null){
+            dc.PushTransform(plateTransform!);
+            illustration.Draw(dc,t,captionArea);
+            dc.Pop();
+        }else Effects(dc,t);
         if(design?.Reverse==true)dc.Pop();
         dc.Pop();dc.Pop();
         Frames++;
@@ -117,6 +125,8 @@ sealed class SceneView:FrameworkElement,IDisposable
         }
         else if(item.File!="")photo=MediaFiles.Load(item.File,thumb?640:4096);
         else if(item.Layers!=null)layers=item.Layers.Select(l=>MediaFiles.Load(l.File)).ToArray();
+        if(design!=null&&item.Id is "term04" or "term13" or "lantern" or "term23" or "winter")
+            illustration=new Illustration(item.Id,still?0:settings.Rate);
         double step=1000.0/(settings.Economy?8:preview?Math.Min(15,settings.Fps):settings.Fps);
         tick.Interval=TimeSpan.FromMilliseconds(step);
         tick.Tick+=(_,_)=>{
@@ -224,7 +234,10 @@ sealed class SceneView:FrameworkElement,IDisposable
                 }
                 double pan=(scene.Variant*37%31);
                 if(design.Reverse)dc.PushTransform(Flip);
-                dc.DrawImage(background,scene.Variant==0?Full:new Rect(-pan,-pan*.55,1632,918));
+                var plate=scene.Variant==0?Full:new Rect(-pan,-pan*.55,1632,918);
+                plateTransform=new MatrixTransform(plate.Width/1600,0,0,plate.Height/900,plate.X,plate.Y);
+                plateTransform.Freeze();
+                dc.DrawImage(background,plate);
                 if(design.Reverse)dc.Pop();
                 double shade=Night(now.TotalHours)*.21;
                 if(shade>0)dc.DrawRectangle(Paint(Color.FromArgb((byte)(shade*255),8,21,48)),null,Full);
@@ -244,6 +257,11 @@ sealed class SceneView:FrameworkElement,IDisposable
             double shift=design.Reverse?(design.Motif is "ice" or "snow" or "lotus" or "bamboo" or "fan"?790:660)-Math.Max(0,left-40):Math.Max(0,left-150);
             dc.PushTransform(new TranslateTransform(shift,0));
             dc.DrawDrawing(lettering??=Caption());
+            captionArea=lettering.Bounds;
+            captionArea.Offset(shift,0);
+            if(design.Reverse)captionArea=Flip.TransformBounds(captionArea);
+            captionArea=plateTransform!.Inverse!.TransformBounds(captionArea);
+            captionArea.Inflate(24,28);
             dc.Pop();
         }
         dc.Pop();dc.Pop();

@@ -5,6 +5,7 @@ global using System.Windows.Media.Imaging;
 global using System.Collections.Generic;
 global using System.Linq;
 using System.IO;
+using System.Globalization;
 using static System.Math;
 namespace ChronoWall;
 
@@ -179,13 +180,15 @@ partial class Studio(Design style)
         }
     }
     [STAThread] static void Main(string[] args){
+        CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+        foreach(string id in args)if(!Design.Map.ContainsKey(id))throw new ArgumentException($"Unknown plate: {id}");
         Directory.CreateDirectory("assets/plates");
         foreach(var s in Design.Map.Values.Where(x=>args.Length==0||args.Contains(x.Key))){
             var studio=new Studio(s);var v=new DrawingVisual();
             using(var dc=v.RenderOpen()){
                 studio.d=dc;dc.PushTransform(new ScaleTransform(1.5,1.5));
                 dc.DrawRectangle(new LinearGradientBrush(C(s.Sky),C(s.Paper),74),null,new Rect(0,0,1600,900));
-                studio.Compose();dc.Pop();
+                studio.Before();studio.Compose();studio.Finish();dc.Pop();
             }
             int w=2400,h=1350;
             var surface=new RenderTargetBitmap(w,h,96,96,PixelFormats.Pbgra32);surface.Render(v);
