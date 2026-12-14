@@ -1,3 +1,19 @@
+# ChronoWall 0.6.0 驗證紀錄
+
+2026-12-14 在 Windows x64、1920 × 1080 主螢幕驗證新版介面。使用 Windows Installer 管理式解包，336 個檔案逐一比對 SHA-256，全部與發布目錄相同。未執行安裝、升級或解除安裝。
+
+- 未簽章的 [MSI](dist/ChronoWall-0.6.0-win-x64.msi) 共 270,471,168 bytes，[SHA-256](dist/ChronoWall-0.6.0-win-x64.msi.sha256) 為 `6C89C9538DF384C94D3A62AF8CE82DF43583AAA3E112884C57A818DF8D97CAC5`。
+- 解包版 ChronoWall.dll 的 SHA-256 為 `80D68E6D883C8311239E5FA7757EC0C2B3EC4F54CEC5821C8F39C0F11F89FE3A`。
+
+| 解包版測試 | 通過 | 範圍 |
+| --- | --- | --- |
+| [功能測試](qa/v0.6.0/extracted-tests.txt) | 48 / 48 | 曆表、共用插畫、字型、靜止換日、匯入與播放、桌面掛載和暫停、收藏與設定 |
+| [介面測試](qa/v0.6.0/interface-tests.txt) | 40 / 40 | 五頁的淺色、深色與窄版按鈕邊界，縮圖重用、搜尋、收藏、返回位置、畫風切換、預覽、跨年選月、固定與今日限定、恢復智慧模式、播放控制與外觀選項 |
+
+介面測試使用隔離資料及模擬日期 2026-12-14。標準視窗為 1200 × 850，窄視窗為 880 × 660，尺寸採 WPF 邏輯單位。截圖範圍為視窗內容。測試驗證全螢幕預覽的最大化、無邊框設定，接著用 960 × 540 離屏視窗繪製並按關閉鍵。未實測實體全螢幕切換、不同 DPI 螢幕間拖曳與鍵盤快捷鍵。此次沿用 0.5.0 的插畫與動畫，未重跑該版的逐格比較。
+
+[今日](qa/v0.6.0/today.png) · [深色首頁](qa/v0.6.0/dark.png) · [桌布庫](qa/v0.6.0/gallery.png) · [深色桌布庫](qa/v0.6.0/dark-gallery.png) · [作品詳情](qa/v0.6.0/detail.png) · [行事曆](qa/v0.6.0/calendar.png) · [窄版行事曆](qa/v0.6.0/compact-calendar.png) · [效能](qa/v0.6.0/performance.png) · [設定](qa/v0.6.0/settings.png)
+
 # ChronoWall 0.5.0 驗證紀錄
 
 2026-12-14 以 Windows x64 主螢幕 1920 × 1080 進行。使用 Windows Installer 管理式解包，336 個檔案逐一比對 SHA-256，全部與發布目錄相同。未在使用者電腦安裝、升級或移除產品。

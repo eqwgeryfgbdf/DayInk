@@ -1,15 +1,25 @@
-# 時景 ChronoWall 0.5.0
+# 時景 ChronoWall 0.6.0
 
 Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的預覽版，尚未簽章。隨附 .NET 11 Windows Desktop 執行環境，核心功能可離線使用。
 
 ## 安裝與使用
 
-1. 執行 [ChronoWall-0.5.0-win-x64.msi](dist/ChronoWall-0.5.0-win-x64.msi)，安裝至目前使用者的 `%LOCALAPPDATA%\Programs\ChronoWall`。
+1. 執行 [ChronoWall-0.6.0-win-x64.msi](dist/ChronoWall-0.6.0-win-x64.msi)，安裝至目前使用者的 `%LOCALAPPDATA%\Programs\ChronoWall`。
 2. 從開始功能表開啟 ChronoWall。在「今日」選擇台灣節慶、國際日、節氣與登入啟動偏好，按「套用桌布」啟用智慧模式。首次開啟只預覽。
 3. 在「桌布庫」點選作品，可套用並固定、僅套用到今天，或加入收藏。今天限定的桌布在本機日期變動後失效。桌布庫有 49 組情境插畫動畫、一段無聲循環極光影片及一張靜態備援。
 4. 「行事曆」可點選任一天預覽智慧主題與時景日題。點「套用並固定此場景」會保留該場景構圖。若要重新每日輪替，在「今日」按「套用智慧模式」。
 5. 在「效能 → 播放模式」選擇靜止、節能 8 FPS（預設）、均衡 15 FPS 或細緻 30 FPS。可另外設定全螢幕和電池暫停。「設定」可調整顏色、縮放及智慧桌布上的文字。
 6. 關閉主視窗後常駐系統匣，雙擊圖示可喚回。暫停會保留畫面，停用會卸下桌布視窗，結束會關閉程式。需要移除時，在 Windows 設定的「已安裝的應用程式」找到 ChronoWall。
+
+## 瀏覽與預覽
+
+![淺色首頁與桌布預覽](qa/v0.6.0/today.png)
+
+- 左側依序為「今日」、「桌布庫」、「行事曆」、「效能」和「設定」。按 `Ctrl+1` 到 `Ctrl+5` 可切換頁面。下方會顯示主螢幕的播放狀態。
+- 「今日」與[作品詳情](qa/v0.6.0/detail.png)的右上角可收藏或全螢幕預覽。按 `Esc` 離開預覽。單純預覽不會變更桌布。
+- 桌布庫能依名稱、作者或標籤搜尋，也能搭配分類與收藏篩選。搜尋框內按 `Esc` 清除文字。從詳情返回時，會保留搜尋、分類和捲動位置。
+- [行事曆](qa/v0.6.0/calendar.png)在[窄視窗](qa/v0.6.0/compact-calendar.png)以圓點提示節日與節氣。選取日期後，右側會列出當天的完整名稱與桌布，下方則顯示日題。
+- 「設定 → 介面外觀」可跟隨系統，或指定淺色與深色。可先查看[深色首頁](qa/v0.6.0/dark.png)與[深色桌布庫](qa/v0.6.0/dark-gallery.png)。
 
 ## 切換水彩與幾何插畫
 
@@ -18,7 +28,7 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 - 水彩版採用 49 張預先生成的原畫，光暈、薄霧、花瓣、雨雪、水面反光和煙火由程式依主題分層繪製。原畫中的山林、建築、船和人物保持原姿。播放及換日均在本機完成，不呼叫 AI 服務。讀不到水彩圖時回到同主題的幾何版。
 - 幾何版保留原有透明圖層與動畫。兩種畫風都使用「林間微光」、無特定地標的河畔與煙花場景。10 月 10 日、2 月 28 日的桌布標題分別用「煙花映城」及「白鴿與橄欖枝」，行事曆仍顯示實際節日名稱。
 - 智慧模式的 104 個國際日依主題共用已有插畫。當國際日為當天優先事件且已開啟題字，畫面顯示該日名稱。重複使用同一張圖不增加產圖費用。
-- [設定畫面](qa/v0.5.0/settings.png) · [桌布庫](qa/v0.5.0/gallery.png) · [水彩插畫生成提示](docs/WATERCOLOR-PROMPTS.md)
+- [設定畫面](qa/v0.6.0/settings.png) · [桌布庫](qa/v0.6.0/gallery.png) · [水彩插畫生成提示](docs/WATERCOLOR-PROMPTS.md)
 
 ### 題字選用
 
@@ -47,7 +57,7 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 
 桌布庫縮圖固定顯示靜態姿態，視窗預覽最高 15 FPS。影片在動態模式使用來源幀率，靜止時優先使用封面，沒有封面時停在開頭。匯入的分層套件沿用其原始動畫設定。
 
-[節氣圖錄](qa/v0.5.0/terms.jpg) · [其他 25 款](qa/v0.5.0/occasions.jpg) · [逐格對照](qa/v0.5.0/motion.jpg) · [直向範例](qa/v0.5.0/term04-360.png) · [效能設定](qa/v0.5.0/performance.png)
+[節氣圖錄](qa/v0.5.0/terms.jpg) · [其他 25 款](qa/v0.5.0/occasions.jpg) · [逐格對照](qa/v0.5.0/motion.jpg) · [直向範例](qa/v0.5.0/term04-360.png) · [效能設定](qa/v0.6.0/performance.png)
 
 ## 每日內容
 
@@ -77,6 +87,8 @@ Windows 11 x64 主螢幕動態桌布，繁體中文介面。此為可安裝的�
 ## 建置與驗證
 
 使用 PowerShell 7、.NET SDK 11 及 WiX CLI 5.0.2。於專案根目錄執行 `./build.ps1`，可用 -Dotnet、-Wix、-Feed 指定 SDK 執行檔、WiX 執行檔及 NuGet 來源。MSI 與 SHA-256 在 dist。媒體、字型與曆表已隨原始碼附上。水彩原圖位於 assets/paintings，動效在 src/Watercolor.cs。幾何版繪圖程式位於 tools 的 Studio、Seasons、Details、Landscape 和 Parts。從專案根目錄執行 `dotnet run --project tools/Studio.csproj -c Release` 重建 assets/plates 與 assets/parts。末尾加上 `-- term04` 可只產生「雨水」。透明圖層檔名含作品編號、物件序號與座標。改動圖層邊界後請核對同一物件是否留下舊座標檔，建置時會檢查重複圖層。調整設計時同步檢查 src/Design.cs 及 src/Verses.cs。若需重建其他內容，tools/dates.py 使用香港天文台英文文字表，tools/art.py 使用 Pillow 及 imageio-ffmpeg。
+
+`ChronoWall.exe --ui <測試目錄>` 使用模擬日期與隔離資料，在螢幕外繪製五頁、測試操作並輸出截圖及 test.txt。請指定已建立的空白目錄。
 
 `ChronoWall.exe --test <測試目錄>` 使用隔離資料並短暫掛載桌布，目錄須事先放入 in.png 和 in.webp。請使用空白測試資料夾，測試輸出會覆寫同名檔案。詳細結果見 [QA 紀錄](QA.md)。
 
