@@ -13,7 +13,7 @@ global using System.Globalization;
 global using System.Diagnostics;
 global using System.Windows.Interop;
 global using Forms = System.Windows.Forms;
-namespace SeasonWisp;
+namespace DayInk;
 
 record Event(string Id,string Name,string Category,string Theme,int Priority);
 record Day(DateTime Date,string Lunar,List<Event> Events,string Season,bool Supported)

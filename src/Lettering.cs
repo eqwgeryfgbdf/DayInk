@@ -1,4 +1,4 @@
-namespace SeasonWisp;
+namespace DayInk;
 
 // Refer only to this app's unmodified open-source releases, never a synced font cache.
 static class Lettering

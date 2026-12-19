@@ -1,4 +1,4 @@
-namespace SeasonWisp;
+namespace DayInk;
 static partial class Tests
 {
     // Keep the same desktop host throughout the run. Use a fresh view per tier

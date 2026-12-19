@@ -1,4 +1,4 @@
-namespace SeasonWisp;
+namespace DayInk;
 
 // Art direction and lettering are keyed by occasion, independently of the user's calendar settings.
 record Design(string Key,string Label,string Motif,string Sky,string Paper,string Ink,string Color,string Style,string Effect,string Kicker="")

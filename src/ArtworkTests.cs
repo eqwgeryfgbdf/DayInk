@@ -1,5 +1,5 @@
 using System.Security.Cryptography;
-namespace SeasonWisp;
+namespace DayInk;
 
 static partial class Tests
 {

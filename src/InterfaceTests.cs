@@ -1,5 +1,5 @@
 using System.Windows.Automation;
-namespace SeasonWisp;
+namespace DayInk;
 
 static partial class Tests
 {
@@ -39,7 +39,7 @@ static partial class Tests
         }
         window.Show();
         try{
-            Check(window.Title=="時景 SeasonWisp"&&typeof(Shell).Assembly.GetName().Name=="SeasonWisp","traditional brand and executable");
+            Check(window.Title=="時景 DayInk"&&typeof(Shell).Assembly.GetName().Name=="DayInk","traditional brand and executable");
 
             foreach(var (name,theme,width,height) in new[]{("light","淺色",1200,850),("dark","深色",1200,850),("compact","淺色",880,660)}){
                 prefs.Theme=theme;window.Width=width;window.Height=height;
@@ -62,7 +62,7 @@ static partial class Tests
                 ("en","語言 English","Forest Light","Rain Water","Today"),
                 ("zh-Hans","Language 简体中文","林间微光","惊蛰","今天")}){
                 window.Go(4);Wait(100);Click(button);
-                Check(window.Title==(code=="en"?"SeasonWisp":"时景 SeasonWisp")&&Elements<TextBlock>().Any(t=>t.Text=="SeasonWisp"),
+                Check(window.Title==(code=="en"?"DayInk":"时景 DayInk")&&Elements<TextBlock>().Any(t=>t.Text=="DayInk"),
                     code+" window and navigation brand");
                 using(var saved=new Store(engine.Data.Root))
                     Check(saved.S.Language==code&&prefs.Language==code&&saved.S.Festivals&&saved.S.Theme=="淺色",

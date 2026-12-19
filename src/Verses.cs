@@ -1,4 +1,4 @@
-namespace SeasonWisp;
+namespace DayInk;
 static class Verses
 {
     static readonly string[] Verse=[

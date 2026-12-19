@@ -1,5 +1,5 @@
-global using static SeasonWisp.Locale;
-namespace SeasonWisp;
+global using static DayInk.Locale;
+namespace DayInk;
 
 // One UI thread owns the shell, tray and wallpaper. Keep stored keys independent of display text.
 static class Locale

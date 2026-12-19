@@ -1,3 +1,7 @@
+# DayInk 時景 0.8.0 驗證紀錄
+
+發布目錄的 [145 項檢查](qa/v0.8.0/interface-tests.txt)全部通過，涵蓋三語介面、SeasonWisp 與 ChronoWall 資料移轉和場景套件。管理式解包後的 336 個檔案與發布目錄 SHA-256 相符。未簽章，未實測安裝、原機升級或桌布掛載。
+
 # SeasonWisp 時景 0.7.1 驗證紀錄
 
 2026-12-14 使用 Windows Installer 管理式解包，336 個檔案的 SHA-256 均與發布目錄相符。解包版的 [141 項檢查](qa/v0.7.1/interface-tests.txt)全部通過。

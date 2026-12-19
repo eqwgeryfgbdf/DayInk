@@ -1,16 +1,16 @@
 using System.Threading;
 using Microsoft.Win32;
-namespace SeasonWisp;
+namespace DayInk;
 
 static class Program
 {
-    const string Signal=@"Local\SeasonWisp.";
+    const string Signal=@"Local\DayInk.";
     [STAThread] public static int Main(string[] args){
         if(args.Contains("--quit")){
             if(args.Contains("--uninstall")){
                 using var run=Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run",true);
-                if(run?.GetValue("SeasonWisp") is string value&&value==$"\"{Environment.ProcessPath}\" --tray")
-                    run.DeleteValue("SeasonWisp",false);
+                if(run?.GetValue("DayInk") is string value&&value==$"\"{Environment.ProcessPath}\" --tray")
+                    run.DeleteValue("DayInk",false);
             }
             if(EventWaitHandle.TryOpenExisting(Signal+"quit",out var ev)){
                 ev.Set();ev.Dispose();
@@ -41,7 +41,7 @@ static class Program
             if(!args.Contains("--tray")||store.S.First)engine.Open();
             int result=app.Run();a.Unregister(null);b.Unregister(null);return result;
         }catch(Exception e){
-            MessageBox.Show(T("無法啟動時景。請確認本機資料目錄可寫入。")+"\n"+e.GetType().Name,"SeasonWisp");return 1;
+            MessageBox.Show(T("無法啟動時景。請確認本機資料目錄可寫入。")+"\n"+e.GetType().Name,"DayInk");return 1;
         }
     }
 }
@@ -75,7 +75,7 @@ sealed class Engine:IDisposable
         Data=store;Locale.Use(S.Language);now=clock??(()=>DateTime.Now);simulate=clock!=null;
         power=new(refresh=>{if(refresh)Detach();Update();});
         if(simulate)return;
-        if(S.Startup&&Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run","SeasonWisp",null)==null){
+        if(S.Startup&&Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run","DayInk",null)==null){
             // An MSI upgrade removes the previous Run entry before the new app starts.
             if(store.Migrated)Startup(true);
             else{S.Startup=false;store.Save();}
@@ -110,7 +110,7 @@ sealed class Engine:IDisposable
         timer.Tick+=(_,_)=>Update();
         timer.Start();Update();
     }
-    internal static string TrayTitle=>Locale.English?"SeasonWisp":T("時景")+" SeasonWisp";
+    internal static string TrayTitle=>Locale.English?"DayInk":T("時景")+" DayInk";
     public void ChangeLanguage(string code){
         Locale.Use(code);
         S.Language=Locale.Codes[Locale.Index];
@@ -128,8 +128,8 @@ sealed class Engine:IDisposable
     public void Startup(bool enabled){
         if(!simulate){
             using var key=Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
-            if(enabled)key.SetValue("SeasonWisp",$"\"{Environment.ProcessPath}\" --tray");
-            else key.DeleteValue("SeasonWisp",false);
+            if(enabled)key.SetValue("DayInk",$"\"{Environment.ProcessPath}\" --tray");
+            else key.DeleteValue("DayInk",false);
         }
         S.Startup=enabled;Data.Save();
     }

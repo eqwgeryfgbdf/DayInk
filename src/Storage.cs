@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
-namespace SeasonWisp;
+namespace DayInk;
 
 sealed class Store:IDisposable
 {
@@ -20,16 +20,17 @@ sealed class Store:IDisposable
 
     // Build a complete, independent profile before publishing it. Never edit the previous installation.
     public static Store OpenProfile(string local){
-        string root=Path.Combine(local,"SeasonWisp");
-        string old=Path.Combine(local,"ChronoWall");
-        string database=Path.Combine(old,"data","chronowall.db");
+        string root=Path.Combine(local,"DayInk");
+        string old=Path.Combine(local,"SeasonWisp");
+        if(!File.Exists(Path.Combine(old,"data","seasonwisp.db")))old=Path.Combine(local,"ChronoWall");
+        string database=Path.Combine(old,"data",Path.GetFileName(old).ToLowerInvariant()+".db");
         if(Directory.Exists(root)||!File.Exists(database))return new Store(root);
 
-        string stage=Path.Combine(local,"SeasonWisp-migration-"+Guid.NewGuid().ToString("N"));
+        string stage=Path.Combine(local,"DayInk-migration-"+Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(stage);
         try{
             using(var input=File.Open(database,FileMode.Open,FileAccess.Read,FileShare.None)){
-                string copy=Path.Combine(stage,"data","seasonwisp.db");
+                string copy=Path.Combine(stage,"data","dayink.db");
                 Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
                 using(var output=File.Create(copy))input.CopyTo(output);
                 foreach(string suffix in new[]{"-wal","-journal"})
@@ -83,7 +84,7 @@ sealed class Store:IDisposable
         if(File.Exists(config))try{S=JsonSerializer.Deserialize<Settings>(File.ReadAllText(config))??new();}catch{Log("settings.reset");}
         if(S.Fps!=15)S.Fps=30;
         S.Disabled??=new();S.Scheduled??=new();
-        if(sqlite3_open16(Path.Combine(root,"data","seasonwisp.db"),out db)!=0)throw new IOException("無法開啟本機資料庫");
+        if(sqlite3_open16(Path.Combine(root,"data","dayink.db"),out db)!=0)throw new IOException("無法開啟本機資料庫");
         Query("CREATE TABLE IF NOT EXISTS library(id TEXT PRIMARY KEY, json TEXT NOT NULL)");
         Query("CREATE TABLE IF NOT EXISTS favorites(id TEXT PRIMARY KEY)");
         foreach(var row in Query("SELECT json FROM library ORDER BY rowid")){
@@ -184,7 +185,7 @@ static class MediaFiles
         try{
             string ext=Path.GetExtension(source).ToLowerInvariant();
             Scene item;
-            if(ext is ".seasonwisp" or ".chronowall")item=Package(source,folder,id);
+            if(ext is ".dayink" or ".seasonwisp" or ".chronowall")item=Package(source,folder,id);
             else{
                 Require(Images.Contains(ext)||ext==".mp4");
                 string path=Path.Combine(folder,"media"+ext);

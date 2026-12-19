@@ -1,4 +1,4 @@
-namespace SeasonWisp;
+namespace DayInk;
 
 sealed class SceneView:FrameworkElement,IDisposable
 {

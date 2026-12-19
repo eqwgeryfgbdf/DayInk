@@ -1,5 +1,5 @@
 using static System.Math;
-namespace SeasonWisp;
+namespace DayInk;
 
 partial class Studio
 {

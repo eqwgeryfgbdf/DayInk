@@ -1,6 +1,6 @@
 using System.IO;
 using static System.Math;
-namespace SeasonWisp;
+namespace DayInk;
 partial class Studio
 {
     // Render independently moving objects once, with two logical pixels of bleed.

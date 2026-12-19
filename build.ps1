@@ -19,29 +19,29 @@ foreach($font in 'SourceHanSansTC-Bold.otf','SourceHanSerifTC-Regular.otf','LXGW
   if(!(Test-Path -LiteralPath "assets/fonts/$font" -PathType Leaf)){throw "Missing font asset $font"}
 }
 New-Item -ItemType Directory dist -Force | Out-Null
-& $Dotnet publish src\SeasonWisp.csproj -c Release -o .build\SeasonWisp\publish @extra
+& $Dotnet publish src\DayInk.csproj -c Release -o .build\DayInk\publish @extra
 if($LASTEXITCODE){throw 'Publish failed'}
 foreach($name in 'fonts','paintings'){
   $assets=Get-ChildItem "assets/$name" -File
-  $published=Get-ChildItem ".build/SeasonWisp/publish/$name" -File
+  $published=Get-ChildItem ".build/DayInk/publish/$name" -File
   if(Compare-Object $assets.Name $published.Name){throw "Check published $name for stale files"}
 }
 $runtime=Get-ChildItem "$env:NUGET_PACKAGES\microsoft.netcore.app.runtime.win-x64" -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-Get-Content -LiteralPath "$($runtime.FullName)\LICENSE.TXT","$($runtime.FullName)\THIRD-PARTY-NOTICES.TXT","$env:NUGET_PACKAGES\microsoft.windowsdesktop.app.runtime.win-x64\$($runtime.Name)\LICENSE" | Set-Content -LiteralPath .build\SeasonWisp\publish\Runtime-Licenses.txt -Encoding utf8
-$msi="dist\SeasonWisp-0.7.1-win-x64.msi"
+Get-Content -LiteralPath "$($runtime.FullName)\LICENSE.TXT","$($runtime.FullName)\THIRD-PARTY-NOTICES.TXT","$env:NUGET_PACKAGES\microsoft.windowsdesktop.app.runtime.win-x64\$($runtime.Name)\LICENSE" | Set-Content -LiteralPath .build\DayInk\publish\Runtime-Licenses.txt -Encoding utf8
+$msi="dist\DayInk-0.8.0-win-x64.msi"
 $include='<Include xmlns="http://wixtoolset.org/schemas/v4/wxs">'
 $files=@($include)
-foreach($file in Get-ChildItem .build\SeasonWisp\publish -File | Where-Object Name -ne 'SeasonWisp.exe'){
+foreach($file in Get-ChildItem .build\DayInk\publish -File | Where-Object Name -ne 'DayInk.exe'){
   $files+='<File Source="'+$file.FullName+'"/>'
 }
 $files+='</Include>'
 $files | Set-Content .build\Runtime.wxi -Encoding utf8
 $locales=@($include)
 $refs=@('<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"><Fragment><ComponentGroup Id="Locales">')
-foreach($folder in Get-ChildItem .build\SeasonWisp\publish -Directory){
+foreach($folder in Get-ChildItem .build\DayInk\publish -Directory){
   $id='Locale'+$folder.Name.Replace('-','')
-  $key=[guid]::new([byte[]]([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes("SeasonWisp-"+$id))[0..15]))
-  $locales+='<Directory Name="'+$folder.Name+'" Id="D'+$id+'"><Component Id="'+$id+'" Guid="'+$key+'" Bitness="always64"><RegistryValue Root="HKCU" Key="Software\EMO Lab\SeasonWisp" Name="'+$id+'" Value="1" Type="integer" KeyPath="yes"/>'
+  $key=[guid]::new([byte[]]([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes("DayInk-"+$id))[0..15]))
+  $locales+='<Directory Name="'+$folder.Name+'" Id="D'+$id+'"><Component Id="'+$id+'" Guid="'+$key+'" Bitness="always64"><RegistryValue Root="HKCU" Key="Software\EMO Lab\DayInk" Name="'+$id+'" Value="1" Type="integer" KeyPath="yes"/>'
   foreach($entry in Get-ChildItem $folder.FullName -File){$locales+='<File Source="'+$entry.FullName+'"/>'}
   $locales+='<RemoveFolder Id="Remove'+$id+'" On="uninstall"/></Component></Directory>'
   $refs+='<ComponentRef Id="'+$id+'"/>'

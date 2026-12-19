@@ -4,11 +4,11 @@
     <TargetFramework>net11.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>SeasonWisp</AssemblyName>
-    <Version>0.7.1</Version>
+    <AssemblyName>DayInk</AssemblyName>
+    <Version>0.8.0</Version>
     <Company>EMO Lab</Company>
-    <Product>SeasonWisp</Product>
-    <AssemblyTitle>SeasonWisp</AssemblyTitle>
+    <Product>DayInk</Product>
+    <AssemblyTitle>DayInk</AssemblyTitle>
     <ApplicationIcon>../assets/app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

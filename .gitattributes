@@ -1,5 +1,5 @@
 * text=auto eol=lf
-*.seasonwisp binary
+*.dayink binary
 *.png binary
 *.jpg binary
 *.ico binary
@@ -7,3 +7,4 @@
 *.otf binary
 *.ttf binary
 assets/fonts/*.txt -text
+*.seasonwisp binary

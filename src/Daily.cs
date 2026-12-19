@@ -1,4 +1,4 @@
-namespace SeasonWisp;
+namespace DayInk;
 static class Daily
 {
     static readonly string[][][] Entries=Locale.Codes.Select(code=>{

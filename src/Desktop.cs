@@ -1,5 +1,5 @@
 using System.Text;
-namespace SeasonWisp;
+namespace DayInk;
 sealed class Desktop:IDisposable
 {
     [StructLayout(LayoutKind.Sequential)]struct Box{public int Left,Top,Right,Bottom;}
@@ -73,12 +73,12 @@ sealed class Desktop:IDisposable
         var pos=new XY();
         if(!ScreenToClient(parent,ref pos))throw new InvalidOperationException("coordinates");
         int w=GetSystemMetrics(0),height=GetSystemMetrics(1);
-        container=CreateWindowEx(raised?0x080800a0:0x080000a0,"Static","SeasonWisp",0x4e000000,pos.X,pos.Y,w,height,parent,0,0,0);
+        container=CreateWindowEx(raised?0x080800a0:0x080000a0,"Static","DayInk",0x4e000000,pos.X,pos.Y,w,height,parent,0,0,0);
         if(container==0)throw new InvalidOperationException($"container {Marshal.GetLastWin32Error()}");
         try{
             var h=container;
             if(raised&&!SetLayeredWindowAttributes(h,0,255,2))throw new InvalidOperationException($"layer {Marshal.GetLastWin32Error()}");
-            shell=new HwndSource(new HwndSourceParameters("SeasonWisp.Desktop",w,height){
+            shell=new HwndSource(new HwndSourceParameters("DayInk.Desktop",w,height){
                 ParentWindow=h,WindowStyle=0x5c000000,ExtendedWindowStyle=0x080000a0,PositionX=0,PositionY=0
             });
             shell.AddHook(HitTest);
@@ -103,7 +103,7 @@ sealed class Desktop:IDisposable
     }
     public sealed class Power:IDisposable
     {
-        readonly HwndSource sink=new(new HwndSourceParameters("SeasonWisp.Events",0,0){WindowStyle=0,ExtendedWindowStyle=128});
+        readonly HwndSource sink=new(new HwndSourceParameters("DayInk.Events",0,0){WindowStyle=0,ExtendedWindowStyle=128});
         readonly nint notification;
         readonly Action<bool> changed;
         bool asleep,off;
