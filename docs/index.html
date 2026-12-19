@@ -2,45 +2,262 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DayInk 時景｜隨節氣更換的 Windows 動態桌布</title>
-<meta name="description" content="讓 49 款插畫跟著節氣與節日輪替。DayInk 時景為 Windows 11 主螢幕帶來水彩與幾何動態桌布，可離線使用。">
-<meta property="og:image" content="https://eqwgeryfgbdf.github.io/DayInk/images/term04.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DayInk 時景｜讓桌面，隨時間流動</title>
+<meta name="description" content="DayInk 時景是 Windows 11 的動態桌布。49 款水彩插畫依節氣、節日與日期自動換景，雨絲、雪花與燈火在桌面圖示後方流動，全程離線。">
+<meta name="theme-color" content="#163f39">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DayInk 時景｜讓桌面，隨時間流動">
+<meta property="og:description" content="49 款水彩插畫依節氣與節日自動換景的 Windows 11 動態桌布。">
+<meta property="og:image" content="https://eqwgeryfgbdf.github.io/DayInk/images/term04.webp">
 <link rel="icon" href="app.ico">
+<link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="almanac.js"></script>
+<script>(function(h){h.classList.add('js');try{if(sessionStorage.getItem('dayink-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('no-intro');}catch(e){h.classList.add('no-intro');}})(document.documentElement);</script>
 </head>
 <body>
-<header><nav><a class="brand" href="./"><b>景</b> DayInk <span>時景</span></a><a href="#features">功能</a><a href="#start">安裝指南</a><a href="https://github.com/eqwgeryfgbdf/DayInk">GitHub ↗</a></nav></header>
-<main>
-<section class="hero" aria-label="四季桌布預覽">
-<img id="art" fetchpriority="high" src="images/term04.jpg" alt="雨水，湖畔的朱紅紙傘">
-<div class="wrap">
-<div class="copy"><div class="eyebrow">WINDOWS 11　／　動態桌布</div>
-<h1>把四季，<br>留在桌面上。</h1>
-<p>從雨水的紙傘到小寒的紅梅，<br>49 款插畫隨節氣與節日自動換景。</p>
-<a class="cta" href="https://github.com/eqwgeryfgbdf/DayInk/releases/download/v0.8.0/DayInk-0.8.0-win-x64.msi"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg>下載 DayInk <span>↓</span></a>
-<small>v0.8.0 預覽版 · x64 MSI · 尚未簽章</small></div>
-<div class="chooser" role="group" aria-label="切換節氣原畫">
-<button aria-pressed="true" data-alt="湖畔的朱紅紙傘"><img src="images/term04.jpg" alt="">雨水</button>
-<button aria-pressed="false" data-alt="荷塘裡的粉荷"><img src="images/term09.jpg" alt="">立夏</button>
-<button aria-pressed="false" data-alt="落日下的河灣"><img src="images/term18.jpg" alt="">秋分</button>
-<button aria-pressed="false" data-alt="雪中的紅梅"><img src="images/term01.jpg" alt="">小寒</button>
-</div>
-</div></section>
-<section id="features" class="split"><div><div class="eyebrow">DAYINK　／　時景</div><h2>今天，想看哪一景？</h2>
-<h3>先翻月曆，再選風景</h3><p>點選日期預覽當天的桌布。喜歡的畫面可以只留一天，也能固定在主螢幕上。</p>
-<h3>讓畫裡的雨落下來</h3><p>在水彩和幾何插畫間切換，看雨絲、薄霧和水面光影緩緩流動。也能匯入自己的相片或影片。</p>
-<h3>離線播放，隨時暫停</h3><p>預設 8 FPS，可改為靜止、15 或 30 FPS。使用電池或開啟全螢幕時，能自動暫停。</p></div>
-<img src="images/calendar.png" loading="lazy" alt="DayInk 繁體中文行事曆實際畫面"></section>
-<section id="start"><div class="split"><div><div class="eyebrow">GET STARTED</div><h2>讓桌面開始換季</h2><a href="https://github.com/eqwgeryfgbdf/DayInk/releases/tag/v0.8.0">取得安裝檔與 SHA-256 校驗檔 ↗</a></div>
-<ol><li>使用 Windows 11 x64。預覽版尚未簽章，請核對下載來源與校驗值。升級前先從系統匣結束舊版。</li><li>執行 MSI，從開始功能表開啟 DayInk。第一次開啟只會預覽。</li><li>在「今日」勾選喜歡的節慶或節氣，按「套用桌布」。按 Ctrl + 5 可切換繁中、簡中與英文。</li></ol></div></section>
-</main><footer>DayInk 時景　© EMO Lab <a href="https://github.com/eqwgeryfgbdf/DayInk/issues">回報問題 ↗</a></footer>
-<script>
-const art=document.getElementById('art'), buttons=document.querySelectorAll('.chooser button');
-for(const button of buttons) button.onclick=()=>{
-  art.src=button.querySelector('img').src;
-  art.alt=button.textContent+'，'+button.dataset.alt;
-  for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
-};
-</script>
-</body></html>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<div class="intro" aria-hidden="true"><span class="intro-seal">景</span></div>
+
+<header class="site-header">
+  <nav class="nav" aria-label="主要導覽">
+    <a class="brand" href="./" aria-label="DayInk 時景 首頁"><b class="seal">景</b><span class="brand-en">DayInk</span><span class="brand-zh">時景</span></a>
+    <div class="nav-links">
+      <a href="#seasons">四季</a><a href="#styles">畫風</a><a href="#motion">動態</a><a href="#festivals">節日</a><a href="#install">安裝</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/eqwgeryfgbdf/DayInk/releases/download/v0.8.0/DayInk-0.8.0-win-x64.msi">下載</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- 1. 今日之景 -->
+<section class="hero" id="hero" data-tone="light" aria-labelledby="hero-title">
+  <div class="hero-art">
+    <img id="hero-img" class="kenburns" alt="" fetchpriority="high" decoding="async" sizes="100vw">
+    <script>window.DayInkHero=(function(){var a=window.ALMANAC,img=document.getElementById('hero-img'),d=new Date(),k=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),t=0,i;if(a&&d.getFullYear()>=2026&&d.getFullYear()<=2035){for(i=0;i<a.terms.length&&a.terms[i][0]<=k;i++)t=a.terms[i][1];}if(!t)t=d.getMonth()*2+1+(d.getDate()>=20?1:0);var p=[1,1,3,4,4,4,7,7,9,9,9,12,12,14,15,15,15,18,18,20,20,20,23,24][t-1],key='term'+(p<10?'0':'')+p;img.srcset='images/'+key+'-640.webp 640w, images/'+key+'.webp 1600w';img.src='images/'+key+'.webp';return{date:d,term:t,key:key};})();</script>
+    <noscript><img src="images/term04.webp" alt=""></noscript>
+    <canvas class="weather" id="hero-weather" aria-hidden="true"></canvas>
+    <div class="hero-wash"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">WINDOWS 11 動態桌布　·　v0.8.0</p>
+      <h1 id="hero-title" class="display ink-in">讓桌面，<br>隨時間流動。</h1>
+      <p class="lede reveal">49 款水彩插畫依節氣、節日與日期自動換景。雨絲、雪花與燈火在桌面圖示後方緩緩流動，全程離線。</p>
+      <div class="actions reveal">
+        <a class="btn btn-primary" href="https://github.com/eqwgeryfgbdf/DayInk/releases/download/v0.8.0/DayInk-0.8.0-win-x64.msi">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg>下載 DayInk
+        </a>
+        <a class="btn btn-ghost" href="#seasons">看四季如何換景</a>
+      </div>
+      <p class="fineprint reveal">Windows 11 x64 · MSI 預覽版 · 尚未簽章</p>
+    </div>
+
+    <aside class="today reveal" aria-label="今日之景">
+      <div class="today-col">
+        <span class="today-label">今日之景</span>
+        <strong class="today-term kai" id="today-term">雨水</strong>
+      </div>
+      <div class="today-body">
+        <p class="today-date" id="today-date"></p>
+        <p class="today-lunar" id="today-lunar"></p>
+        <p class="today-topic" id="today-topic"></p>
+        <p class="today-note" id="today-note">依你的裝置日期推算，與 App 的智慧模式相同。</p>
+      </div>
+    </aside>
+  </div>
+  <a class="scroll-cue" href="#numbers" aria-label="往下捲動"><span></span></a>
+</section>
+
+<!-- 2. 數字帶 -->
+<section class="numbers" id="numbers" aria-label="DayInk 概覽">
+  <div class="marquee" aria-hidden="true"><div class="marquee-track kai">小寒　大寒　立春　雨水　驚蟄　春分　清明　穀雨　立夏　小滿　芒種　夏至　小暑　大暑　立秋　處暑　白露　秋分　寒露　霜降　立冬　小雪　大雪　冬至　</div></div>
+  <ul class="stats">
+    <li class="reveal"><b class="num" data-count="24">24</b><span>二十四節氣</span></li>
+    <li class="reveal"><b class="num" data-count="49">49</b><span>款內建插畫</span></li>
+    <li class="reveal"><b class="num" data-count="104">104</b><span>個國際日排程</span></li>
+    <li class="reveal"><b class="num" data-count="3">3</b><span>種介面語言</span></li>
+    <li class="reveal"><b class="num">0</b><span>需要的網路連線</span></li>
+  </ul>
+</section>
+
+<!-- 3. 一年四季 -->
+<section class="seasons" id="seasons" aria-labelledby="seasons-title">
+  <div class="seasons-sticky">
+    <div class="seasons-head">
+      <div class="head-copy">
+        <p class="eyebrow">一年四季</p>
+        <h2 id="seasons-title" class="h2">往下捲動，<br>看桌面換季。</h2>
+      </div>
+      <div class="season-tabs" role="tablist" aria-label="選擇季節">
+        <button role="tab" data-season="0" aria-selected="true"><span class="kai">春</span><i></i></button>
+        <button role="tab" data-season="1" aria-selected="false"><span class="kai">夏</span><i></i></button>
+        <button role="tab" data-season="2" aria-selected="false"><span class="kai">秋</span><i></i></button>
+        <button role="tab" data-season="3" aria-selected="false"><span class="kai">冬</span><i></i></button>
+      </div>
+    </div>
+
+    <div class="season-text" aria-live="polite">
+      <p class="season-big kai" id="season-big" aria-hidden="true">春</p>
+      <p class="term-count" aria-hidden="true"><b id="term-no">01</b><span>/ 12</span></p>
+      <ol class="term-list" id="term-list"></ol>
+      <p class="term-desc" id="term-desc"></p>
+    </div>
+
+    <figure class="monitor" id="monitor">
+      <div class="screen">
+        <img class="layer layer-a is-front" alt="" decoding="async">
+        <img class="layer layer-b" alt="" decoding="async">
+        <canvas class="weather" id="season-weather" aria-hidden="true"></canvas>
+        <div class="desk-icons" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="taskbar" aria-hidden="true"><span class="tb-start"></span><span></span><span></span><span></span><span class="tb-clock" id="tb-clock">12:00</span></div>
+      </div>
+      <div class="stand" aria-hidden="true"></div>
+      <figcaption class="sr-only" id="monitor-caption"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. 畫風雙生 -->
+<section class="styles section" id="styles" aria-labelledby="styles-title">
+  <div class="container split">
+    <div class="copy">
+      <p class="eyebrow reveal">畫風雙生</p>
+      <h2 id="styles-title" class="h2 ink-in">同一場雨，<br>兩種筆觸。</h2>
+      <p class="reveal">水彩版用 49 張原畫，光暈、薄霧和雨絲由程式分層疊上，山林與人物保持原姿。幾何版保留透明圖層動畫，線條俐落。</p>
+      <p class="reveal">在「設定」或作品詳情一鍵切換，全部內建作品同步更換。匯入的相片、影片不受影響。</p>
+      <p class="hint reveal">拖曳中間的分隔線，或用方向鍵比較。</p>
+    </div>
+    <div class="compare reveal" id="compare" style="--pos:55%">
+      <img src="images/term04-geometric.webp" alt="雨水的幾何插畫版本：扁平的橘色紙傘與遠山" loading="lazy" decoding="async">
+      <div class="compare-top"><img src="images/term04.webp" alt="雨水的水彩插畫版本：湖畔石階上的朱紅紙傘" loading="lazy" decoding="async"></div>
+      <span class="compare-tag tag-left">水彩</span><span class="compare-tag tag-right">幾何</span>
+      <span class="compare-handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="55" aria-label="水彩與幾何對照位置">
+    </div>
+  </div>
+</section>
+
+<!-- 5. 動態程度 -->
+<section class="motion section" id="motion" aria-labelledby="motion-title">
+  <div class="container split reverse">
+    <div class="copy">
+      <p class="eyebrow reveal">播放模式</p>
+      <h2 id="motion-title" class="h2 ink-in">動多少，<br>由你決定。</h2>
+      <p class="reveal">四個級別使用同一張底圖，只改變動作的多寡。使用電池或開啟全螢幕程式時，可自動暫停。</p>
+      <div class="fps-control reveal" role="radiogroup" aria-label="播放模式">
+        <label><input type="radio" name="fps" value="0"><span>靜止</span></label>
+        <label><input type="radio" name="fps" value="8" checked><span>節能 8</span></label>
+        <label><input type="radio" name="fps" value="15"><span>均衡 15</span></label>
+        <label><input type="radio" name="fps" value="30"><span>細緻 30</span></label>
+      </div>
+      <p class="fps-desc reveal" id="fps-desc" aria-live="polite">疏雨和水紋持續變化。</p>
+    </div>
+    <figure class="fps-stage reveal" id="fps-stage">
+      <img src="images/term04.webp" srcset="images/term04-640.webp 640w, images/term04.webp 1600w" sizes="(max-width: 860px) 92vw, 55vw" alt="雨水：湖畔石階上的朱紅紙傘" loading="lazy" decoding="async">
+      <canvas class="weather" id="fps-weather" aria-hidden="true"></canvas>
+      <figcaption class="fps-meter"><b id="fps-value">8</b> FPS<span id="fps-mode">節能</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. 節日之景 -->
+<section class="festivals" id="festivals" aria-labelledby="festivals-title">
+  <canvas class="weather" id="night-weather" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="festivals-head">
+      <p class="eyebrow reveal">節日之景</p>
+      <h2 id="festivals-title" class="h2 ink-in">到了那一天，<br>桌面自己點燈。</h2>
+      <p class="reveal">春節、元宵、端午、中秋等傳統節日依農曆推算，與節氣、國際日一起排進行事曆。同一天有多個節日時，依優先順序選出一幅。</p>
+    </div>
+    <ul class="cards">
+      <li class="card reveal" data-tilt>
+        <div class="card-art"><img src="images/festival-640.webp" srcset="images/festival-640.webp 640w, images/festival.webp 1600w" sizes="(max-width: 860px) 92vw, 25vw" alt="燈火迎春：紅燈籠與梅花下的屋簷" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-kicker">新 春</span><h3 class="kai">燈火迎春</h3><p>除夕與春節</p></div>
+      </li>
+      <li class="card reveal" data-tilt>
+        <div class="card-art"><img src="images/dragon-640.webp" srcset="images/dragon-640.webp 640w, images/dragon.webp 1600w" sizes="(max-width: 860px) 92vw, 25vw" alt="端午競渡：浪花中的龍舟" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-kicker">端 陽</span><h3 class="kai">端午競渡</h3><p>農曆五月初五</p></div>
+      </li>
+      <li class="card reveal" data-tilt>
+        <div class="card-art"><img src="images/moon-640.webp" srcset="images/moon-640.webp 640w, images/moon.webp 1600w" sizes="(max-width: 860px) 92vw, 25vw" alt="月滿山河：桂花樹下望月的兩隻白兔" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-kicker">MID-AUTUMN</span><h3 class="kai">月滿山河</h3><p>農曆八月十五</p></div>
+      </li>
+      <li class="card reveal" data-tilt>
+        <div class="card-art"><img src="images/fireworks-640.webp" srcset="images/fireworks-640.webp 640w, images/fireworks.webp 1600w" sizes="(max-width: 860px) 92vw, 25vw" alt="煙花映城：水岸小鎮上空的煙火" loading="lazy" decoding="async"></div>
+        <div class="card-body"><span class="card-kicker">插畫主題</span><h3 class="kai">煙花映城</h3><p>水岸夜色與煙火</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. 每天，自己換好 -->
+<section class="daily section" id="daily" aria-labelledby="daily-title">
+  <div class="container split">
+    <div class="copy">
+      <p class="eyebrow reveal">智慧模式</p>
+      <h2 id="daily-title" class="h2 ink-in">每天，<br>自己換好。</h2>
+      <ul class="features">
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><h3>先翻月曆，再選風景</h3><p>點選任一天，預覽當天的節日、節氣與桌布。</p></div></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><div><h3>固定，或只留今天</h3><p>喜歡的作品可固定在主螢幕；只套用今天的，午夜後回到智慧選圖。</p></div></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M6 10v4"/></svg><div><h3>不打擾工作與遊戲</h3><p>使用電池或開啟全螢幕時自動暫停，關閉視窗後常駐系統匣。</p></div></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><div><h3>三語即時切換</h3><p>繁體中文、简体中文與 English，節日、日題與桌布題字一起換。</p></div></li>
+        <li class="reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><div><h3>舊版資料自動移轉</h3><p>從 SeasonWisp 或 ChronoWall 升級，桌布庫、排程與收藏都會保留。</p></div></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure class="window shot-main" data-speed="-0.06">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="images/calendar.webp" alt="DayInk 行事曆：月曆上標示每天的節日與節氣，右側預覽所選日期的桌布" loading="lazy" decoding="async">
+      </figure>
+      <figure class="window shot-float" data-speed="0.1">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="images/today.webp" alt="DayInk 今日頁：顯示今天的桌布預覽與節慶選項" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 安裝 -->
+<section class="install section" id="install" aria-labelledby="install-title">
+  <div class="container split">
+    <div class="copy">
+      <p class="eyebrow reveal">開始使用</p>
+      <h2 id="install-title" class="h2 ink-in">三步，<br>開始換季。</h2>
+      <div class="download reveal">
+        <a class="btn btn-primary btn-lg" href="https://github.com/eqwgeryfgbdf/DayInk/releases/download/v0.8.0/DayInk-0.8.0-win-x64.msi">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg>DayInk-0.8.0-win-x64.msi
+        </a>
+        <a class="link" href="https://github.com/eqwgeryfgbdf/DayInk/releases/tag/v0.8.0">取得 SHA-256 校驗檔與版本說明 ↗</a>
+        <p class="fineprint">Windows 11 x64 · 隨附 .NET 執行環境 · 預覽版尚未簽章，請核對下載來源與校驗值。</p>
+      </div>
+    </div>
+    <div class="steps-wrap">
+      <svg class="steps-line" viewBox="0 0 20 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 0 C 16 100, 4 200, 10 300 S 16 500, 10 600"/></svg>
+      <ol class="steps">
+        <li class="reveal"><span class="step-no kai">一</span><div><h3>下載並安裝</h3><p>執行 MSI，程式安裝到目前使用者的資料夾。升級前先從系統匣結束舊版。</p></div></li>
+        <li class="reveal"><span class="step-no kai">二</span><div><h3>選擇想看的日子</h3><p>從開始功能表開啟 DayInk。在「今日」勾選常見節慶、國際日或二十四節氣，第一次開啟只會預覽。</p></div></li>
+        <li class="reveal"><span class="step-no kai">三</span><div><h3>套用桌布</h3><p>按「套用桌布」啟用智慧模式，之後每天自動換景。按 Ctrl + 5 可切換語言。</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="brand" href="./" aria-label="DayInk 時景 首頁"><b class="seal">景</b><span class="brand-en">DayInk</span><span class="brand-zh">時景</span></a>
+    <p class="footer-note">插畫為 DayInk 內建水彩原畫。標題字型：思源宋體、霞鶩文楷，依 <a href="fonts/Serif-LICENSE.txt">SIL OFL 1.1</a> 授權（<a href="fonts/WenKai-OFL.txt">文楷授權</a>）。</p>
+    <div class="footer-links"><a href="https://github.com/eqwgeryfgbdf/DayInk">GitHub ↗</a><a href="https://github.com/eqwgeryfgbdf/DayInk/issues">回報問題 ↗</a><span>© EMO Lab</span></div>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
