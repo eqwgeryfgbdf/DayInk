@@ -428,8 +428,9 @@ function showStep(i) {
 }
 
 function swapTo(k) {
-  if (k === shownKey) return;
+  // 動畫進行中一律記下最新請求，包含捲回目前顯示的那張
   if (busy) { pendingKey = k; return; }
+  if (k === shownKey) return;
   busy = true;
   const front = layers.find(l => l.classList.contains('is-front'));
   const back = layers.find(l => l !== front);
