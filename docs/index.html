@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DayInk 時景｜隨節氣更換的 Windows 動態桌布</title>
+<meta name="description" content="讓 49 款插畫跟著節氣與節日輪替。DayInk 時景為 Windows 11 主螢幕帶來水彩與幾何動態桌布，可離線使用。">
+<meta property="og:image" content="https://eqwgeryfgbdf.github.io/DayInk/images/term04.jpg">
+<link rel="icon" href="app.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav><a class="brand" href="./"><b>景</b> DayInk <span>時景</span></a><a href="#features">功能</a><a href="#start">安裝指南</a><a href="https://github.com/eqwgeryfgbdf/DayInk">GitHub ↗</a></nav></header>
+<main>
+<section class="hero" aria-label="四季桌布預覽">
+<img id="art" fetchpriority="high" src="images/term04.jpg" alt="雨水，湖畔的朱紅紙傘">
+<div class="wrap">
+<div class="copy"><div class="eyebrow">WINDOWS 11　／　動態桌布</div>
+<h1>把四季，<br>留在桌面上。</h1>
+<p>從雨水的紙傘到小寒的紅梅，<br>49 款插畫隨節氣與節日自動換景。</p>
+<a class="cta" href="https://github.com/eqwgeryfgbdf/DayInk/releases/download/v0.8.0/DayInk-0.8.0-win-x64.msi"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zm10 0h8v8h-8zM0 10h8v8H0zm10 0h8v8h-8z"/></svg>下載 DayInk <span>↓</span></a>
+<small>v0.8.0 預覽版 · x64 MSI · 尚未簽章</small></div>
+<div class="chooser" role="group" aria-label="切換節氣原畫">
+<button aria-pressed="true" data-alt="湖畔的朱紅紙傘"><img src="images/term04.jpg" alt="">雨水</button>
+<button aria-pressed="false" data-alt="荷塘裡的粉荷"><img src="images/term09.jpg" alt="">立夏</button>
+<button aria-pressed="false" data-alt="落日下的河灣"><img src="images/term18.jpg" alt="">秋分</button>
+<button aria-pressed="false" data-alt="雪中的紅梅"><img src="images/term01.jpg" alt="">小寒</button>
+</div>
+</div></section>
+<section id="features" class="split"><div><div class="eyebrow">DAYINK　／　時景</div><h2>今天，想看哪一景？</h2>
+<h3>先翻月曆，再選風景</h3><p>點選日期預覽當天的桌布。喜歡的畫面可以只留一天，也能固定在主螢幕上。</p>
+<h3>讓畫裡的雨落下來</h3><p>在水彩和幾何插畫間切換，看雨絲、薄霧和水面光影緩緩流動。也能匯入自己的相片或影片。</p>
+<h3>離線播放，隨時暫停</h3><p>預設 8 FPS，可改為靜止、15 或 30 FPS。使用電池或開啟全螢幕時，能自動暫停。</p></div>
+<img src="images/calendar.png" loading="lazy" alt="DayInk 繁體中文行事曆實際畫面"></section>
+<section id="start"><div class="split"><div><div class="eyebrow">GET STARTED</div><h2>讓桌面開始換季</h2><a href="https://github.com/eqwgeryfgbdf/DayInk/releases/tag/v0.8.0">取得安裝檔與 SHA-256 校驗檔 ↗</a></div>
+<ol><li>使用 Windows 11 x64。預覽版尚未簽章，請核對下載來源與校驗值。升級前先從系統匣結束舊版。</li><li>執行 MSI，從開始功能表開啟 DayInk。第一次開啟只會預覽。</li><li>在「今日」勾選喜歡的節慶或節氣，按「套用桌布」。按 Ctrl + 5 可切換繁中、簡中與英文。</li></ol></div></section>
+</main><footer>DayInk 時景　© EMO Lab <a href="https://github.com/eqwgeryfgbdf/DayInk/issues">回報問題 ↗</a></footer>
+<script>
+const art=document.getElementById('art'), buttons=document.querySelectorAll('.chooser button');
+for(const button of buttons) button.onclick=()=>{
+  art.src=button.querySelector('img').src;
+  art.alt=button.textContent+'，'+button.dataset.alt;
+  for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+};
+</script>
+</body></html>

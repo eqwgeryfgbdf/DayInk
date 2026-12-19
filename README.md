@@ -2,6 +2,8 @@
 
 Windows 11 x64 主螢幕動態桌布，支援繁體中文、简体中文和 English。此為可安裝的預覽版，尚未簽章。隨附 .NET 11 Windows Desktop 執行環境，核心功能可離線使用。
 
+[官網與四季預覽](https://eqwgeryfgbdf.github.io/DayInk/) · [下載與校驗檔](https://github.com/eqwgeryfgbdf/DayInk/releases/tag/v0.8.0)
+
 ## 安裝與使用
 
 1. 執行 [DayInk-0.8.0-win-x64.msi](https://github.com/eqwgeryfgbdf/DayInk/releases/download/v0.8.0/DayInk-0.8.0-win-x64.msi)，安裝至目前使用者的 `%LOCALAPPDATA%\Programs\DayInk`。
