@@ -1,8 +1,41 @@
-# 時景 DayInk 0.8.0
+<div align="center">
 
-Windows 11 x64 主螢幕動態桌布，支援繁體中文、简体中文和 English。此為可安裝的預覽版，尚未簽章。隨附 .NET 11 Windows Desktop 執行環境，核心功能可離線使用。
+# 時景 DayInk
 
-[官網與四季預覽](https://eqwgeryfgbdf.github.io/DayInk/) · [下載與校驗檔](https://github.com/eqwgeryfgbdf/DayInk/releases/tag/v0.8.0)
+**隨節氣與節慶換景的 Windows 11 水彩動態桌布**
+
+Watercolor live wallpapers for Windows 11, timed to the seasons and solar terms.
+
+<p>
+  <img src="https://img.shields.io/badge/version-0.8.0%20preview-0B7A66" alt="版本 0.8.0 預覽版">
+  <img src="https://img.shields.io/badge/Windows%2011-x64-0B7A66" alt="Windows 11 x64">
+  <img src="https://img.shields.io/badge/.NET%2011-WPF-0B7A66" alt=".NET 11 WPF">
+  <img src="https://img.shields.io/badge/language-%E7%B9%81%20%7C%20%E7%AE%80%20%7C%20EN-0B7A66" alt="繁體中文、簡體中文、英文">
+</p>
+
+[官網與四季預覽](https://eqwgeryfgbdf.github.io/DayInk/) · [下載安裝檔](https://github.com/eqwgeryfgbdf/DayInk/releases/tag/v0.8.0) · [QA 紀錄](QA.md)
+
+</div>
+
+<table>
+<tr><td width="33%"><img src="docs/images/term01-640.webp" alt="小寒：雪中紅梅與綠繡眼"></td><td width="33%"><img src="docs/images/term04-640.webp" alt="雨水：湖畔紅色紙傘"></td><td width="33%"><img src="docs/images/term12-640.webp" alt="夏至：陽光下的海岸"></td></tr>
+<tr><td width="33%"><img src="docs/images/term18-640.webp" alt="秋分：楓樹與湖上小舟"></td><td width="33%"><img src="docs/images/term23-640.webp" alt="大雪：月夜雪屋"></td><td width="33%"><img src="docs/images/moon-640.webp" alt="中秋：賞月的兔子"></td></tr>
+</table>
+
+## 特色
+
+| | |
+| --- | --- |
+| **依日期換景** | 二十四節氣、常見節慶與國際日自動對應主題，每天都有一則原創日題。 |
+| **49 組插畫動畫** | 每組都有水彩與幾何兩種畫風，另附一段循環極光影片。 |
+| **四級動態** | 靜止、8、15、30 FPS，可在全螢幕或使用電池時暫停。 |
+| **本機運作** | 核心功能可離線使用，播放與換日不呼叫 AI 服務。 |
+| **可匯入素材** | 支援 PNG、JPEG、WebP、MP4 與 `.dayink` 場景套件。 |
+
+> [!NOTE]
+> 0.8.0 是可安裝的預覽版，安裝檔尚未簽章。已隨附 .NET 11 Windows Desktop 執行環境。
+
+**目錄**：[安裝與使用](#安裝與使用) · [從舊版升級](#從舊版升級) · [切換語言](#切換語言) · [瀏覽與預覽](#瀏覽與預覽) · [每日內容](#每日內容) · [匯入與資料保護](#匯入與資料保護) · [場景套件](#場景套件) · [建置與驗證](#建置與驗證)
 
 ## 安裝與使用
 
